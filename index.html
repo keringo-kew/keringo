@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<title>Keringo 🦉</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+:root {
+  --bg: #f7f8fc;
+  --white: #ffffff;
+  --text: #1a1a2e;
+  --text-mid: #555566;
+  --text-muted: #9999aa;
+  --border: #e8e8f0;
+
+  --coral: #ff6b6b;
+  --coral-light: #fff0f0;
+  --mint: #00c896;
+  --mint-light: #e6faf5;
+  --purple: #7c5cfc;
+  --purple-light: #f0ecff;
+  --yellow: #ffb800;
+  --yellow-light: #fff8e0;
+  --blue: #3b9eff;
+  --blue-light: #eaf4ff;
+  --pink: #ff6eb4;
+  --pink-light: #fff0f8;
+  --green: #4cca6b;
+  --green-light: #edfff3;
+  --orange: #ff8c42;
+  --orange-light: #fff4ee;
+
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+/* html은 항상 전체 화면을 var(--bg)로 채움 → 검은 여백 없음 */
+html {
+  background: #f7f8fc;
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: #f7f8fc;
+  color: var(--text);
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  position: relative;
+}
+
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+  touch-action: manipulation;
+}
+
+/* ── ONBOARDING ── */
+#screen-onboarding {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 80px;
+  box-sizing: border-box;
+}
+
+.ob-owl {
+  font-size: 96px;
+  line-height: 1;
+  animation: float 3s ease-in-out infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes float {
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+.ob-title {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 42px;
+  color: var(--purple);
+  letter-spacing: -1px;
+  margin-bottom: 10px;
+}
+
+.ob-sub {
+  font-size: 15px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.7;
+  margin-bottom: 36px;
+}
+
+.ob-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ob-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-mid);
+  margin-bottom: 7px;
+  display: block;
+  letter-spacing: 0.5px;
+}
+
+.ob-input {
+  width: 100%;
+  padding: 17px 18px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--white);
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+  -webkit-border-radius: 12px;
+}
+
+.ob-date-wrap {
+  width: 100%;
+  padding: 17px 18px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  font-size: 16px;
+  color: var(--text);
+  cursor: pointer;
+  -webkit-border-radius: 12px;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+}
+
+.ob-input:focus {
+  outline: none;
+  border-color: var(--purple);
+}
+
+.ob-btn {
+  width: 100%;
+  padding: 19px;
+  background: linear-gradient(135deg, var(--purple), #a07cff);
+  border-radius: var(--radius-sm);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 19px;
+  color: #fff;
+  margin-top: 8px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 6px 20px rgba(124,92,252,0.35);
+  -webkit-appearance: none;
+}
+
+.ob-btn:active { transform: scale(0.97); }
+
+/* ── HEADER ── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  color: var(--purple);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stats-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 5px 10px;
+  border-radius: 99px;
+}
+
+.stat-pill.streak { background: #fff4e0; color: #ff9600; }
+.stat-pill.hearts { background: #fff0f0; color: var(--coral); }
+.stat-pill.xp     { background: var(--purple-light); color: var(--purple); }
+
+/* ── SCREENS ── */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ── HOME ── */
+#screen-home { padding: 0 0 100px; }
+
+.home-greeting {
+  padding: 24px 20px 0;
+}
+
+.home-greeting .hi {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.home-greeting .name {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+  color: var(--text);
+}
+
+.streak-banner {
+  margin: 16px 40px 0;
+  margin: 16px 20px;
+  background: linear-gradient(135deg, #ff9600, #ffb800);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 4px 16px rgba(255,150,0,0.3);
+}
+
+.streak-banner .flame { font-size: 40px; flex-shrink: 0; }
+.streak-banner .info h3 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 17px;
+  color: #fff;
+}
+.streak-banner .info p { font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 3px; }
+
+.section-title {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--text);
+  padding: 20px 20px 12px;
+}
+
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 20px;
+}
+
+.lesson-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-shadow: var(--shadow);
+}
+
+.lesson-card:active:not(.locked) { transform: scale(0.98); box-shadow: none; }
+
+.lesson-card.locked { opacity: 0.5; cursor: not-allowed; }
+
+.lesson-icon-wrap {
+  width: 52px; height: 52px;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.lesson-body { flex: 1; min-width: 0; }
+.lesson-body h3 { font-size: 15px; font-weight: 700; color: var(--text); }
+.lesson-body p { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+.lesson-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.badge {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+.badge-new  { background: var(--mint); color: #fff; }
+.badge-done { background: var(--green-light); color: var(--green); border: 1px solid var(--green); }
+.badge-lock { background: var(--border); color: var(--text-muted); }
+.badge-wip  { background: var(--yellow-light); color: var(--yellow); border: 1px solid var(--yellow); }
+
+.progress-mini {
+  width: 60px;
+  height: 5px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress-mini-fill { height: 100%; border-radius: 99px; }
+
+/* ── LESSON HEADER ── */
+.lesson-header {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.back-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+.back-btn:active { background: #d0d0e0; }
+
+.lesson-progress-bar {
+  flex: 1;
+  height: 10px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.lesson-progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.4s cubic-bezier(.4,0,.2,1);
+}
+
+.lesson-step-label {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* ── WORD SCREEN ── */
+#screen-word { padding-bottom: 120px; }
+
+.word-stage {
+  padding: 16px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.word-big-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px 24px 28px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.word-big-card::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  opacity: 0.15;
+}
+
+.word-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.word-en {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -1.5px;
+}
+
+.word-pron {
+  font-size: 14px;
+  color: var(--blue);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+.word-ko {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 18px;
+  color: var(--text);
+}
+
+.word-divider {
+  width: 40px;
+  height: 3px;
+  border-radius: 99px;
+  margin: 16px auto;
+}
+
+.word-example-box {
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.ex-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.ex-en {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.ex-en strong { font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
+
+.ex-ko {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.word-tip-box {
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.next-word-btn {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 440px;
+  padding: 18px;
+  border-radius: var(--radius-sm);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 17px;
+  color: #fff;
+  transition: box-shadow 0.15s;
+  z-index: 150;
+  box-shadow: var(--shadow-lg);
+}
+
+.next-word-btn:active { transform: translateX(-50%) scale(0.97); }
+
+/* ── QUIZ SCREEN ── */
+#screen-quiz { padding-bottom: 120px; }
+
+.quiz-stage {
+  padding: 20px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.quiz-q-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.quiz-word {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 46px;
+  color: var(--text);
+  text-align: center;
+  letter-spacing: -1.5px;
+  line-height: 1;
+}
+
+.quiz-pron {
+  font-size: 13px;
+  color: var(--blue);
+  text-align: center;
+  font-style: italic;
+  margin-top: -8px;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.choice-btn {
+  width: 100%;
+  padding: 17px 18px;
+  background: var(--white);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform 0.1s, border-color 0.1s;
+  touch-action: manipulation;
+}
+
+.choice-btn:active:not(:disabled) { transform: scale(0.98); }
+
+.choice-btn.correct {
+  border-color: var(--mint);
+  background: var(--mint-light);
+  color: #007a5e;
+}
+
+.choice-btn.wrong {
+  border-color: var(--coral);
+  background: var(--coral-light);
+  color: #cc2222;
+}
+
+.choice-letter {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: background 0.1s, color 0.1s;
+}
+
+.choice-btn.correct .choice-letter { background: var(--mint); color: #fff; }
+.choice-btn.wrong .choice-letter   { background: var(--coral); color: #fff; }
+
+.feedback-panel {
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  display: none;
+}
+.feedback-panel.show { display: block; animation: slideUp 0.25s ease; }
+
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(8px) }
+  to   { opacity:1; transform:translateY(0) }
+}
+
+.feedback-panel.correct-fb { background: var(--mint-light); border: 1.5px solid var(--mint); }
+.feedback-panel.wrong-fb   { background: var(--coral-light); border: 1.5px solid var(--coral); }
+
+.feedback-panel h4 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+.feedback-panel.correct-fb h4 { color: #007a5e; }
+.feedback-panel.wrong-fb h4   { color: #cc2222; }
+.feedback-panel p { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+.quiz-next-btn {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 440px;
+  padding: 18px;
+  border-radius: var(--radius-sm);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 17px;
+  color: #fff;
+  display: none;
+  z-index: 150;
+  box-shadow: var(--shadow-lg);
+}
+.quiz-next-btn.show { display: block; animation: slideUp 0.25s ease; }
+.quiz-next-btn:active { transform: translateX(-50%) scale(0.97); }
+.quiz-next-btn.correct-next { background: var(--mint); box-shadow: 0 6px 20px rgba(0,200,150,0.35); }
+.quiz-next-btn.wrong-next   { background: var(--coral); box-shadow: 0 6px 20px rgba(255,107,107,0.35); }
+
+/* ── RESULT SCREEN ── */
+#screen-result { padding: 0 40px 120px; }
+
+.result-top {
+  text-align: center;
+  padding: 32px 0 20px;
+}
+
+.result-trophy { font-size: 80px; animation: float 3s ease-in-out infinite; }
+
+.result-top h2 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 28px;
+  margin-top: 14px;
+}
+
+.result-top p { font-size: 14px; color: var(--text-muted); margin-top: 8px; line-height: 1.6; }
+
+.result-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.result-stat {
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  padding: 16px 10px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.result-stat .val {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 28px;
+}
+
+.result-stat .lbl { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+.words-review {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.words-review h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.word-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.word-chip {
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.result-btn {
+  width: 100%;
+  padding: 18px;
+  border-radius: var(--radius-sm);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 17px;
+  margin-bottom: 10px;
+  transition: transform 0.15s;
+  touch-action: manipulation;
+}
+.result-btn:active { transform: scale(0.97); }
+.result-btn.primary { color: #fff; box-shadow: var(--shadow-lg); }
+.result-btn.secondary { background: var(--white); color: var(--text-mid); border: 2px solid var(--border); }
+
+/* ── STATS SCREEN ── */
+#screen-stats { padding: 0 20px 100px; }
+
+.stats-header { padding: 24px 0 16px; }
+.stats-header h2 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+}
+
+.stats-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+
+.stats-card h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.big-stat {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 52px;
+  line-height: 1;
+}
+
+.big-stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-item { text-align: center; }
+.stat-item .sv {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 28px;
+}
+.stat-item .sl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+.cat-progress-list { display: flex; flex-direction: column; gap: 14px; }
+
+.cat-prog-item {}
+.cat-prog-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.cat-prog-top span:first-child { font-size: 13px; font-weight: 700; }
+.cat-prog-top span:last-child  { font-size: 12px; color: var(--text-muted); }
+
+.cat-prog-bar {
+  height: 8px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.cat-prog-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.6s ease;
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.badge-item {
+  text-align: center;
+  padding: 10px 6px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+}
+
+.badge-item .bi { font-size: 28px; }
+.badge-item .bn { font-size: 10px; color: var(--text-muted); margin-top: 4px; line-height: 1.3; }
+.badge-item.locked-badge { opacity: 0.3; filter: grayscale(1); }
+
+/* ── NAV BAR ── */
+.nav-bar {
+  position: fixed;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 760px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding: 10px 0 12px;
+  z-index: 200;
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s;
+}
+
+.nav-item:active { transform: scale(0.9); }
+
+.nav-item .ni { font-size: 26px; }
+.nav-item .nl { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+.nav-item.active .nl { color: var(--purple); }
+.nav-item.active .ni { filter: drop-shadow(0 2px 4px rgba(124,92,252,0.3)); }
+
+/* ── TOAST / POPUP ── */
+.toast {
+  position: fixed;
+  top: 70px; left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  padding: 10px 22px;
+  border-radius: 99px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 999;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── CONFETTI ── */
+.confetti-piece {
+  position: fixed;
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── COLORS HELPER ── */
+.c-coral  { color: var(--coral); }
+.c-mint   { color: var(--mint); }
+.c-purple { color: var(--purple); }
+.c-yellow { color: var(--yellow); }
+.c-blue   { color: var(--blue); }
+.c-pink   { color: var(--pink); }
+.c-green  { color: var(--green); }
+.c-orange { color: var(--orange); }
+
+.bg-coral  { background: var(--coral-light); }
+.bg-mint   { background: var(--mint-light); }
+.bg-purple { background: var(--purple-light); }
+.bg-yellow { background: var(--yellow-light); }
+.bg-blue   { background: var(--blue-light); }
+.bg-pink   { background: var(--pink-light); }
+.bg-green  { background: var(--green-light); }
+.bg-orange { background: var(--orange-light); }
+
+.fill-coral  { background: var(--coral); }
+.fill-mint   { background: var(--mint); }
+.fill-purple { background: var(--purple); }
+.fill-yellow { background: var(--yellow); }
+.fill-blue   { background: var(--blue); }
+.fill-pink   { background: var(--pink); }
+.fill-green  { background: var(--green); }
+.fill-orange { background: var(--orange); }
+
+.btn-coral  { background: var(--coral);  box-shadow: 0 6px 20px rgba(255,107,107,0.35); }
+.btn-mint   { background: var(--mint);   box-shadow: 0 6px 20px rgba(0,200,150,0.35); }
+.btn-purple { background: var(--purple); box-shadow: 0 6px 20px rgba(124,92,252,0.35); }
+.btn-yellow { background: var(--yellow); box-shadow: 0 6px 20px rgba(255,184,0,0.35); }
+.btn-blue   { background: var(--blue);   box-shadow: 0 6px 20px rgba(59,158,255,0.35); }
+.btn-pink   { background: var(--pink);   box-shadow: 0 6px 20px rgba(255,110,180,0.35); }
+.btn-green  { background: var(--green);  box-shadow: 0 6px 20px rgba(76,202,107,0.35); }
+.btn-orange { background: var(--orange); box-shadow: 0 6px 20px rgba(255,140,66,0.35); }
+
+/* ── iOS Safari 폰트 크기 보정 ── */
+@supports (-webkit-touch-callout: none) {
+  .ob-title { font-size: 40px; }
+  .ob-sub   { font-size: 15px; }
+  .ob-label { font-size: 14px; }
+  .ob-input { font-size: 17px; padding: 18px; }
+  .ob-btn   { font-size: 20px; padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ ONBOARDING ═══ -->
+<div id="screen-onboarding">
+  <div class="ob-owl">🦉</div>
+  <div class="ob-title">Keringo</div>
+  <div class="ob-sub">케어링 아이웨어 영어 완성<br>왕초보도 OK! 하루 10분으로 시작해요 🦉</div>
+  <div class="ob-form">
+    <div>
+      <label class="ob-label">이름 (닉네임)</label>
+      <input class="ob-input" id="ob-name" type="text" placeholder="예: 홍길동" maxlength="10" autocomplete="off">
+    </div>
+    <div class="ob-btn" id="ob-start-btn" role="button" style="cursor:pointer;user-select:none;-webkit-user-select:none;text-align:center">시작하기 🚀</div>
+  </div>
+</div>
+
+<!-- ═══ MAIN APP ═══ -->
+<div id="app" style="display:none">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">🦉 Keringo</div>
+    <div class="stats-row">
+      <div class="stat-pill streak">🔥 <span id="h-streak">0</span></div>
+      <div class="stat-pill hearts">❤️ <span id="h-hearts">5</span></div>
+      <div class="stat-pill xp">⭐ <span id="h-xp">0</span></div>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div class="screen active" id="screen-home">
+    <div class="home-greeting">
+      <div class="hi">안녕하세요 👋</div>
+      <div class="name" id="home-name">—</div>
+    </div>
+
+    <div class="streak-banner">
+      <div class="flame">🔥</div>
+      <div class="info">
+        <h3 id="streak-banner-text">오늘 첫 레슨!</h3>
+        <p id="streak-banner-sub">지금 시작하면 스트릭 1일 🎉</p>
+      </div>
+    </div>
+
+    <div class="section-title">📚 레슨 선택</div>
+    <div class="lesson-list" id="lesson-list"></div>
+  </div>
+
+  <!-- WORD -->
+  <div class="screen" id="screen-word">
+    <div class="lesson-header">
+      <button class="back-btn" id="back-btn-word">←</button>
+      <div class="lesson-progress-bar">
+        <div class="lesson-progress-fill" id="word-prog-fill" style="width:0%"></div>
+      </div>
+      <div class="lesson-step-label" id="word-step-label">1/5</div>
+    </div>
+    <div class="word-stage" id="word-stage"></div>
+    <button class="next-word-btn" id="next-word-btn" >알겠어! 다음 →</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="screen-quiz">
+    <div class="lesson-header">
+      <button class="back-btn" id="back-btn-word">←</button>
+      <div class="lesson-progress-bar">
+        <div class="lesson-progress-fill" id="quiz-prog-fill" style="width:0%"></div>
+      </div>
+      <div class="lesson-step-label" id="quiz-step-label">1/5</div>
+    </div>
+    <div class="quiz-stage">
+      <div class="quiz-q-label">뜻이 뭘까요?</div>
+      <div class="quiz-word" id="quiz-word"></div>
+      <div class="quiz-pron" id="quiz-pron"></div>
+      <div class="choices" id="choices"></div>
+      <div class="feedback-panel" id="feedback-panel">
+        <h4 id="fb-title"></h4>
+        <p id="fb-text"></p>
+      </div>
+    </div>
+    <button class="quiz-next-btn" id="quiz-next-btn" >다음</button>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="screen-result">
+    <div class="result-top">
+      <div class="result-trophy" id="res-trophy">🏆</div>
+      <h2 id="res-title">레슨 완료!</h2>
+      <p id="res-msg"></p>
+    </div>
+    <div class="result-stats">
+      <div class="result-stat">
+        <div class="val" id="res-xp" style="color:var(--purple)">0</div>
+        <div class="lbl">XP 획득</div>
+      </div>
+      <div class="result-stat">
+        <div class="val" id="res-acc" style="color:var(--mint)">0%</div>
+        <div class="lbl">정답률</div>
+      </div>
+      <div class="result-stat">
+        <div class="val" id="res-words" style="color:var(--blue)">0</div>
+        <div class="lbl">학습 단어</div>
+      </div>
+    </div>
+    <div class="words-review">
+      <h3>오늘 배운 단어</h3>
+      <div class="word-chips" id="res-chips"></div>
+    </div>
+    <button class="result-btn primary" id="res-next-btn" style="display:none">다음 레슨 →</button>
+    <button class="result-btn primary" id="res-retry-btn" >다시 풀기 🔄</button>
+    <button class="result-btn secondary" id="res-home-btn">홈으로 돌아가기</button>
+  </div>
+
+  <!-- STATS -->
+  <div class="screen" id="screen-stats">
+    <div class="stats-header">
+      <h2>나의 학습 현황 📊</h2>
+    </div>
+
+    <div class="stats-card">
+      <h3>누적 XP</h3>
+      <div class="big-stat c-purple" id="st-xp">0</div>
+      <div class="big-stat-label">포인트 적립 중</div>
+    </div>
+
+    <div class="stats-card">
+      <h3>학습 통계</h3>
+      <div class="stat-grid">
+        <div class="stat-item">
+          <div class="sv c-coral" id="st-streak">0</div>
+          <div class="sl">🔥 연속 학습</div>
+        </div>
+        <div class="stat-item">
+          <div class="sv c-mint" id="st-words">0</div>
+          <div class="sl">📚 학습 단어</div>
+        </div>
+        <div class="stat-item">
+          <div class="sv c-blue" id="st-lessons">0</div>
+          <div class="sl">✅ 완료 레슨</div>
+        </div>
+        <div class="stat-item">
+          <div class="sv c-yellow" id="st-days">0</div>
+          <div class="sl">📅 학습 일수</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-card">
+      <h3>카테고리 진행률</h3>
+      <div class="cat-progress-list" id="cat-progress-list"></div>
+    </div>
+
+    <div class="stats-card">
+      <h3>획득한 뱃지</h3>
+      <div class="badge-grid" id="badge-grid"></div>
+    </div>
+  </div>
+
+  <!-- 오답노트 화면 -->
+  <div class="screen" id="screen-wrong">
+    <div style="padding:32px 40px 120px;">
+      <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">📝 오답노트</h2>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:24px;">틀렸던 단어들을 모아봤어요</p>
+      <div id="wrong-list"></div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav-bar">
+    <div class="nav-item active" id="nav-home" onclick="showTab('home')">
+      <div class="ni">🏠</div>
+      <div class="nl">홈</div>
+    </div>
+    <div class="nav-item" id="nav-stats" onclick="showTab('stats')">
+      <div class="ni">📊</div>
+      <div class="nl">통계</div>
+    </div>
+    <div class="nav-item" id="nav-wrong" onclick="showTab('wrong')">
+      <div class="ni">📝</div>
+      <div class="nl">오답노트</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TOASTS -->
+<div class="toast" id="toast-xp" style="background:var(--purple)">+10 XP ⭐</div>
+<div class="toast" id="toast-heart" style="background:var(--coral)">-1 ❤️</div>
+<div class="toast" id="toast-badge" style="background:var(--yellow); color:#333">🏅 뱃지 획득!</div>
+
+<script>
+// ════════════════════════════════════════════
+// iOS 검은 여백 완전 해결
+// html 배경색을 항상 앱 배경색과 동일하게 유지
+// 실제 viewport 높이를 --real-vh 변수로 주입
+// ════════════════════════════════════════════
+function setRealVH() {
+  const h = window.innerHeight;
+  document.documentElement.style.setProperty('--real-vh', h + 'px');
+  document.documentElement.style.setProperty('--vh', (h * 0.01) + 'px');
+  // 온보딩 화면 직접 높이 지정 (가장 확실한 방법)
+  const ob = document.getElementById('screen-onboarding');
+  if (ob) ob.style.height = h + 'px';
+}
+setRealVH();
+window.addEventListener('resize', setRealVH);
+window.addEventListener('orientationchange', () => setTimeout(setRealVH, 300));
+
+// ════════════════════════════════════════════
+// LESSON DATA
+// ════════════════════════════════════════════
+
+const CATEGORIES = [
+  {
+    id: 'email_words',
+    title: '이메일 핵심 단어',
+    icon: '📧',
+    color: 'coral',
+    desc: 'HQ 이메일에서 매일 마주치는 핵심 단어',
+    words: [
+      { en:'confirm', pron:'/kənˈfɜːrm/', pron_ko:'컨펌', ko:'확인하다', ex_en:'Could you please <strong>confirm</strong> the delivery date?', ex_ko:'납기일을 확인해 주시겠어요?', tip:'💡 HQ에서 제일 자주 오는 단어! Please confirm = 확인해줘.', choices:['취소하다','확인하다','보내다','수정하다'] },
+      { en:'urgent', pron:'/ˈɜːrdʒənt/', pron_ko:'어전트', ko:'긴급한', ex_en:'This is an <strong>urgent</strong> request from HQ.', ex_ko:'이것은 본사의 긴급 요청입니다.', tip:'💡 이메일 제목에 URGENT 보이면 빠르게 답장!', choices:['중요한','일반적인','긴급한','지연된'] },
+      { en:'invoice', pron:'/ˈɪnvɔɪs/', pron_ko:'인보이스', ko:'청구서', ex_en:'Please send the <strong>invoice</strong> to our accounting team.', ex_ko:'청구서를 회계팀에 보내주세요.', tip:'💡 SAP Concur에서도 자주 보이는 바로 그 단어!', choices:['계약서','청구서','영수증','출장보고서'] },
+      { en:'deadline', pron:'/ˈdɛdlaɪn/', pron_ko:'데드라인', ko:'마감일', ex_en:'The <strong>deadline</strong> for submission is Friday.', ex_ko:'제출 마감일은 금요일입니다.', tip:'💡 dead + line = 그만큼 꼭 지켜야 해!', choices:['마감일','시작일','회의일','휴가일'] },
+      { en:'attached', pron:'/əˈtætʃt/', pron_ko:'어태취트', ko:'첨부된', ex_en:'Please find the document <strong>attached</strong>.', ex_ko:'첨부된 문서를 확인해 주세요.', tip:'💡 Please find ~ attached는 이메일 단골 표현!', choices:['삭제된','첨부된','전달된','수신된'] },
+      { en:'regarding', pron:'/rɪˈɡɑːrdɪŋ/', pron_ko:'리가딩', ko:'~에 관하여', ex_en:'I am writing <strong>regarding</strong> the upcoming sale event.', ex_ko:'다가오는 세일 행사와 관련하여 연락드립니다.', tip:'💡 이메일 첫 문장에 자주 등장!', choices:['~에도 불구하고','~에 관하여','~에 따르면','~에 앞서'] },
+      { en:'follow-up', pron:'/ˈfoʊloʊ ʌp/', pron_ko:'팔로업', ko:'후속 조치', ex_en:'I am sending this as a <strong>follow-up</strong> to my previous email.', ex_ko:'이전 이메일에 대한 후속 연락입니다.', tip:'💡 답장 없을 때 다시 보내는 이메일!', choices:['최종 결정','후속 조치','예비 계획','초기 제안'] },
+      { en:'tentative', pron:'/ˈtɛntətɪv/', pron_ko:'텐터티브', ko:'잠정적인', ex_en:'The meeting is <strong>tentatively</strong> scheduled for Monday.', ex_ko:'회의는 잠정적으로 월요일로 예정되어 있습니다.', tip:'💡 확정이 아니라 일단 이렇게라는 뉘앙스!', choices:['확정된','잠정적인','취소된','연기된'] },
+      { en:'postpone', pron:'/poʊstˈpoʊn/', pron_ko:'포스트포운', ko:'연기하다', ex_en:'We need to <strong>postpone</strong> the meeting to next week.', ex_ko:'회의를 다음 주로 연기해야 합니다.', tip:'💡 reschedule과 달리 postpone은 늦추는 것!', choices:['취소하다','앞당기다','연기하다','확정하다'] },
+      { en:'ASAP', pron:'/eɪ es eɪ piː/', pron_ko:'에이에스에이피', ko:'최대한 빨리', ex_en:'Please send the report <strong>ASAP</strong>.', ex_ko:'보고서를 최대한 빨리 보내주세요.', tip:'💡 As Soon As Possible의 약자!', choices:['나중에','천천히','최대한 빨리','내일까지'] },
+      { en:'cc', pron:'/siː siː/', pron_ko:'씨씨', ko:'참조', ex_en:'Please <strong>cc</strong> me on all communications.', ex_ko:'모든 연락에 저를 참조해 주세요.', tip:'💡 이메일 참조 = CC! Carbon Copy의 약자.', choices:['수신','참조','숨은참조','발신'] },
+      { en:'forward', pron:'/ˈfɔːrwərd/', pron_ko:'포워드', ko:'전달하다', ex_en:'Could you please <strong>forward</strong> this email to the team?', ex_ko:'이 이메일을 팀에 전달해 주시겠어요?', tip:'💡 이메일 전달 = forward! Fwd:가 바로 이것.', choices:['삭제하다','전달하다','보관하다','답장하다'] },
+      { en:'acknowledge', pron:'/əkˈnɒlɪdʒ/', pron_ko:'액날리지', ko:'수신 확인하다', ex_en:'Please <strong>acknowledge</strong> receipt of this email.', ex_ko:'이 이메일 수신을 확인해 주세요.', tip:'💡 이메일 잘 받았어요라고 알려달라는 뜻!', choices:['무시하다','수신 확인하다','삭제하다','전달하다'] },
+      { en:'clarify', pron:'/ˈklærɪfaɪ/', pron_ko:'클래러파이', ko:'명확히 하다', ex_en:'Could you <strong>clarify</strong> the requirements?', ex_ko:'요구사항을 명확히 해주실 수 있나요?', tip:'💡 Can you clarify? = 좀 더 설명해줘.', choices:['복잡하게 하다','명확히 하다','취소하다','변경하다'] },
+      { en:'approval', pron:'/əˈpruːvəl/', pron_ko:'어프루벌', ko:'승인', ex_en:'We need your <strong>approval</strong> before proceeding.', ex_ko:'진행 전에 승인이 필요합니다.', tip:'💡 approve(동사) → approval(명사)!', choices:['거절','승인','검토','수정'] },
+      { en:'reminder', pron:'/rɪˈmaɪndər/', pron_ko:'리마인더', ko:'알림, 리마인더', ex_en:'This is a friendly <strong>reminder</strong> about the meeting.', ex_ko:'회의에 대한 안내 알림입니다.', tip:'💡 Just a reminder = 잊지 말라고 보내는 이메일!', choices:['취소','알림, 리마인더','초대','요청'] },
+      { en:'update', pron:'/ˈʌpdeɪt/', pron_ko:'업데이트', ko:'업데이트, 최신 정보', ex_en:'Please provide an <strong>update</strong> on the project status.', ex_ko:'프로젝트 현황을 업데이트해 주세요.', tip:'💡 Any updates? = 새로운 소식 있어?', choices:['과거 정보','업데이트, 최신 정보','삭제','복원'] },
+      { en:'feedback', pron:'/ˈfiːdbæk/', pron_ko:'피드백', ko:'피드백', ex_en:'Please share your <strong>feedback</strong> on the proposal.', ex_ko:'제안서에 대한 피드백을 공유해 주세요.', tip:'💡 긍정적이든 부정적이든 의견 = feedback!', choices:['피드백','무시','승인','거절'] },
+      { en:'outstanding', pron:'/ˌaʊtˈstændɪŋ/', pron_ko:'아웃스탠딩', ko:'미결의, 뛰어난', ex_en:'There are several <strong>outstanding</strong> items to resolve.', ex_ko:'해결해야 할 미결 사항이 몇 가지 있습니다.', tip:'💡 맥락에 따라 미결의 또는 뛰어난 두 가지 뜻!', choices:['완료된','미결의, 뛰어난','취소된','검토 중인'] },
+      { en:'escalate', pron:'/ˈɛskəleɪt/', pron_ko:'에스컬레이트', ko:'상부에 보고하다', ex_en:'We may need to <strong>escalate</strong> this issue to management.', ex_ko:'이 문제를 경영진에 보고해야 할 수 있습니다.', tip:'💡 혼자 해결 못할 때 위로 올리는 것!', choices:['해결하다','상부에 보고하다','무시하다','보류하다'] },
+      { en:'align', pron:'/əˈlaɪn/', pron_ko:'얼라인', ko:'맞추다, 일치시키다', ex_en:'We need to <strong>align</strong> our strategies.', ex_ko:'전략을 맞춰야 합니다.', tip:'💡 Are we aligned? = 우리 같은 방향 보고 있어?', choices:['다르게 하다','맞추다, 일치시키다','취소하다','변경하다'] },
+      { en:'stakeholder', pron:'/ˈsteɪkhoʊldər/', pron_ko:'스테이크홀더', ko:'이해관계자', ex_en:'All <strong>stakeholders</strong> must be informed of the change.', ex_ko:'모든 이해관계자에게 변경 사항을 알려야 합니다.', tip:'💡 프로젝트에 관련된 모든 사람!', choices:['주주','이해관계자','직원','고객'] },
+      { en:'priority', pron:'/praɪˈɒrɪti/', pron_ko:'프라이오러티', ko:'우선순위', ex_en:'This is a top <strong>priority</strong> for our team.', ex_ko:'이것은 우리 팀의 최우선 과제입니다.', tip:'💡 What is the priority? = 뭐가 제일 급해?', choices:['하위 과제','우선순위','일반 업무','선택 사항'] },
+      { en:'scope', pron:'/skoʊp/', pron_ko:'스코웁', ko:'범위', ex_en:'This is outside the <strong>scope</strong> of our project.', ex_ko:'이것은 우리 프로젝트 범위 밖입니다.', tip:'💡 Out of scope = 우리 일 아님 ㅋㅋ', choices:['중심','범위','목표','예산'] },
+      { en:'proactive', pron:'/proʊˈæktɪv/', pron_ko:'프로액티브', ko:'선제적인', ex_en:'We need to be <strong>proactive</strong> about this issue.', ex_ko:'이 문제에 선제적으로 대응해야 합니다.', tip:'💡 문제가 생기기 전에 미리 행동하는 것!', choices:['수동적인','선제적인','느린','반응적인'] },
+      { en:'action item', pron:'/ˈækʃən ˈaɪtəm/', pron_ko:'액션 아이템', ko:'실행 항목', ex_en:'The main <strong>action item</strong> is to submit the report.', ex_ko:'주요 실행 항목은 보고서 제출입니다.', tip:'💡 회의 후 누가 뭘 해야 하는지 = action items!', choices:['완료 항목','실행 항목','취소 항목','검토 항목'] },
+      { en:'milestone', pron:'/ˈmaɪlstoʊn/', pron_ko:'마일스토운', ko:'주요 단계, 이정표', ex_en:'We reached an important <strong>milestone</strong> this month.', ex_ko:'이번 달 중요한 이정표에 도달했습니다.', tip:'💡 프로젝트의 중요한 완료 시점!', choices:['시작점','주요 단계, 이정표','종료점','실패점'] },
+      { en:'capacity', pron:'/kəˈpæsɪti/', pron_ko:'커패서티', ko:'여력, 역량', ex_en:'Do we have the <strong>capacity</strong> to handle this?', ex_ko:'이것을 처리할 역량이 있나요?', tip:'💡 시간적 여유나 처리 능력 모두 capacity!', choices:['무능력','여력, 역량','예산','인원'] },
+      { en:'delegate', pron:'/ˈdɛlɪɡeɪt/', pron_ko:'델리게이트', ko:'위임하다', ex_en:'I will <strong>delegate</strong> this task to my assistant.', ex_ko:'이 업무를 보조에게 위임하겠습니다.', tip:'💡 업무를 남에게 맡기는 것!', choices:['직접 하다','위임하다','취소하다','보류하다'] },
+      { en:'on track', pron:'/ɒn træk/', pron_ko:'온 트랙', ko:'순조롭게 진행 중인', ex_en:'The project is <strong>on track</strong> for completion.', ex_ko:'프로젝트는 완료를 향해 순조롭게 진행 중입니다.', tip:'💡 Are we on track? = 계획대로 가고 있어?', choices:['지연된','순조롭게 진행 중인','취소된','보류된'] },
+      { en:'wrap up', pron:'/ræp ʌp/', pron_ko:'랩 업', ko:'마무리하다', ex_en:'Let us <strong>wrap up</strong> the meeting now.', ex_ko:'이제 회의를 마무리합시다.', tip:'💡 Let us wrap up = 이제 끝냅시다!', choices:['시작하다','마무리하다','연기하다','취소하다'] },
+      { en:'sync', pron:'/sɪŋk/', pron_ko:'씽크', ko:'동기화하다, 맞추다', ex_en:'Let us <strong>sync</strong> on this before the meeting.', ex_ko:'회의 전에 이 건에 대해 맞춰봅시다.', tip:'💡 Let us sync = 잠깐 얘기하자!', choices:['무시하다','동기화하다, 맞추다','취소하다','연기하다'] },
+      { en:'streamline', pron:'/ˈstriːmlaɪn/', pron_ko:'스트림라인', ko:'효율화하다', ex_en:'We need to <strong>streamline</strong> the approval process.', ex_ko:'승인 프로세스를 효율화해야 합니다.', tip:'💡 복잡한 걸 단순하게 만드는 것!', choices:['복잡하게 하다','효율화하다','취소하다','연기하다'] },
+      { en:'leverage', pron:'/ˈlɛvərɪdʒ/', pron_ko:'레버리지', ko:'활용하다', ex_en:'We should <strong>leverage</strong> our existing resources.', ex_ko:'기존 자원을 활용해야 합니다.', tip:'💡 비즈니스에서 잘 활용하다 = leverage!', choices:['낭비하다','활용하다','무시하다','삭제하다'] },
+      { en:'initiative', pron:'/ɪˈnɪʃətɪv/', pron_ko:'이니셔티브', ko:'새로운 계획', ex_en:'This is a key <strong>initiative</strong> for Q3.', ex_ko:'이것은 3분기의 핵심 계획입니다.', tip:'💡 새로운 프로젝트나 계획 = initiative!', choices:['기존 계획','새로운 계획','취소','연기'] },
+      { en:'bandwidth', pron:'/ˈbændwɪdθ/', pron_ko:'밴드위쓰', ko:'처리 여력', ex_en:'Do you have the <strong>bandwidth</strong> to take on this task?', ex_ko:'이 업무를 맡을 여력이 있으신가요?', tip:'💡 시간적 여유를 뜻하는 비즈니스 표현!', choices:['처리 여력','예산','인원','시간'] },
+      { en:'bottleneck', pron:'/ˈbɒtəlnɛk/', pron_ko:'바를넥', ko:'병목 현상', ex_en:'The approval process is the main <strong>bottleneck</strong>.', ex_ko:'승인 프로세스가 주요 병목 현상입니다.', tip:'💡 업무가 막히는 지점 = bottleneck!', choices:['해결책','병목 현상','기회','장점'] },
+      { en:'touch base', pron:'/tʌtʃ beɪs/', pron_ko:'터치 베이스', ko:'연락하다, 확인하다', ex_en:'I will <strong>touch base</strong> with you next week.', ex_ko:'다음 주에 다시 연락드리겠습니다.', tip:'💡 Let us touch base = 나중에 다시 얘기하자!', choices:['무시하다','연락하다, 확인하다','취소하다','보고하다'] },
+      { en:'loop in', pron:'/luːp ɪn/', pron_ko:'루프 인', ko:'참여시키다', ex_en:'Please <strong>loop in</strong> the finance team on this.', ex_ko:'재무팀도 이 건에 포함시켜 주세요.', tip:'💡 Loop me in = 나도 참여시켜줘!', choices:['제외하다','참여시키다','무시하다','삭제하다'] },
+      { en:'sign off', pron:'/saɪn ɒf/', pron_ko:'사인 오프', ko:'최종 승인하다', ex_en:'Can you <strong>sign off</strong> on this document today?', ex_ko:'오늘 이 문서에 승인해 주실 수 있나요?', tip:'💡 최종 승인 = sign off!', choices:['거절하다','최종 승인하다','시작하다','검토하다'] },
+      { en:'FYI', pron:'/ef waɪ aɪ/', pron_ko:'에프와이아이', ko:'참고로', ex_en:'<strong>FYI</strong>, the meeting has been moved to 3pm.', ex_ko:'참고로, 회의가 오후 3시로 변경되었습니다.', tip:'💡 For Your Information의 약자!', choices:['비밀로','참고로','급하게','무시하고'] },
+      { en:'revert', pron:'/rɪˈvɜːrt/', pron_ko:'리버트', ko:'회신하다', ex_en:'Please <strong>revert</strong> with your decision by Friday.', ex_ko:'금요일까지 결정 사항을 회신해 주세요.', tip:'💡 아시아 비즈니스 영어에서 reply 대신 자주 쓰임!', choices:['취소하다','회신하다','전달하다','보관하다'] },
+      { en:'minutes', pron:'/ˈmɪnɪts/', pron_ko:'미닛츠', ko:'회의록', ex_en:'I will send the meeting <strong>minutes</strong> by tomorrow.', ex_ko:'회의록을 내일까지 보내드리겠습니다.', tip:'💡 time의 minutes가 아니라 회의록!', choices:['시간','회의록','안건','일정'] },
+      { en:'agenda', pron:'/əˈdʒɛndə/', pron_ko:'어젠다', ko:'안건, 의제', ex_en:'Please review the <strong>agenda</strong> before the meeting.', ex_ko:'회의 전에 안건을 검토해 주세요.', tip:'💡 회의에서 다룰 주제 목록 = agenda!', choices:['결과','안건, 의제','참석자','장소'] },
+      { en:'reschedule', pron:'/riːˈskɛdʒuːl/', pron_ko:'리스케줄', ko:'일정을 변경하다', ex_en:'Can we <strong>reschedule</strong> the meeting to Thursday?', ex_ko:'회의를 목요일로 변경할 수 있을까요?', tip:'💡 postpone과 달리 reschedule은 날짜를 바꾸는 것!', choices:['취소하다','일정을 변경하다','확정하다','연기하다'] },
+      { en:'on behalf of', pron:'/ɒn bɪˈhɑːf əv/', pron_ko:'온 비해프 어브', ko:'~을 대신하여', ex_en:'I am writing <strong>on behalf of</strong> our team.', ex_ko:'저희 팀을 대신하여 연락드립니다.', tip:'💡 상사 대신 이메일 보낼 때 자주!', choices:['~에 반하여','~을 대신하여','~와 함께','~에 따라'] },
+      { en:'noted', pron:'/ˈnoʊtɪd/', pron_ko:'노티드', ko:'확인했습니다', ex_en:'<strong>Noted.</strong> I will proceed accordingly.', ex_ko:'확인했습니다. 그에 따라 진행하겠습니다.', tip:'💡 짧고 확실한 확인 답장 표현!', choices:['무시했습니다','확인했습니다','모르겠습니다','나중에 보겠습니다'] },
+      { en:'as agreed', pron:'/æz əˈɡriːd/', pron_ko:'애즈 어그리드', ko:'합의한 바와 같이', ex_en:'<strong>As agreed</strong>, I will send the report by Friday.', ex_ko:'합의한 바와 같이, 금요일까지 보고서를 보내겠습니다.', tip:'💡 이미 결정된 사항을 확인할 때!', choices:['합의와 반대로','합의한 바와 같이','갑자기','처음으로'] },
+      { en:'per my last email', pron:'/pɜːr maɪ læst ˈiːmeɪl/', pron_ko:'퍼 마이 래스트 이메일', ko:'이전 이메일에서 말씀드렸듯이', ex_en:'<strong>Per my last email</strong>, the deadline is Friday.', ex_ko:'이전 이메일에서 말씀드렸듯이, 마감은 금요일입니다.', tip:'💡 이미 말한 걸 다시 강조할 때 살짝 단호한 뉘앙스!', choices:['처음으로','이전 이메일에서 말씀드렸듯이','갑자기','반대로'] },
+      { en:'going forward', pron:'/ˈɡoʊɪŋ ˈfɔːrwərd/', pron_ko:'고잉 포워드', ko:'앞으로는', ex_en:'<strong>Going forward</strong>, please send all requests by email.', ex_ko:'앞으로는 모든 요청을 이메일로 보내주세요.', tip:'💡 앞으로의 방침을 정할 때!', choices:['과거에는','앞으로는','지금까지는','이번만'] },
+    ]
+  },
+  {
+    id: 'email_phrases',
+    title: '이메일 실전 표현',
+    icon: '✍️',
+    color: 'pink',
+    desc: '바로 복붙해서 쓰는 이메일 실전 문장',
+    words: [
+      { en:'I hope this email finds you well', pron:'아이 호프 디스 이메일 파인즈 유 웰', pron_ko:'아이 홉 디스 이메일 파인즈 유 웰', ko:'잘 지내시길 바랍니다', ex_en:'<strong>I hope this email finds you well.</strong>', ex_ko:'잘 지내시길 바랍니다.', tip:'💡 영어 이메일을 시작하는 가장 클래식한 문장!', choices:['감사합니다','잘 지내시길 바랍니다','안녕히 계세요','도움이 필요하시면'] },
+      { en:'Please find attached', pron:'플리즈 파인드 어태치드', pron_ko:'플리즈 파인드 어태취드', ko:'첨부파일을 확인해 주세요', ex_en:'<strong>Please find attached</strong> the updated price list.', ex_ko:'업데이트된 가격표를 첨부해 드립니다.', tip:'💡 파일 첨부할 때 무조건 이 표현!', choices:['파일이 없습니다','첨부파일을 확인해 주세요','나중에 보내드릴게요','파일을 삭제했습니다'] },
+      { en:'Could you please', pron:'쿠드 유 플리즈', pron_ko:'쿠쥬 플리즈', ko:'~해 주시겠어요?', ex_en:'<strong>Could you please</strong> confirm receipt of this email?', ex_ko:'이 이메일을 받으셨는지 확인해 주시겠어요?', tip:'💡 Can you보다 더 공손한 표현!', choices:['~하지 마세요','~했나요?','~해 주시겠어요?','~해야 합니다'] },
+      { en:'I will get back to you', pron:'아이 윌 겟 백 투 유', pron_ko:'아이 윌 겟 백 투 유', ko:'다시 연락드리겠습니다', ex_en:'<strong>I will get back to you</strong> by end of day tomorrow.', ex_ko:'내일까지 다시 연락드리겠습니다.', tip:'💡 바로 답 못 줄 때 완벽한 표현!', choices:['더 이상 연락 안 하겠습니다','다시 연락드리겠습니다','지금 바로 답변드립니다','확인이 불가합니다'] },
+      { en:'Thank you for your prompt reply', pron:'땡큐 포 유어 프롬프트 리플라이', pron_ko:'땡큐 포 유어 프롬프트 리플라이', ko:'빠른 답변 감사합니다', ex_en:'<strong>Thank you for your prompt reply.</strong>', ex_ko:'빠른 답변 감사합니다.', tip:'💡 빠른 답장 받았을 때!', choices:['답변이 너무 늦었습니다','빠른 답변 감사합니다','답변이 필요 없습니다','나중에 답변드릴게요'] },
+      { en:'Please let me know', pron:'플리즈 렛 미 노우', pron_ko:'플리즈 렛 미 노우', ko:'알려주시면 감사하겠습니다', ex_en:'<strong>Please let me know</strong> if you have any questions.', ex_ko:'궁금한 점이 있으시면 알려주세요.', tip:'💡 이메일 마무리에 자주!', choices:['무시해 주세요','알려주시면 감사하겠습니다','대답하지 마세요','잊어버려도 됩니다'] },
+      { en:'I apologize for the inconvenience', pron:'아이 어팔러자이즈 포 디 인컨비니언스', pron_ko:'아이 어팔러자이즈 포 디 인커니니언스', ko:'불편을 드려 죄송합니다', ex_en:'<strong>I apologize for the inconvenience</strong> this may have caused.', ex_ko:'불편을 드렸다면 정말 죄송합니다.', tip:'💡 실수나 지연이 있었을 때 꼭!', choices:['감사합니다','불편을 드려 죄송합니다','문제없습니다','확인했습니다'] },
+      { en:'As per our discussion', pron:'애즈 퍼 아워 디스커션', pron_ko:'애즈 퍼 아워 디스커션', ko:'논의한 바와 같이', ex_en:'<strong>As per our discussion</strong>, I am sending the revised proposal.', ex_ko:'논의한 바와 같이, 수정된 제안서를 보내드립니다.', tip:'💡 회의 후 이메일 시작 문장으로 딱!', choices:['갑자기','논의한 바와 같이','반대로','처음으로'] },
+      { en:'Looking forward to hearing from you', pron:'루킹 포워드 투 히어링 프롬 유', pron_ko:'루킹 포워드 투 히어링 프럼 유', ko:'답변 기다리겠습니다', ex_en:'<strong>Looking forward to hearing from you</strong> soon.', ex_ko:'곧 답변 주시길 기다리겠습니다.', tip:'💡 이메일 클로징 최고의 표현!', choices:['더 이상 연락하지 않겠습니다','답변 기다리겠습니다','지금 바로 연락하세요','이미 답변받았습니다'] },
+      { en:'Please do not hesitate to contact me', pron:'플리즈 두 낫 헤지테이트 투 컨택트 미', pron_ko:'플리즈 두 낫 헤지테이트 투 컨택트 미', ko:'언제든지 연락 주세요', ex_en:'<strong>Please do not hesitate to contact me</strong> if you need anything.', ex_ko:'필요한 것이 있으시면 언제든지 연락 주세요.', tip:'💡 이메일 마무리의 정석!', choices:['연락하지 마세요','언제든지 연락 주세요','바쁘니 나중에','메일 대신 전화하세요'] },
+      { en:'I am writing to inform you', pron:'아이 엠 라이팅 투 인폼 유', pron_ko:'아이 엠 라이팅 투 인폼 유', ko:'알려드리기 위해 연락드립니다', ex_en:'<strong>I am writing to inform you</strong> of the schedule change.', ex_ko:'일정 변경을 알려드리기 위해 연락드립니다.', tip:'💡 공식적인 안내 이메일 시작 표현!', choices:['인사드리기 위해','알려드리기 위해 연락드립니다','사과드리기 위해','요청드리기 위해'] },
+      { en:'Please be advised', pron:'플리즈 비 어드바이즈드', pron_ko:'플리즈 비 어드바이즈드', ko:'참고해 주시기 바랍니다', ex_en:'<strong>Please be advised</strong> that the office will be closed.', ex_ko:'사무실이 휴무임을 참고해 주시기 바랍니다.', tip:'💡 공지사항 이메일에서 자주 쓰는 공식 표현!', choices:['무시해 주세요','참고해 주시기 바랍니다','잊어버려도 됩니다','나중에 확인하세요'] },
+      { en:'Kindly', pron:'카인들리', pron_ko:'카인들리', ko:'친절하게, 부디', ex_en:'<strong>Kindly</strong> review the attached document.', ex_ko:'첨부 문서를 검토해 주시기 바랍니다.', tip:'💡 Please보다 더 공손한 표현!', choices:['무례하게','친절하게, 부디','급하게','나중에'] },
+      { en:'At your earliest convenience', pron:'앳 유어 얼리에스트 컨비니언스', pron_ko:'앳 유어 얼리에스트 컨비니언스', ko:'가능한 한 빨리', ex_en:'Please respond <strong>at your earliest convenience</strong>.', ex_ko:'가능한 한 빨리 답변 주세요.', tip:'💡 ASAP보다 더 공손한 표현!', choices:['천천히','가능한 한 빨리','내년에','시간 있을 때'] },
+      { en:'Please note that', pron:'플리즈 노트 댓', pron_ko:'플리즈 노우트 댓', ko:'~를 참고해 주세요', ex_en:'<strong>Please note that</strong> the deadline has changed.', ex_ko:'마감일이 변경되었음을 참고해 주세요.', tip:'💡 중요한 정보 강조할 때!', choices:['무시해 주세요','~를 참고해 주세요','삭제해 주세요','변경해 주세요'] },
+      { en:'Best regards', pron:'베스트 리가즈', pron_ko:'베스트 리가즈', ko:'감사합니다 (이메일 끝인사)', ex_en:'<strong>Best regards,</strong> Fa Ju', ex_ko:'감사합니다, 주성파', tip:'💡 가장 많이 쓰이는 이메일 끝인사!', choices:['Worst regards','감사합니다 (이메일 끝인사)','안녕히','급히'] },
+      { en:'Warm regards', pron:'웜 리가즈', pron_ko:'웜 리가즈', ko:'따뜻한 안부와 함께', ex_en:'<strong>Warm regards,</strong> Fa Ju', ex_ko:'따뜻한 안부와 함께, 주성파', tip:'💡 Best regards보다 조금 더 따뜻한 느낌!', choices:['차가운 안부','따뜻한 안부와 함께','급하게','무관심하게'] },
+      { en:'Sincerely', pron:'신시얼리', pron_ko:'신시얼리', ko:'진심으로 (이메일 끝인사)', ex_en:'<strong>Sincerely,</strong> Fa Ju', ex_ko:'진심으로, 주성파', tip:'💡 격식체 이메일 끝인사! 공식 문서에 많이 써.', choices:['무심하게','진심으로 (이메일 끝인사)','급하게','간략히'] },
+      { en:'I look forward to your response', pron:'아이 룩 포워드 투 유어 리스판스', pron_ko:'아이 룩 포워드 투 유어 리스판스', ko:'답변을 기다리겠습니다', ex_en:'<strong>I look forward to your response.</strong>', ex_ko:'답변을 기다리겠습니다.', tip:'💡 공식적인 이메일 마무리 표현!', choices:['답변 불필요합니다','답변을 기다리겠습니다','즉시 답변해주세요','나중에 연락드릴게요'] },
+      { en:'As discussed', pron:'애즈 디스커스트', pron_ko:'애즈 디스커스트', ko:'논의한 바와 같이', ex_en:'<strong>As discussed</strong>, please find the updated report.', ex_ko:'논의한 바와 같이, 업데이트된 보고서를 확인하세요.', tip:'💡 As per our discussion의 짧은 버전!', choices:['갑자기','논의한 바와 같이','반대로','새롭게'] },
+      { en:'I will keep you posted', pron:'아이 윌 킵 유 포스티드', pron_ko:'아이 윌 킵 유 포스티드', ko:'계속 업데이트해 드리겠습니다', ex_en:'<strong>I will keep you posted</strong> on any developments.', ex_ko:'진행 상황을 계속 업데이트해 드리겠습니다.', tip:'💡 Keep me posted = 나한테도 계속 알려줘!', choices:['더 이상 연락 안 하겠습니다','계속 업데이트해 드리겠습니다','한 번만 알려드리겠습니다','나중에 알려드리겠습니다'] },
+      { en:'Please find below', pron:'플리즈 파인드 빌로우', pron_ko:'플리즈 파인드 빌로우', ko:'아래 내용을 확인해 주세요', ex_en:'<strong>Please find below</strong> the summary of our meeting.', ex_ko:'아래에 회의 요약을 확인해 주세요.', tip:'💡 이메일 본문에 내용을 넣을 때!', choices:['위를 무시하세요','아래 내용을 확인해 주세요','첨부를 삭제하세요','나중에 확인하세요'] },
+      { en:'Noted with thanks', pron:'노티드 위드 땡스', pron_ko:'노티드 위드 땡스', ko:'감사히 확인했습니다', ex_en:'<strong>Noted with thanks.</strong> I will proceed accordingly.', ex_ko:'감사히 확인했습니다. 그에 따라 진행하겠습니다.', tip:'💡 아시아 비즈니스 영어의 단골 답장 표현!', choices:['무시했습니다','감사히 확인했습니다','이해 못 했습니다','나중에 보겠습니다'] },
+      { en:'Well received', pron:'웰 리시브드', pron_ko:'웰 리시브드', ko:'잘 받았습니다', ex_en:'<strong>Well received.</strong> Thank you for sending this.', ex_ko:'잘 받았습니다. 보내주셔서 감사합니다.', tip:'💡 파일이나 이메일 잘 받았다는 짧은 답장!', choices:['받지 못했습니다','잘 받았습니다','삭제했습니다','무시했습니다'] },
+      { en:'Please advise', pron:'플리즈 어드바이즈', pron_ko:'플리즈 어드바이즈', ko:'의견/지시 부탁드립니다', ex_en:'<strong>Please advise</strong> on how to proceed.', ex_ko:'어떻게 진행할지 의견 부탁드립니다.', tip:'💡 상사나 전문가에게 지시를 구할 때!', choices:['무시해 주세요','의견/지시 부탁드립니다','스스로 결정하세요','나중에 알려주세요'] },
+      { en:'I would like to follow up on', pron:'아이 우드 라이크 투 팔로우 업 온', pron_ko:'아이 우드 라이크 투 팔로우 업 온', ko:'~에 대해 후속 연락 드립니다', ex_en:'<strong>I would like to follow up on</strong> my previous email.', ex_ko:'이전 이메일에 대해 후속 연락 드립니다.', tip:'💡 답장 없을 때 정중하게 다시 보내는 표현!', choices:['취소하고 싶습니다','~에 대해 후속 연락 드립니다','무시하겠습니다','잊겠습니다'] },
+      { en:'Thank you in advance', pron:'땡큐 인 어드밴스', pron_ko:'땡큐 인 어드밴스', ko:'미리 감사드립니다', ex_en:'<strong>Thank you in advance</strong> for your help.', ex_ko:'도움에 미리 감사드립니다.', tip:'💡 부탁하면서 미리 감사 표현!', choices:['나중에 감사드립니다','미리 감사드립니다','감사 안 합니다','도움 불필요합니다'] },
+      { en:'For your reference', pron:'포 유어 레퍼런스', pron_ko:'포 유어 레퍼런스', ko:'참고용으로', ex_en:'I am attaching the report <strong>for your reference</strong>.', ex_ko:'참고용으로 보고서를 첨부합니다.', tip:'💡 FYR로 줄여 쓰기도 해!', choices:['삭제용으로','참고용으로','제출용으로','보관용으로'] },
+      { en:'Please see below for details', pron:'플리즈 씨 빌로우 포 디테일즈', pron_ko:'플리즈 씨 빌로우 포 디테일즈', ko:'아래에서 자세한 내용을 확인해 주세요', ex_en:'<strong>Please see below for details.</strong>', ex_ko:'아래에서 자세한 내용을 확인해 주세요.', tip:'💡 이메일 본문에 긴 내용이 있을 때!', choices:['위를 무시하세요','아래에서 자세한 내용을 확인해 주세요','첨부를 삭제하세요','나중에 확인하세요'] },
+      { en:'I hope this clarifies', pron:'아이 호프 디스 클래리파이즈', pron_ko:'아이 홉 디스 클래러파이즈', ko:'이로써 명확해지길 바랍니다', ex_en:'<strong>I hope this clarifies</strong> the situation.', ex_ko:'이로써 상황이 명확해지길 바랍니다.', tip:'💡 복잡한 내용을 설명한 후 마무리!', choices:['더 복잡해지길','이로써 명확해지길 바랍니다','무시되길','취소되길'] },
+      { en:'We regret to inform you', pron:'위 리그렛 투 인폼 유', pron_ko:'위 리그렛 투 인폼 유', ko:'유감스럽게도 알려드립니다', ex_en:'<strong>We regret to inform you</strong> that the event is cancelled.', ex_ko:'유감스럽게도 행사가 취소되었음을 알려드립니다.', tip:'💡 나쁜 소식을 전할 때 쓰는 공식 표현!', choices:['기쁘게도','유감스럽게도 알려드립니다','당연히','급하게'] },
+      { en:'Please take note', pron:'플리즈 테이크 노트', pron_ko:'플리즈 테이크 노우트', ko:'꼭 참고해 주세요', ex_en:'<strong>Please take note</strong> of the new procedures.', ex_ko:'새로운 절차를 꼭 참고해 주세요.', tip:'💡 중요한 변경사항 공지할 때!', choices:['무시해 주세요','꼭 참고해 주세요','나중에 봐도 됩니다','선택사항입니다'] },
+      { en:'I am happy to help', pron:'아이 엠 해피 투 헬프', pron_ko:'아이 엠 해피 투 헬프', ko:'기꺼이 도와드리겠습니다', ex_en:'<strong>I am happy to help</strong> with any questions.', ex_ko:'질문이 있으시면 기꺼이 도와드리겠습니다.', tip:'💡 긍정적이고 협조적인 이미지를 주는 표현!', choices:['도움을 거부합니다','기꺼이 도와드리겠습니다','바빠서 힘듭니다','나중에 도와드리겠습니다'] },
+      { en:'As agreed', pron:'애즈 어그리드', pron_ko:'애즈 어그리드', ko:'합의한 바와 같이', ex_en:'<strong>As agreed</strong>, I will send the report by Friday.', ex_ko:'합의한 바와 같이, 금요일까지 보고서를 보내겠습니다.', tip:'💡 이미 결정된 사항을 확인할 때!', choices:['합의와 반대로','합의한 바와 같이','갑자기','처음으로'] },
+      { en:'Going forward', pron:'고잉 포워드', pron_ko:'고잉 포워드', ko:'앞으로는', ex_en:'<strong>Going forward</strong>, please send all requests by email.', ex_ko:'앞으로는 모든 요청을 이메일로 보내주세요.', tip:'💡 앞으로의 방침을 정할 때!', choices:['과거에는','앞으로는','지금까지는','이번만'] },
+      { en:'To recap', pron:'투 리캡', pron_ko:'투 리캡', ko:'요약하자면', ex_en:'<strong>To recap</strong>, here are the key action items.', ex_ko:'요약하자면, 주요 실행 항목은 다음과 같습니다.', tip:'💡 회의나 대화 내용을 정리할 때!', choices:['시작하자면','요약하자면','반복하자면','취소하자면'] },
+      { en:'I appreciate your patience', pron:'아이 어프리시에이트 유어 페이션스', pron_ko:'아이 어프리시에이트 유어 페이션스', ko:'기다려 주셔서 감사합니다', ex_en:'<strong>I appreciate your patience</strong> on this matter.', ex_ko:'이 건에 대해 기다려 주셔서 감사합니다.', tip:'💡 처리가 늦어질 때 쓰는 정중한 표현!', choices:['빨리 하세요','기다려 주셔서 감사합니다','포기해 주세요','다시 연락하세요'] },
+      { en:'This is to confirm', pron:'디스 이즈 투 컨펌', pron_ko:'디스 이즈 투 컨펌', ko:'이로써 확인해 드립니다', ex_en:'<strong>This is to confirm</strong> our meeting on Monday.', ex_ko:'월요일 회의를 이로써 확인해 드립니다.', tip:'💡 예약이나 일정 확인 이메일에!', choices:['이로써 취소합니다','이로써 확인해 드립니다','이로써 변경합니다','이로써 연기합니다'] },
+      { en:'Could you kindly', pron:'쿠드 유 카인들리', pron_ko:'쿠쥬 카인들리', ko:'~해 주실 수 있으신가요?', ex_en:'<strong>Could you kindly</strong> share the final report?', ex_ko:'최종 보고서를 공유해 주실 수 있으신가요?', tip:'💡 Could you please보다 더 공손한 표현!', choices:['반드시 해야 합니다','~해 주실 수 있으신가요?','하지 마세요','나중에 하세요'] },
+      { en:'I wanted to reach out', pron:'아이 원티드 투 리치 아웃', pron_ko:'아이 원티드 투 리치 아웃', ko:'연락드리고 싶었습니다', ex_en:'<strong>I wanted to reach out</strong> regarding the project.', ex_ko:'프로젝트와 관련하여 연락드리고 싶었습니다.', tip:'💡 부드럽게 이메일을 시작하는 표현!', choices:['연락하기 싫었습니다','연락드리고 싶었습니다','무시하고 싶었습니다','취소하고 싶었습니다'] },
+      { en:'Please confirm receipt', pron:'플리즈 컨펌 리싯', pron_ko:'플리즈 컨펌 리싯', ko:'수신 확인해 주세요', ex_en:'<strong>Please confirm receipt</strong> of this email.', ex_ko:'이 이메일 수신을 확인해 주세요.', tip:'💡 중요한 이메일 보낼 때 꼭 붙이는 표현!', choices:['삭제해 주세요','수신 확인해 주세요','무시해 주세요','전달해 주세요'] },
+      { en:'As requested', pron:'애즈 리퀘스티드', pron_ko:'애즈 리퀘스티드', ko:'요청하신 바와 같이', ex_en:'<strong>As requested</strong>, I am sending the revised file.', ex_ko:'요청하신 바와 같이, 수정된 파일을 보내드립니다.', tip:'💡 누군가의 요청에 응할 때 시작 표현!', choices:['요청과 반대로','요청하신 바와 같이','갑자기','새롭게'] },
+      { en:'I trust this email finds you well', pron:'아이 트러스트 디스 이메일 파인즈 유 웰', pron_ko:'아이 트러스트 디스 이메일 파인즈 유 웰', ko:'잘 지내시길 바랍니다 (격식체)', ex_en:'<strong>I trust this email finds you well.</strong>', ex_ko:'잘 지내시길 바랍니다.', tip:'💡 I hope보다 더 격식있는 버전!', choices:['감사합니다','잘 지내시길 바랍니다 (격식체)','안녕히 계세요','연락드립니다'] },
+      { en:'I will revert shortly', pron:'아이 윌 리버트 쇼틀리', pron_ko:'아이 윌 리버트 쇼틀리', ko:'곧 회신드리겠습니다', ex_en:'<strong>I will revert shortly</strong> with the information.', ex_ko:'곧 정보와 함께 회신드리겠습니다.', tip:'💡 아시아권 비즈니스에서 자주 쓰는 표현!', choices:['나중에 연락드리겠습니다','곧 회신드리겠습니다','연락 안 드리겠습니다','잊겠습니다'] },
+      { en:'Hope this helps', pron:'호프 디스 헬프스', pron_ko:'홉 디스 헬프스', ko:'도움이 되길 바랍니다', ex_en:'<strong>Hope this helps!</strong> Let me know if you need more.', ex_ko:'도움이 되길 바랍니다! 더 필요하시면 알려주세요.', tip:'💡 정보나 도움을 제공한 후 마무리 표현!', choices:['도움이 안 됩니다','도움이 되길 바랍니다','무시해 주세요','나중에 확인하세요'] },
+      { en:'Please revert at the earliest', pron:'플리즈 리버트 앳 디 얼리에스트', pron_ko:'플리즈 리버트 앳 디 얼리에스트', ko:'최대한 빨리 회신해 주세요', ex_en:'<strong>Please revert at the earliest.</strong>', ex_ko:'최대한 빨리 회신해 주세요.', tip:'💡 아시아권 비즈니스 이메일에서 자주 쓰는 표현!', choices:['천천히 회신해 주세요','최대한 빨리 회신해 주세요','회신 불필요합니다','나중에 연락주세요'] },
+      { en:'Further to', pron:'퍼더 투', pron_ko:'퍼더 투', ko:'~에 추가하여', ex_en:'<strong>Further to</strong> our conversation, I am sending the details.', ex_ko:'대화에 추가하여, 세부 사항을 보내드립니다.', tip:'💡 이전 대화나 이메일을 이어받을 때!', choices:['~와 반대로','~에 추가하여','~를 취소하고','~를 무시하고'] },
+      { en:'I cc\'d you on this', pron:'아이 씨씨드 유 온 디스', ko:'이 건에 참조했습니다', ex_en:'<strong>I cc\'d you on this</strong> for your reference.', ex_ko:'참고용으로 이 건에 참조했습니다.', tip:'💡 CC를 동사로 쓰는 표현!', choices:['삭제했습니다','이 건에 참조했습니다','전달했습니다','무시했습니다'] },
+      { en:'Per my last email', pron:'퍼 마이 라스트 이메일', pron_ko:'퍼 마이 래스트 이메일', ko:'이전 이메일에서 말씀드렸듯이', ex_en:'<strong>Per my last email</strong>, the deadline is Friday.', ex_ko:'이전 이메일에서 말씀드렸듯이, 마감은 금요일입니다.', tip:'💡 이미 말한 걸 다시 강조할 때 살짝 단호한 뉘앙스!', choices:['처음으로','이전 이메일에서 말씀드렸듯이','갑자기','반대로'] },
+      { en:'Please be informed', pron:'플리즈 비 인폼드', pron_ko:'플리즈 비 인폼드', ko:'알아주시기 바랍니다', ex_en:'<strong>Please be informed</strong> that the office will close early.', ex_ko:'사무실이 일찍 닫힘을 알아주시기 바랍니다.', tip:'💡 공식 공지 이메일에서 자주 쓰는 표현!', choices:['무시해 주세요','알아주시기 바랍니다','잊어버려도 됩니다','나중에 확인하세요'] },
+    ]
+  },
+  {
+    id: 'meeting',
+    title: '미팅 & 협상 실전 표현',
+    icon: '🤝',
+    color: 'mint',
+    desc: '회의실부터 계약 테이블까지 써먹는 표현',
+    words: [
+      { en:'Could you repeat that?', pron:'쿠드 유 리핏 댓?', pron_ko:'쿠쥬 리핏 댓', ko:'다시 말씀해 주시겠어요?', ex_en:'I am sorry, <strong>could you repeat that?</strong> The line was unclear.', ex_ko:'죄송한데, 다시 말씀해 주시겠어요? 연결이 불명확했어요.', tip:'💡 못 알아들었을 때 가장 기본적인 표현! 부끄러워하지 마.', choices:['이해했습니다','다시 말씀해 주시겠어요?','그만하세요','틀렸습니다'] },
+      { en:'Could you speak more slowly?', pron:'쿠드 유 스픽 모어 슬로울리?', pron_ko:'쿠쥬 스픽 모어 슬로울리', ko:'조금 천천히 말씀해 주시겠어요?', ex_en:'<strong>Could you speak more slowly?</strong> My English is not perfect.', ex_ko:'조금 천천히 말씀해 주시겠어요? 영어가 완벽하지 않아서요.', tip:'💡 너무 빠르게 말하는 외국인한테 용감하게 써봐!', choices:['더 빨리 말해주세요','조금 천천히 말씀해 주시겠어요?','소리를 높여주세요','중단해주세요'] },
+      { en:'I understand', pron:'아이 언더스탠드', pron_ko:'아이 언더스탠드', ko:'이해했습니다', ex_en:'<strong>I understand.</strong> I will proceed as discussed.', ex_ko:'이해했습니다. 논의한 대로 진행하겠습니다.', tip:'💡 고개만 끄덕이지 말고 "I understand"라고 말해봐!', choices:['모르겠습니다','반대합니다','이해했습니다','나중에 볼게요'] },
+      { en:'That is a good point', pron:'댓 이즈 어 굿 포인트', pron_ko:'댓 이즈 어 굿 포인트', ko:'좋은 지적이에요', ex_en:'<strong>That is a good point.</strong> I had not considered that.', ex_ko:'좋은 지적이에요. 그 부분은 생각 못 했네요.', tip:'💡 상대방 의견에 동의할 때! 분위기도 좋아지고 영어도 써.', choices:['별로예요','좋은 지적이에요','맞지 않아요','이미 알고 있어요'] },
+      { en:'I agree with you', pron:'아이 어그리 위드 유', pron_ko:'아이 어그리 위드 유', ko:'동의합니다', ex_en:'<strong>I agree with you</strong> on this point.', ex_ko:'이 부분에 대해 동의합니다.', tip:'💡 그냥 고개 끄덕이지 말고 "I agree!"라고 말해봐 ㅋㅋ', choices:['반대합니다','모르겠습니다','동의합니다','확인이 필요해요'] },
+      { en:'Can I ask a question?', pron:'캔 아이 애스크 어 퀘스천?', pron_ko:'캔 아이 애스크 어 퀘스천', ko:'질문해도 될까요?', ex_en:'<strong>Can I ask a question?</strong> What is the timeline for this project?', ex_ko:'질문해도 될까요? 이 프로젝트의 일정이 어떻게 되나요?', tip:'💡 말문을 열기 어려울 때 이 문장으로 시작해봐!', choices:['질문 없습니다','나중에 물어볼게요','질문해도 될까요?','대답 안 해도 돼요'] },
+      { en:'Let me check and get back to you', pron:'렛 미 체크 앤 겟 백 투 유', pron_ko:'렛 미 첵 앤 겟 백 투 유', ko:'확인 후 알려드릴게요', ex_en:'<strong>Let me check and get back to you</strong> on that.', ex_ko:'그 부분은 확인 후 알려드릴게요.', tip:'💡 즉답이 어려울 때 최고의 표현!', choices:['모르겠습니다','지금 바로 알려드릴게요','확인 후 알려드릴게요','잊어버렸어요'] },
+      { en:'Shall we move on?', pron:'샬 위 무브 온?', pron_ko:'샐 위 무브 온', ko:'다음으로 넘어갈까요?', ex_en:'<strong>Shall we move on</strong> to the next agenda?', ex_ko:'다음 안건으로 넘어갈까요?', tip:'💡 회의 진행할 때 쓰는 표현!', choices:['여기서 끝냅시다','처음으로 돌아갈까요?','다음으로 넘어갈까요?','쉬는 시간을 갖겠습니다'] },
+      { en:'To summarize', pron:'투 서머라이즈', pron_ko:'투 서머라이즈', ko:'요약하자면', ex_en:'<strong>To summarize</strong>, we agreed on three main points.', ex_ko:'요약하자면, 세 가지 핵심 사항에 동의했습니다.', tip:'💡 회의 마무리할 때 쓰면 프로처럼 보여!', choices:['반복하자면','시작하자면','요약하자면','추가하자면'] },
+      { en:'Any questions?', pron:'애니 퀘스천즈?', pron_ko:'애니 퀘스천즈', ko:'질문 있으신가요?', ex_en:'That covers everything. <strong>Any questions?</strong>', ex_ko:'이상으로 마치겠습니다. 질문 있으신가요?', tip:'💡 발표나 설명 끝에 꼭 넣어!', choices:['이제 끝났어요','질문 하지 마세요','질문 있으신가요?','대답 못 합니다'] },
+      { en:'I see your point', pron:'아이 씨 유어 포인트', pron_ko:'아이 씨 유어 포인트', ko:'무슨 말씀인지 알겠습니다', ex_en:'<strong>I see your point,</strong> but I have a different view.', ex_ko:'무슨 말씀인지 알겠습니다만, 저는 다른 견해가 있습니다.', tip:'💡 동의하지 않아도 상대방을 존중하는 표현!', choices:['모르겠습니다','무슨 말씀인지 알겠습니다','완전히 동의합니다','관심 없습니다'] },
+      { en:'Can you elaborate?', pron:'캔 유 일래보레이트?', pron_ko:'캔 유 일래버레이트', ko:'더 자세히 설명해 주시겠어요?', ex_en:'<strong>Can you elaborate</strong> on that point?', ex_ko:'그 부분을 더 자세히 설명해 주시겠어요?', tip:'💡 더 자세한 설명이 필요할 때!', choices:['그만 말씀해 주세요','더 자세히 설명해 주시겠어요?','이해했습니다','동의합니다'] },
+      { en:'I have a concern', pron:'아이 해브 어 컨선', pron_ko:'아이 해브 어 컨선', ko:'우려되는 부분이 있습니다', ex_en:'<strong>I have a concern</strong> about the timeline.', ex_ko:'일정에 대해 우려되는 부분이 있습니다.', tip:'💡 문제를 부드럽게 제기하는 표현!', choices:['문제없습니다','우려되는 부분이 있습니다','완벽합니다','동의합니다'] },
+      { en:'What is the timeline?', pron:'왓 이즈 더 타임라인?', pron_ko:'왓 이즈 더 타임라인', ko:'일정이 어떻게 되나요?', ex_en:'<strong>What is the timeline</strong> for this project?', ex_ko:'이 프로젝트의 일정이 어떻게 되나요?', tip:'💡 프로젝트나 작업 일정을 물을 때!', choices:['언제 취소되나요?','일정이 어떻게 되나요?','예산이 얼마인가요?','담당자가 누구인가요?'] },
+      { en:'That makes sense', pron:'댓 메이크스 센스', pron_ko:'댓 메이크스 센스', ko:'납득이 됩니다', ex_en:'<strong>That makes sense.</strong> I will update the plan.', ex_ko:'납득이 됩니다. 계획을 수정하겠습니다.', tip:'💡 이해하고 동의할 때 쓰는 자연스러운 표현!', choices:['말이 안 됩니다','납득이 됩니다','모르겠습니다','반대합니다'] },
+      { en:'What are the next steps?', pron:'왓 아 더 넥스트 스텝스?', pron_ko:'왓 아 더 넥스트 스텝스', ko:'다음 단계는 무엇인가요?', ex_en:'<strong>What are the next steps?</strong>', ex_ko:'다음 단계는 무엇인가요?', tip:'💡 회의 마무리에 꼭 물어봐야 할 것!', choices:['이전 단계는?','다음 단계는 무엇인가요?','취소 방법은?','시작 방법은?'] },
+      { en:'By when?', pron:'바이 웬?', pron_ko:'바이 웬', ko:'언제까지인가요?', ex_en:'<strong>By when</strong> do we need this completed?', ex_ko:'언제까지 완료해야 하나요?', tip:'💡 마감일을 물을 때 짧고 직접적인 표현!', choices:['왜 해야 하나요?','언제까지인가요?','누가 하나요?','어떻게 하나요?'] },
+      { en:'I am not sure about that', pron:'아이 엠 낫 슈어 어바웃 댓', pron_ko:'아이 엠 낫 슈어 어바웃 댓', ko:'그 부분은 확신이 없습니다', ex_en:'<strong>I am not sure about that.</strong> Let me verify.', ex_ko:'그 부분은 확신이 없습니다. 확인해 보겠습니다.', tip:'💡 모를 때 솔직하게 말하는 것도 능력!', choices:['완전히 알고 있습니다','그 부분은 확신이 없습니다','관심 없습니다','무시하겠습니다'] },
+      { en:'Can you share your screen?', pron:'캔 유 쉐어 유어 스크린?', pron_ko:'캔 유 쉐어 유어 스크린', ko:'화면 공유해 주시겠어요?', ex_en:'<strong>Can you share your screen?</strong>', ex_ko:'화면 공유해 주시겠어요?', tip:'💡 온라인 회의에서 필수 표현!', choices:['화면 끄세요','화면 공유해 주시겠어요?','카메라 끄세요','마이크 끄세요'] },
+      { en:'You are on mute', pron:'유 아 온 뮤트', pron_ko:'유 아 온 뮤트', ko:'음소거 상태입니다', ex_en:'<strong>You are on mute.</strong> Please unmute yourself.', ex_ko:'음소거 상태입니다. 음소거를 해제해 주세요.', tip:'💡 온라인 회의 단골 표현 ㅋㅋ!', choices:['잘 들립니다','음소거 상태입니다','카메라가 꺼졌습니다','연결이 끊겼습니다'] },
+      { en:'I agree with you', pron:'아이 어그리 위드 유', pron_ko:'아이 어그리 위드 유', ko:'동의합니다', ex_en:'<strong>I agree with you</strong> on this point.', ex_ko:'이 부분에 동의합니다.', tip:'💡 고개 끄덕이지 말고 I agree!라고 말해봐 ㅋㅋ', choices:['반대합니다','모르겠습니다','동의합니다','확인이 필요해요'] },
+      { en:'Could you repeat that?', pron:'쿠드 유 리핏 댓', pron_ko:'쿠쥬 리핏 댓', ko:'다시 말씀해 주시겠어요?', ex_en:'Sorry, <strong>could you repeat that?</strong>', ex_ko:'죄송한데, 다시 말씀해 주시겠어요?', tip:'💡 못 알아들었을 때 가장 기본 표현!', choices:['이해했습니다','다시 말씀해 주시겠어요?','그만하세요','틀렸습니다'] },
+      { en:'Could you speak more slowly?', pron:'쿠드 유 스픽 모어 슬로울리', pron_ko:'쿠쥬 스픽 모어 슬로울리', ko:'조금 천천히 말씀해 주시겠어요?', ex_en:'<strong>Could you speak more slowly?</strong>', ex_ko:'조금 천천히 말씀해 주시겠어요?', tip:'💡 너무 빠른 외국인한테 용감하게 써봐!', choices:['더 빨리 말해주세요','조금 천천히 말씀해 주시겠어요?','소리를 높여주세요','중단해주세요'] },
+      { en:'Can I ask a question?', pron:'캔 아이 애스크 어 퀘스천', pron_ko:'캔 아이 애스크 어 퀘스천', ko:'질문해도 될까요?', ex_en:'<strong>Can I ask a question?</strong>', ex_ko:'질문해도 될까요?', tip:'💡 말문을 열기 어려울 때 이 문장으로!', choices:['질문 없습니다','나중에 물어볼게요','질문해도 될까요?','대답 안 해도 돼요'] },
+      { en:'I understand', pron:'아이 언더스탠드', pron_ko:'아이 언더스탠드', ko:'이해했습니다', ex_en:'<strong>I understand.</strong> I will proceed as discussed.', ex_ko:'이해했습니다. 논의한 대로 진행하겠습니다.', tip:'💡 고개만 끄덕이지 말고 말로!', choices:['모르겠습니다','반대합니다','이해했습니다','나중에 볼게요'] },
+      { en:'proposal', pron:'/prəˈpoʊzəl/', pron_ko:'프러포우절', ko:'제안서', ex_en:'Please submit your <strong>proposal</strong> by next Friday.', ex_ko:'다음 주 금요일까지 제안서를 제출해 주세요.', tip:'💡 외부업체한테 계획을 요청할 때 Send us a proposal!', choices:['청구서','계약서','제안서','보고서'] },
+      { en:'quotation', pron:'/kwoʊˈteɪʃən/', pron_ko:'쿼테이션', ko:'견적서', ex_en:'Can you send us a <strong>quotation</strong> for this service?', ex_ko:'이 서비스에 대한 견적서를 보내주시겠어요?', tip:'💡 줄여서 quote라고도 해!', choices:['영수증','견적서','납품서','계약서'] },
+      { en:'contract', pron:'/ˈkɒntrækt/', pron_ko:'컨트랙트', ko:'계약서', ex_en:'We need to review the <strong>contract</strong> before signing.', ex_ko:'서명 전에 계약서를 검토해야 합니다.', tip:'💡 DocuSign으로 서명하는 바로 그것!', choices:['계약서','청구서','견적서','제안서'] },
+      { en:'negotiate', pron:'/nɪˈɡoʊʃieɪt/', pron_ko:'니고우쉬에이트', ko:'협상하다', ex_en:'We will need to <strong>negotiate</strong> the terms of the contract.', ex_ko:'계약 조건을 협상해야 할 것입니다.', tip:'💡 가격이나 조건을 조율할 때!', choices:['서명하다','거절하다','협상하다','수락하다'] },
+      { en:'terms and conditions', pron:'/tɜːrmz ænd kənˈdɪʃənz/', pron_ko:'텀즈 앤 컨디션즈', ko:'계약 조건', ex_en:'Please review the <strong>terms and conditions</strong> carefully.', ex_ko:'계약 조건을 꼼꼼히 검토해 주세요.', tip:'💡 계약서에 항상 나오는 T&C!', choices:['가격표','계약 조건','납기일','보증서'] },
+      { en:'scope of work', pron:'/skoʊp əv wɜːrk/', pron_ko:'스코웁 어브 워크', ko:'업무 범위', ex_en:'Let us clarify the <strong>scope of work</strong> first.', ex_ko:'먼저 업무 범위를 명확히 합시다.', tip:'💡 SOW라고도 해! 어디까지 해줄지 정하는 것.', choices:['업무 비용','업무 범위','업무 시간','업무 인원'] },
+      { en:'payment terms', pron:'/ˈpeɪmənt tɜːrmz/', pron_ko:'페이먼트 텀즈', ko:'결제 조건', ex_en:'Our standard <strong>payment terms</strong> are net 30 days.', ex_ko:'당사의 표준 결제 조건은 30일 후 지급입니다.', tip:'💡 net 30 = 청구서 받고 30일 내 지급!', choices:['결제 방법','결제 조건','결제 금액','결제 날짜'] },
+      { en:'due diligence', pron:'/djuː ˈdɪlɪdʒəns/', pron_ko:'듀 딜리전스', ko:'사전 검토, 실사', ex_en:'We need to conduct <strong>due diligence</strong> on this vendor.', ex_ko:'이 벤더에 대한 사전 검토가 필요합니다.', tip:'💡 계약 전 꼼꼼히 검토하는 과정!', choices:['빠른 결정','사전 검토, 실사','무시','즉시 서명'] },
+      { en:'purchase order', pron:'/ˈpɜːrtʃəs ˈɔːrdər/', pron_ko:'퍼처스 오더', ko:'발주서', ex_en:'Please issue a <strong>purchase order</strong> for this item.', ex_ko:'이 품목에 대한 발주서를 발행해 주세요.', tip:'💡 PO라고 줄여 써! 구매 공식 문서.', choices:['청구서','발주서','견적서','계약서'] },
+      { en:'deliverable', pron:'/dɪˈlɪvərəbəl/', pron_ko:'딜리버러블', ko:'납품물, 산출물', ex_en:'The key <strong>deliverables</strong> are listed in the contract.', ex_ko:'주요 납품물은 계약서에 명시되어 있습니다.', tip:'💡 프로젝트 결과로 제출해야 하는 것들!', choices:['시작물','납품물, 산출물','취소물','보류물'] },
+      { en:'NDA', pron:'/en diː eɪ/', pron_ko:'엔디에이', ko:'비밀유지계약', ex_en:'Please sign the <strong>NDA</strong> before we proceed.', ex_ko:'진행 전에 비밀유지계약서에 서명해 주세요.', tip:'💡 Non-Disclosure Agreement! 정보 유출 방지 계약.', choices:['공개 계약','비밀유지계약','구매 계약','임대 계약'] },
+      { en:'RFP', pron:'/ɑːr ef piː/', pron_ko:'알에프피', ko:'제안요청서', ex_en:'We sent an <strong>RFP</strong> to three vendors.', ex_ko:'세 곳의 벤더에 제안요청서를 보냈습니다.', tip:'💡 Request for Proposal! 여러 업체에 제안 요청할 때.', choices:['제안서','제안요청서','계약서','견적서'] },
+      { en:'warranty', pron:'/ˈwɒrənti/', pron_ko:'워런티', ko:'품질 보증', ex_en:'The product comes with a 2-year <strong>warranty</strong>.', ex_ko:'제품에는 2년 품질 보증이 포함됩니다.', tip:'💡 구매 후 문제 발생 시 보장해주는 것!', choices:['청구서','품질 보증','반품 정책','할인'] },
+      { en:'outsource', pron:'/ˈaʊtsɔːrs/', pron_ko:'아웃소스', ko:'외주를 주다', ex_en:'We decided to <strong>outsource</strong> the IT support.', ex_ko:'IT 지원을 외주로 결정했습니다.', tip:'💡 회사 내부가 아닌 외부에 업무를 맡기는 것!', choices:['내부에서 하다','외주를 주다','취소하다','보류하다'] },
+      { en:'compliance', pron:'/kəmˈplaɪəns/', pron_ko:'컴플라이언스', ko:'법규 준수', ex_en:'All vendors must meet our <strong>compliance</strong> standards.', ex_ko:'모든 벤더는 당사의 법규 준수 기준을 충족해야 합니다.', tip:'💡 규정이나 법률을 따르는 것!', choices:['위반','법규 준수','선택 사항','권장 사항'] },
+      { en:'procurement', pron:'/prəˈkjʊərmənt/', pron_ko:'프러큐어먼트', ko:'조달, 구매', ex_en:'The <strong>procurement</strong> team handles all vendor contracts.', ex_ko:'조달팀이 모든 벤더 계약을 처리합니다.', tip:'💡 물건이나 서비스를 구매하는 전체 과정!', choices:['판매','조달, 구매','배송','반품'] },
+      { en:'lead time', pron:'/liːd taɪm/', pron_ko:'리드 타임', ko:'납기 기간', ex_en:'The <strong>lead time</strong> for this product is 4 weeks.', ex_ko:'이 제품의 납기 기간은 4주입니다.', tip:'💡 주문부터 납품까지 걸리는 시간!', choices:['배송 시간','납기 기간','제조 시간','검수 시간'] },
+      { en:'point of contact', pron:'/pɔɪnt əv ˈkɒntækt/', pron_ko:'포인트 어브 컨택트', ko:'담당 연락처', ex_en:'Who is the <strong>point of contact</strong> for this project?', ex_ko:'이 프로젝트의 담당 연락처가 누구인가요?', tip:'💡 POC라고 줄여! 누구한테 연락할지.', choices:['프로젝트 관리자','담당 연락처','팀 전체','아무나'] },
+      { en:'handover', pron:'/ˈhændoʊvər/', pron_ko:'핸도버', ko:'인수인계', ex_en:'Please prepare a proper <strong>handover</strong> document.', ex_ko:'제대로 된 인수인계 문서를 준비해 주세요.', tip:'💡 업무나 프로젝트를 넘겨주는 것!', choices:['시작','인수인계','취소','보류'] },
+      { en:'kickoff meeting', pron:'/ˈkɪkɒf ˈmiːtɪŋ/', pron_ko:'킥오프 미팅', ko:'착수 회의', ex_en:'Let us schedule a <strong>kickoff meeting</strong> next week.', ex_ko:'다음 주 착수 회의를 일정 잡읍시다.', tip:'💡 프로젝트 시작할 때 첫 번째 회의!', choices:['종료 회의','착수 회의','검토 회의','취소 회의'] },
+      { en:'penalty clause', pron:'/ˈpɛnəlti klɔːz/', pron_ko:'페널티 클로즈', ko:'위약금 조항', ex_en:'The contract includes a <strong>penalty clause</strong> for delays.', ex_ko:'계약에는 지연에 대한 위약금 조항이 포함되어 있습니다.', tip:'💡 늦으면 돈 내야 하는 조항!', choices:['보너스 조항','위약금 조항','할인 조항','연장 조항'] },
+      { en:'MOQ', pron:'/em oʊ kjuː/', pron_ko:'엠오큐', ko:'최소 주문 수량', ex_en:'The <strong>MOQ</strong> for this product is 100 units.', ex_ko:'이 제품의 최소 주문 수량은 100개입니다.', tip:'💡 Minimum Order Quantity! 이 숫자 이상 주문해야 해.', choices:['최대 주문 수량','최소 주문 수량','평균 주문 수량','권장 주문 수량'] },
+      { en:'force majeure', pron:'/fɔːrs məˈʒɜːr/', pron_ko:'포스 마저', ko:'불가항력', ex_en:'The delay was due to <strong>force majeure</strong>.', ex_ko:'지연은 불가항력으로 인한 것이었습니다.', tip:'💡 천재지변 등 어쩔 수 없는 상황! 계약서에 자주 등장.', choices:['고의적 지연','불가항력','예상된 문제','관리 실패'] },
+      { en:'letter of intent', pron:'/ˈlɛtər əv ɪnˈtɛnt/', pron_ko:'레터 어브 인텐트', ko:'의향서', ex_en:'Please sign the <strong>letter of intent</strong> first.', ex_ko:'먼저 의향서에 서명해 주세요.', tip:'💡 LOI라고 줄여! 정식 계약 전 의향 표명 문서.', choices:['최종 계약서','의향서','취소 통보','거절서'] },
+      { en:'advance payment', pron:'/ədˈvɑːns ˈpeɪmənt/', pron_ko:'어드밴스 페이먼트', ko:'선불, 선금', ex_en:'We require a 30% <strong>advance payment</strong>.', ex_ko:'30% 선금을 요구합니다.', tip:'💡 서비스나 상품 제공 전에 미리 지급하는 금액!', choices:['후불','선불, 선금','분할 지급','할인 지급'] }
+    ]
+  },
+  {
+    id: 'eyewear',
+    title: '아이웨어 핵심 단어',
+    icon: '🕶️',
+    color: 'purple',
+    desc: '안경 업계에서 매일 쓰는 핵심 단어',
+    words: [
+      { en:'prescription', pron:'/prɪˈskrɪpʃən/', pron_ko:'프리스크립션', ko:'처방전, 도수', ex_en:'This frame is compatible with <strong>prescription</strong> lenses.', ex_ko:'이 프레임은 도수 렌즈와 호환됩니다.', tip:'💡 Rx라고도 줄여 써! 고객이 Rx lenses라고 하면 도수 렌즈.', choices:['선글라스','처방전, 도수','안경 케이스','렌즈 코팅'] },
+      { en:'rimless', pron:'/ˈrɪmləs/', pron_ko:'림리스', ko:'무테 안경', ex_en:'The <strong>rimless</strong> design gives a minimal aesthetic.', ex_ko:'무테 디자인은 미니멀한 느낌을 줍니다.', tip:'💡 rim(테두리) + less(없는) = 무테!', choices:['반무테','무테 안경','풀테','오버사이즈'] },
+      { en:'optical', pron:'/ˈɒptɪkəl/', pron_ko:'옵티컬', ko:'광학의, 안경 관련', ex_en:'We supply <strong>optical</strong> frames to over 500 retailers.', ex_ko:'저희는 500개 이상의 소매점에 안경 프레임을 공급합니다.', tip:'💡 optical store = 안경점. 우리 업계의 핵심 단어!', choices:['디지털의','광학의, 안경 관련','패션의','의료의'] },
+      { en:'frame', pron:'/freɪm/', pron_ko:'프레임', ko:'안경테', ex_en:'This <strong>frame</strong> is made of titanium.', ex_ko:'이 안경테는 티타늄으로 만들어졌습니다.', tip:'💡 안경테 = frame. 우리 회사 주요 상품이 바로 이것!', choices:['렌즈','안경테','케이스','안경줄'] },
+      { en:'lens', pron:'/lɛnz/', pron_ko:'렌즈', ko:'렌즈', ex_en:'The <strong>lens</strong> has anti-reflective coating.', ex_ko:'렌즈에 반사 방지 코팅이 되어 있습니다.', tip:'💡 복수는 lenses! 안경 렌즈, 카메라 렌즈 모두 lens.', choices:['테','렌즈','코팅','케이스'] },
+      { en:'anti-reflective', pron:'/ænti rɪˈflɛktɪv/', pron_ko:'앤티 리플렉티브', ko:'반사 방지의', ex_en:'Our lenses come with <strong>anti-reflective</strong> coating as standard.', ex_ko:'저희 렌즈는 기본으로 반사 방지 코팅이 포함됩니다.', tip:'💡 AR coating이라고도 해! 빛 반사를 줄여주는 코팅.', choices:['자외선 차단의','반사 방지의','블루라이트 차단의','편광의'] },
+      { en:'titanium', pron:'/taɪˈteɪniəm/', pron_ko:'타이테이니엄', ko:'티타늄', ex_en:'This frame is crafted from lightweight <strong>titanium</strong>.', ex_ko:'이 프레임은 가벼운 티타늄으로 제작되었습니다.', tip:'💡 가볍고 강한 고급 소재! 프리미엄 프레임에 자주 사용.', choices:['플라스틱','알루미늄','티타늄','스틸'] },
+      { en:'UV protection', pron:'/juː viː prəˈtɛkʃən/', pron_ko:'유브이 프러텍션', ko:'자외선 차단', ex_en:'All our sunglasses provide 100% <strong>UV protection</strong>.', ex_ko:'저희 모든 선글라스는 100% 자외선을 차단합니다.', tip:'💡 선글라스 설명할 때 필수! UV = ultraviolet(자외선).', choices:['청광 차단','자외선 차단','먼지 차단','충격 방지'] },
+      { en:'polarized', pron:'/ˈpoʊlərɑɪzd/', pron_ko:'포울러라이즈드', ko:'편광', ex_en:'These are <strong>polarized</strong> lenses for outdoor use.', ex_ko:'야외용 편광 렌즈입니다.', tip:'💡 눈부심 차단 렌즈! 운전할 때 최고.', choices:['일반','편광','변색','미러'] },
+      { en:'acetate', pron:'/ˈæsɪteɪt/', pron_ko:'애서테이트', ko:'아세테이트', ex_en:'This frame is made from high-quality <strong>acetate</strong>.', ex_ko:'이 프레임은 고품질 아세테이트로 만들어졌습니다.', tip:'💡 프리미엄 플라스틱 소재! 색감이 풍부해.', choices:['금속','아세테이트','나무','고무'] },
+      { en:'bridge', pron:'/brɪdʒ/', pron_ko:'브리지', ko:'코받침대', ex_en:'The <strong>bridge</strong> width is 18mm.', ex_ko:'코받침대 너비는 18mm입니다.', tip:'💡 안경의 코 위에 걸치는 부분!', choices:['렌즈','코받침대','다리','힌지'] },
+      { en:'temple', pron:'/ˈtɛmpəl/', pron_ko:'템플', ko:'안경 다리', ex_en:'The <strong>temples</strong> are adjustable for comfort.', ex_ko:'편안함을 위해 안경 다리는 조절 가능합니다.', tip:'💡 귀에 걸치는 안경 다리 부분!', choices:['렌즈','코받침대','안경 다리','힌지'] },
+      { en:'hinge', pron:'/hɪndʒ/', pron_ko:'힌지', ko:'힌지, 경첩', ex_en:'This frame features a spring <strong>hinge</strong>.', ex_ko:'이 프레임은 스프링 힌지를 갖추고 있습니다.', tip:'💡 안경테와 다리를 연결하는 부분!', choices:['렌즈','코받침대','다리','힌지, 경첩'] },
+      { en:'nose pad', pron:'/noʊz pæd/', pron_ko:'노우즈 패드', ko:'코패드', ex_en:'The <strong>nose pads</strong> are adjustable.', ex_ko:'코패드는 조절 가능합니다.', tip:'💡 코에 닿는 작은 패드!', choices:['렌즈 코팅','코패드','힌지','다리'] },
+      { en:'progressive lens', pron:'/prəˈɡrɛsɪv lɛnz/', pron_ko:'프러그레시브 렌즈', ko:'누진 렌즈', ex_en:'She needs <strong>progressive lenses</strong> for reading.', ex_ko:'독서를 위해 누진 렌즈가 필요합니다.', tip:'💡 원거리, 중거리, 근거리 모두 가능한 렌즈!', choices:['단초점 렌즈','누진 렌즈','편광 렌즈','변색 렌즈'] },
+      { en:'photochromic', pron:'/ˌfoʊtoʊˈkroʊmɪk/', pron_ko:'포토크로믹', ko:'변색 렌즈', ex_en:'<strong>Photochromic</strong> lenses darken in sunlight.', ex_ko:'변색 렌즈는 햇빛에서 어두워집니다.', tip:'💡 실내에선 투명, 야외에선 선글라스처럼!', choices:['편광 렌즈','변색 렌즈','블루라이트 렌즈','미러 렌즈'] },
+      { en:'blue light blocking', pron:'/bluː laɪt ˈblɒkɪŋ/', pron_ko:'블루 라이트 블라킹', ko:'블루라이트 차단', ex_en:'These lenses have <strong>blue light blocking</strong> coating.', ex_ko:'이 렌즈에는 블루라이트 차단 코팅이 되어 있습니다.', tip:'💡 스마트폰, 모니터 사용자에게 필수!', choices:['자외선 차단','블루라이트 차단','반사 방지','먼지 방지'] },
+      { en:'lens index', pron:'/lɛnz ˈɪndɛks/', pron_ko:'렌즈 인덱스', ko:'렌즈 굴절률', ex_en:'High <strong>lens index</strong> means thinner lenses.', ex_ko:'높은 굴절률은 더 얇은 렌즈를 의미합니다.', tip:'💡 숫자가 높을수록 렌즈가 얇아져!', choices:['렌즈 색상','렌즈 굴절률','렌즈 크기','렌즈 무게'] },
+      { en:'full-rim', pron:'/fʊl rɪm/', pron_ko:'풀 림', ko:'풀테', ex_en:'This is a classic <strong>full-rim</strong> frame.', ex_ko:'이것은 클래식 풀테 프레임입니다.', tip:'💡 렌즈 전체를 테가 감싸는 스타일!', choices:['무테','반무테','풀테','오픈테'] },
+      { en:'semi-rimless', pron:'/ˈsɛmi ˈrɪmləs/', pron_ko:'세미 림리스', ko:'반무테', ex_en:'The <strong>semi-rimless</strong> design is very popular.', ex_ko:'반무테 디자인이 매우 인기입니다.', tip:'💡 위쪽만 테가 있는 스타일!', choices:['풀테','반무테','무테','오버사이즈'] },
+      { en:'fitting', pron:'/ˈfɪtɪŋ/', pron_ko:'피팅', ko:'피팅, 맞춤 조정', ex_en:'Please come in for a proper <strong>fitting</strong>.', ex_ko:'제대로 된 피팅을 위해 방문해 주세요.', tip:'💡 안경을 얼굴에 맞게 조정하는 것!', choices:['구매','피팅, 맞춤 조정','반품','교환'] },
+      { en:'mirror coating', pron:'/ˈmɪrər ˈkoʊtɪŋ/', pron_ko:'미러 코팅', ko:'미러 코팅', ex_en:'Aviator frames often have <strong>mirror coating</strong>.', ex_ko:'에비에이터 프레임은 종종 미러 코팅이 되어 있습니다.', tip:'💡 렌즈 표면이 거울처럼 반사되는 코팅!', choices:['반사 방지 코팅','미러 코팅','자외선 코팅','방수 코팅'] },
+      { en:'scratch resistant', pron:'/skrætʃ rɪˈzɪstənt/', pron_ko:'스크래치 리지스턴트', ko:'스크래치 방지', ex_en:'All our lenses are <strong>scratch resistant</strong>.', ex_ko:'저희 모든 렌즈는 스크래치 방지 처리되어 있습니다.', tip:'💡 흠집이 잘 안 나는 코팅!', choices:['스크래치 발생','스크래치 방지','먼지 방지','물 방지'] },
+      { en:'water repellent', pron:'/ˈwɔːtər rɪˈpɛlənt/', pron_ko:'워터 리펠런트', ko:'발수 코팅', ex_en:'The <strong>water repellent</strong> coating keeps lenses clean.', ex_ko:'발수 코팅이 렌즈를 깨끗하게 유지합니다.', tip:'💡 빗물이나 물방울을 튕겨내는 코팅!', choices:['흡수 코팅','발수 코팅','반사 코팅','색상 코팅'] },
+      { en:'cleaning cloth', pron:'/ˈkliːnɪŋ klɒθ/', pron_ko:'클리닝 클로쓰', ko:'클리닝 천', ex_en:'Use the <strong>cleaning cloth</strong> to wipe the lenses.', ex_ko:'클리닝 천으로 렌즈를 닦으세요.', tip:'💡 안경 닦는 천! microfiber cloth라고도 해.', choices:['케이스','클리닝 천','보증서','나사'] },
+      { en:'aviator', pron:'/ˈeɪvieɪtər/', pron_ko:'에이비에이터', ko:'에비에이터 스타일', ex_en:'The <strong>aviator</strong> style never goes out of fashion.', ex_ko:'에비에이터 스타일은 유행을 타지 않습니다.', tip:'💡 조종사 안경처럼 생긴 클래식 스타일!', choices:['라운드','에비에이터 스타일','캣아이','스퀘어'] },
+      { en:'cat-eye', pron:'/kæt aɪ/', pron_ko:'캣 아이', ko:'캣아이 스타일', ex_en:'The <strong>cat-eye</strong> frame is very feminine.', ex_ko:'캣아이 프레임은 매우 여성스럽습니다.', tip:'💡 고양이 눈처럼 끝이 올라간 스타일!', choices:['에비에이터','캣아이 스타일','라운드','스퀘어'] },
+      { en:'oversized', pron:'/ˈoʊvərsaɪzd/', pron_ko:'오버사이즈드', ko:'오버사이즈', ex_en:'The <strong>oversized</strong> trend is still popular this year.', ex_ko:'오버사이즈 트렌드는 올해도 인기입니다.', tip:'💡 크고 넓은 프레임이 특징!', choices:['미니사이즈','오버사이즈','일반 사이즈','중간 사이즈'] },
+      { en:'tortoiseshell', pron:'/ˈtɔːrtəsʃɛl/', pron_ko:'토터스쉘', ko:'대모 패턴', ex_en:'The <strong>tortoiseshell</strong> pattern is always in style.', ex_ko:'대모 패턴은 항상 스타일리시합니다.', tip:'💡 갈색과 검정이 섞인 클래식 패턴!', choices:['단색','대모 패턴','줄무늬','투명'] },
+      { en:'gradient lens', pron:'/ˈɡreɪdiənt lɛnz/', pron_ko:'그레이디언트 렌즈', ko:'그라데이션 렌즈', ex_en:'The <strong>gradient lens</strong> goes from dark to light.', ex_ko:'그라데이션 렌즈는 위에서 아래로 점점 밝아집니다.', tip:'💡 위는 진하고 아래로 갈수록 투명해지는 렌즈!', choices:['단색 렌즈','그라데이션 렌즈','미러 렌즈','편광 렌즈'] },
+      { en:'frame size', pron:'/freɪm saɪz/', pron_ko:'프레임 사이즈', ko:'프레임 사이즈', ex_en:'The <strong>frame size</strong> is 52-18-140.', ex_ko:'프레임 사이즈는 52-18-140입니다.', tip:'💡 렌즈 직경-브릿지 너비-다리 길이!', choices:['프레임 색상','프레임 사이즈','프레임 무게','프레임 소재'] },
+      { en:'diopter', pron:'/daɪˈɒptər/', pron_ko:'다이옵터', ko:'디옵터, 도수 단위', ex_en:'The prescription is -2.5 <strong>diopters</strong>.', ex_ko:'처방은 -2.5 디옵터입니다.', tip:'💡 안경 도수의 단위! 숫자가 클수록 도수가 세.', choices:['밀리미터','디옵터, 도수 단위','그램','인치'] },
+      { en:'spring hinge', pron:'/sprɪŋ hɪndʒ/', pron_ko:'스프링 힌지', ko:'스프링 힌지', ex_en:'The <strong>spring hinge</strong> provides extra flexibility.', ex_ko:'스프링 힌지는 추가적인 유연성을 제공합니다.', tip:'💡 귀 쪽으로 벌어지는 탄성 힌지!', choices:['일반 힌지','스프링 힌지','금속 힌지','나사 힌지'] },
+      { en:'dispensing optician', pron:'/dɪˈspɛnsɪŋ ɒpˈtɪʃən/', pron_ko:'디스펜싱 옵티션', ko:'안경사', ex_en:'The <strong>dispensing optician</strong> will fit your glasses.', ex_ko:'안경사가 안경을 맞춰드릴 것입니다.', tip:'💡 안경을 처방하고 맞춰주는 전문가!', choices:['안과 의사','안경사','렌즈 제조사','프레임 디자이너'] },
+      { en:'limited edition', pron:'/ˈlɪmɪtɪd ɪˈdɪʃən/', pron_ko:'리미티드 에디션', ko:'한정판', ex_en:'This is a <strong>limited edition</strong> collaboration frame.', ex_ko:'이것은 한정판 콜라보레이션 프레임입니다.', tip:'💡 수량 한정! 럭셔리 브랜드의 핵심 전략.', choices:['일반판','한정판','보급판','기본판'] },
+      { en:'retail price', pron:'/ˈriːteɪl praɪs/', pron_ko:'리테일 프라이스', ko:'소비자 가격', ex_en:'The <strong>retail price</strong> includes VAT.', ex_ko:'소비자 가격에는 부가세가 포함됩니다.', tip:'💡 소비자가 실제로 구매하는 가격!', choices:['도매 가격','소비자 가격','할인 가격','원가'] },
+      { en:'ophthalmic', pron:'/ɒfˈθælmɪk/', pron_ko:'옵쌜믹', ko:'안과의', ex_en:'We specialize in <strong>ophthalmic</strong> frames.', ex_ko:'저희는 안과용 프레임을 전문으로 합니다.', tip:'💡 눈/안과와 관련된 의학 용어!', choices:['치과의','안과의','이비인후과의','피부과의'] },
+      { en:'eyewear', pron:'/ˈaɪwɛər/', pron_ko:'아이웨어', ko:'아이웨어', ex_en:'Kering <strong>Eyewear</strong> is a global leader.', ex_ko:'케어링 아이웨어는 글로벌 리더입니다.', tip:'💡 우리 회사 이름에도 있는 바로 그 단어!', choices:['핸드백','아이웨어','시계','향수'] },
+      { en:'branded', pron:'/ˈbrænd ɪd/', pron_ko:'브랜디드', ko:'브랜드 제품의', ex_en:'We only sell <strong>branded</strong> eyewear.', ex_ko:'저희는 브랜드 아이웨어만 판매합니다.', tip:'💡 특정 유명 브랜드가 붙은 제품!', choices:['무브랜드의','브랜드 제품의','중고의','모조품의'] },
+      { en:'frame adjustment', pron:'/freɪm əˈdʒʌstmənt/', pron_ko:'프레임 어저스트먼트', ko:'안경테 조정', ex_en:'We offer free <strong>frame adjustment</strong> services.', ex_ko:'무료 안경테 조정 서비스를 제공합니다.', tip:'💡 안경이 흘러내리면 조정 받으세요!', choices:['안경테 교체','안경테 조정','렌즈 교체','케이스 교체'] },
+      { en:'wayfarer', pron:'/ˈweɪfɛərər/', pron_ko:'웨이페어러', ko:'웨이파러 스타일', ex_en:'The <strong>wayfarer</strong> is a timeless classic.', ex_ko:'웨이파러는 시대를 초월한 클래식입니다.', tip:'💡 레이밴의 대표 스타일!', choices:['라운드','에비에이터','웨이파러 스타일','캣아이'] },
+      { en:'lens tint', pron:'/lɛnz tɪnt/', pron_ko:'렌즈 틴트', ko:'렌즈 색상', ex_en:'We offer various <strong>lens tints</strong> for sunglasses.', ex_ko:'선글라스용 다양한 렌즈 색상을 제공합니다.', tip:'💡 렌즈의 색! 갈색, 회색, 녹색 등.', choices:['렌즈 크기','렌즈 색상','렌즈 두께','렌즈 무게'] },
+      { en:'case', pron:'/keɪs/', pron_ko:'케이스', ko:'안경 케이스', ex_en:'Every frame comes with a protective <strong>case</strong>.', ex_ko:'모든 프레임에는 보호 케이스가 포함됩니다.', tip:'💡 안경 보관하는 케이스!', choices:['렌즈','안경 케이스','클리닝 천','나사'] },
+      { en:'silhouette', pron:'/ˌsɪluˈɛt/', pron_ko:'실루엣', ko:'실루엣, 전체적인 형태', ex_en:'The round <strong>silhouette</strong> is trending this season.', ex_ko:'둥근 실루엣이 이번 시즌 트렌드입니다.', tip:'💡 안경의 전체적인 모양이나 윤곽!', choices:['색상','실루엣, 전체적인 형태','소재','코팅'] },
+      { en:'sunglasses', pron:'/ˈsʌnɡlɑːsɪz/', pron_ko:'선글래시즈', ko:'선글라스', ex_en:'Our <strong>sunglasses</strong> collection is very popular.', ex_ko:'저희 선글라스 컬렉션은 매우 인기입니다.', tip:'💡 shades라고도 불러!', choices:['안경','선글라스','고글','보안경'] },
+      { en:'nose bridge', pron:'/noʊz brɪdʒ/', pron_ko:'노우즈 브리지', ko:'코 브릿지', ex_en:'The <strong>nose bridge</strong> sits comfortably on the nose.', ex_ko:'코 브릿지가 코 위에 편안하게 얹힙니다.', tip:'💡 안경의 코 부분 전체를 가리키기도 해!', choices:['렌즈','코 브릿지','다리','힌지'] },
+      { en:'lens diameter', pron:'/lɛnz daɪˈæmɪtər/', pron_ko:'렌즈 다이애미터', ko:'렌즈 직경', ex_en:'The <strong>lens diameter</strong> is 52mm.', ex_ko:'렌즈 직경은 52mm입니다.', tip:'💡 안경 사이즈를 표시하는 숫자 중 하나!', choices:['렌즈 무게','렌즈 직경','렌즈 색상','렌즈 두께'] },
+      { en:'fashion frame', pron:'/ˈfæʃən freɪm/', pron_ko:'패션 프레임', ko:'패션 프레임', ex_en:'This is a trendy <strong>fashion frame</strong>.', ex_ko:'이것은 트렌디한 패션 프레임입니다.', tip:'💡 도수 없이 패션 목적으로 쓰는 안경!', choices:['도수 프레임','패션 프레임','스포츠 프레임','안전 프레임'] },
+      { en:'hard case', pron:'/hɑːrd keɪs/', pron_ko:'하드 케이스', ko:'하드 케이스', ex_en:'This frame comes with a premium <strong>hard case</strong>.', ex_ko:'이 프레임에는 프리미엄 하드 케이스가 포함됩니다.', tip:'💡 충격으로부터 안경을 보호하는 단단한 케이스!', choices:['소프트 케이스','하드 케이스','파우치','상자'] },
+      { en:'warranty card', pron:'/ˈwɒrənti kɑːrd/', pron_ko:'워런티 카드', ko:'보증서', ex_en:'Please keep your <strong>warranty card</strong> safe.', ex_ko:'보증서를 안전하게 보관하세요.', tip:'💡 제품 보증을 증명하는 카드!', choices:['영수증','보증서','가격표','설명서'] }
+    ]
+  },
+  {
+    id: 'fashion',
+    title: '패션 핵심 단어',
+    icon: '👗',
+    color: 'yellow',
+    desc: '럭셔리 패션 업계에서 쓰는 핵심 단어',
+    words: [
+      { en:'luxury', pron:'/ˈlʌkʃəri/', pron_ko:'럭셔리', ko:'럭셔리, 명품', ex_en:'Kering is a global <strong>luxury</strong> group.', ex_ko:'케어링은 글로벌 럭셔리 그룹입니다.', tip:'💡 우리 회사를 설명하는 핵심 단어!', choices:['대중적인','럭셔리, 명품','저렴한','일반적인'] },
+      { en:'heritage', pron:'/ˈhɛrɪtɪdʒ/', pron_ko:'헤리티지', ko:'헤리티지, 전통', ex_en:'Gucci has a rich <strong>heritage</strong> of Italian craftsmanship.', ex_ko:'구찌는 이탈리아 장인 정신의 풍부한 헤리티지를 가지고 있습니다.', tip:'💡 럭셔리 브랜드에서 가장 자주 쓰는 단어!', choices:['현대적인','헤리티지, 전통','트렌드','혁신'] },
+      { en:'craftsmanship', pron:'/ˈkræftsmənʃɪp/', pron_ko:'크래프츠맨쉽', ko:'장인 정신', ex_en:'Our products reflect exceptional <strong>craftsmanship</strong>.', ex_ko:'저희 제품은 뛰어난 장인 정신을 반영합니다.', tip:'💡 명품 브랜드 카탈로그에서 항상 나오는 단어!', choices:['대량 생산','장인 정신','저렴한 생산','빠른 제조'] },
+      { en:'seasonal', pron:'/ˈsiːzənəl/', pron_ko:'시즈널', ko:'시즌별의', ex_en:'The <strong>seasonal</strong> collection will be presented in Milan.', ex_ko:'시즌 컬렉션은 밀라노에서 선보일 예정입니다.', tip:'💡 패션은 SS(봄여름)와 FW(가을겨울) 두 시즌!', choices:['연간의','시즌별의','매월의','매주의'] },
+      { en:'retail', pron:'/ˈriːteɪl/', pron_ko:'리테일', ko:'소매, 리테일', ex_en:'Our products are available at all major <strong>retail</strong> stores.', ex_ko:'당사 제품은 모든 주요 소매점에서 구매하실 수 있습니다.', tip:'💡 retail(소매) ↔ wholesale(도매)!', choices:['도매','소매, 리테일','온라인','할인'] },
+      { en:'collection', pron:'/kəˈlɛkʃən/', pron_ko:'컬렉션', ko:'컬렉션, 신제품 라인', ex_en:'The new Spring <strong>collection</strong> launches in February.', ex_ko:'새 봄 컬렉션은 2월에 출시됩니다.', tip:'💡 패션에서 collection = 시즌별 신제품 전체 라인!', choices:['할인 행사','컬렉션, 신제품 라인','재고','샘플'] },
+      { en:'wholesale', pron:'/ˈhoʊlseɪl/', pron_ko:'홀세일', ko:'도매', ex_en:'Our <strong>wholesale</strong> price list will be updated next quarter.', ex_ko:'도매 가격표는 다음 분기에 업데이트됩니다.', tip:'💡 wholesale(도매) ↔ retail(소매)!', choices:['소매','도매','할인','정가'] },
+      { en:'runway', pron:'/ˈrʌnweɪ/', pron_ko:'런웨이', ko:'런웨이, 패션쇼 무대', ex_en:'The models walked the <strong>runway</strong> in Paris.', ex_ko:'모델들이 파리에서 런웨이를 걸었습니다.', tip:'💡 패션쇼에서 모델이 걷는 무대!', choices:['백스테이지','런웨이, 패션쇼 무대','피팅룸','스튜디오'] },
+      { en:'fashion week', pron:'/ˈfæʃən wiːk/', pron_ko:'패션 위크', ko:'패션 위크', ex_en:'Milan <strong>Fashion Week</strong> is next month.', ex_ko:'밀라노 패션 위크가 다음 달입니다.', tip:'💡 세계 4대 패션 위크: 뉴욕, 런던, 밀라노, 파리!', choices:['패션 판매','패션 위크','패션 시험','패션 교육'] },
+      { en:'capsule collection', pron:'/ˈkæpsjuːl kəˈlɛkʃən/', pron_ko:'캡슐 컬렉션', ko:'캡슐 컬렉션', ex_en:'They released a special <strong>capsule collection</strong>.', ex_ko:'그들은 특별 캡슐 컬렉션을 출시했습니다.', tip:'💡 소수의 아이템으로 구성된 작은 컬렉션!', choices:['메인 컬렉션','캡슐 컬렉션','시즌 컬렉션','아카이브 컬렉션'] },
+      { en:'collaboration', pron:'/kəˌlæbəˈreɪʃən/', pron_ko:'컬래버레이션', ko:'콜라보레이션', ex_en:'The brand announced a <strong>collaboration</strong> with an artist.', ex_ko:'브랜드는 아티스트와의 콜라보레이션을 발표했습니다.', tip:'💡 두 브랜드나 아티스트가 함께 만드는 것!', choices:['경쟁','콜라보레이션','인수합병','분리'] },
+      { en:'haute couture', pron:'/oʊt kuːˈtjʊər/', pron_ko:'오트 쿠튀르', ko:'오트쿠튀르, 고급 맞춤복', ex_en:'The brand is known for its <strong>haute couture</strong> designs.', ex_ko:'그 브랜드는 오트쿠튀르 디자인으로 유명합니다.', tip:'💡 프랑스어! 최고급 맞춤 패션의 정수.', choices:['대중 패션','오트쿠튀르, 고급 맞춤복','스트리트 패션','캐주얼'] },
+      { en:'atelier', pron:'/ˌætəˈljeɪ/', pron_ko:'아틀리에', ko:'아틀리에, 작업실', ex_en:'The designer works in a private <strong>atelier</strong> in Paris.', ex_ko:'디자이너는 파리의 개인 아틀리에에서 작업합니다.', tip:'💡 프랑스어! 고급 디자이너의 작업 공간.', choices:['공장','아틀리에, 작업실','창고','쇼룸'] },
+      { en:'trade show', pron:'/treɪd ʃoʊ/', pron_ko:'트레이드 쇼', ko:'무역 박람회', ex_en:'We will exhibit at the eyewear <strong>trade show</strong> in Milan.', ex_ko:'밀라노 아이웨어 무역 박람회에 참가합니다.', tip:'💡 업계 관계자들이 모이는 전시회!', choices:['소비자 박람회','무역 박람회','취업 박람회','식품 박람회'] },
+      { en:'sustainable fashion', pron:'/səˈsteɪnəbəl ˈfæʃən/', pron_ko:'서스테이너블 패션', ko:'지속 가능한 패션', ex_en:'We are committed to <strong>sustainable fashion</strong> practices.', ex_ko:'저희는 지속 가능한 패션 실천에 헌신합니다.', tip:'💡 환경을 생각하는 패션! 요즘 럭셔리의 핵심 키워드.', choices:['일회용 패션','지속 가능한 패션','저렴한 패션','빠른 패션'] },
+      { en:'brand ambassador', pron:'/brænd æmˈbæsədər/', pron_ko:'브랜드 앰배서더', ko:'브랜드 앰배서더', ex_en:'She is the <strong>brand ambassador</strong> for our new collection.', ex_ko:'그녀는 새 컬렉션의 브랜드 앰배서더입니다.', tip:'💡 브랜드를 대표하는 유명인!', choices:['브랜드 직원','브랜드 앰배서더','브랜드 경쟁자','브랜드 비평가'] },
+      { en:'press day', pron:'/prɛs deɪ/', pron_ko:'프레스 데이', ko:'프레스데이', ex_en:'Media will attend the <strong>press day</strong> next Tuesday.', ex_ko:'다음 화요일에 언론이 프레스데이에 참석합니다.', tip:'💡 미디어에게 신 컬렉션을 먼저 보여주는 날!', choices:['고객의 날','프레스데이','직원의 날','세일의 날'] },
+      { en:'trunk show', pron:'/trʌŋk ʃoʊ/', pron_ko:'트렁크 쇼', ko:'트렁크쇼', ex_en:'We are hosting a <strong>trunk show</strong> this weekend.', ex_ko:'이번 주말에 트렁크쇼를 개최합니다.', tip:'💡 디자이너나 브랜드가 특정 매장에서 하는 특별 판매 이벤트!', choices:['일반 판매','트렁크쇼','재고 정리','정기 세일'] },
+      { en:'consignment', pron:'/kənˈsaɪnmənt/', pron_ko:'컨사인먼트', ko:'위탁 판매', ex_en:'These items are sold on <strong>consignment</strong>.', ex_ko:'이 품목들은 위탁 판매로 판매됩니다.', tip:'💡 팔리면 수익을 나누는 판매 방식!', choices:['직접 판매','위탁 판매','온라인 판매','경매 판매'] },
+      { en:'markdown', pron:'/ˈmɑːrkdaʊn/', pron_ko:'마크다운', ko:'가격 인하', ex_en:'End of season <strong>markdowns</strong> start next week.', ex_ko:'시즌 말 가격 인하가 다음 주에 시작됩니다.', tip:'💡 소매점에서 재고 소진을 위해 가격을 내리는 것!', choices:['가격 인상','가격 인하','가격 유지','가격 협상'] },
+      { en:'SKU', pron:'/es keɪ juː/', pron_ko:'에스케이유', ko:'재고 관리 단위', ex_en:'Each color and size has a unique <strong>SKU</strong>.', ex_ko:'각 색상과 사이즈마다 고유한 SKU가 있습니다.', tip:'💡 Stock Keeping Unit! 상품 관리 코드.', choices:['가격 코드','재고 관리 단위','배송 코드','고객 코드'] },
+      { en:'department store', pron:'/dɪˈpɑːrtmənt stɔːr/', pron_ko:'디파트먼트 스토어', ko:'백화점', ex_en:'Our products are available at major <strong>department stores</strong>.', ex_ko:'저희 제품은 주요 백화점에서 구매 가능합니다.', tip:'💡 우리 제품이 입점된 바로 그 곳!', choices:['편의점','백화점','마트','면세점'] },
+      { en:'duty free', pron:'/ˈdjuːti friː/', pron_ko:'듀티 프리', ko:'면세점', ex_en:'Our brand is available at the airport <strong>duty free</strong>.', ex_ko:'저희 브랜드는 공항 면세점에서 구매하실 수 있습니다.', tip:'💡 세금 없이 구매하는 면세점!', choices:['일반 매장','면세점','할인점','창고형 매장'] },
+      { en:'visual merchandising', pron:'/ˈvɪʒuəl ˌmɜːtʃəndaɪzɪŋ/', pron_ko:'비주얼 머천다이징', ko:'비주얼 머천다이징', ex_en:'Good <strong>visual merchandising</strong> increases sales.', ex_ko:'좋은 비주얼 머천다이징은 판매를 증가시킵니다.', tip:'💡 매장 디스플레이를 통해 구매를 유도하는 것!', choices:['온라인 마케팅','비주얼 머천다이징','직접 판매','가격 할인'] },
+      { en:'maison', pron:'/mɛˈzɒ̃/', pron_ko:'메종', ko:'패션 하우스', ex_en:'This is one of the most iconic French <strong>maisons</strong>.', ex_ko:'이것은 가장 상징적인 프랑스 패션 하우스 중 하나입니다.', tip:'💡 프랑스어로 집! 고급 패션 브랜드를 가리킴.', choices:['매장','패션 하우스','창고','공장'] },
+      { en:'co-branding', pron:'/koʊ ˈbrændɪŋ/', pron_ko:'코브랜딩', ko:'공동 브랜딩', ex_en:'The <strong>co-branding</strong> campaign was a huge success.', ex_ko:'공동 브랜딩 캠페인은 큰 성공을 거두었습니다.', tip:'💡 두 브랜드가 함께 마케팅하는 것!', choices:['단독 브랜딩','공동 브랴딩','리브랜딩','언브랜딩'] },
+      { en:'archival', pron:'/ˈɑːrkaɪvəl/', pron_ko:'아카이벌', ko:'아카이브의, 역사적인', ex_en:'This design is inspired by <strong>archival</strong> pieces.', ex_ko:'이 디자인은 아카이브 작품에서 영감을 받았습니다.', tip:'💡 브랜드의 역사적 디자인을 재해석하는 것!', choices:['최신의','아카이브의, 역사적인','미래의','실험적인'] },
+      { en:'sellthrough', pron:'/sɛl θruː/', pron_ko:'셀쓰루', ko:'판매율', ex_en:'The <strong>sellthrough</strong> rate is 85% this season.', ex_ko:'이번 시즌 판매율은 85%입니다.', tip:'💡 입고된 상품 중 몇 %가 팔렸는지!', choices:['반품율','판매율','재고율','손실율'] },
+      { en:'seasonal buy', pron:'/ˈsiːzənəl baɪ/', pron_ko:'시즈널 바이', ko:'시즌 구매', ex_en:'The <strong>seasonal buy</strong> must be placed by March.', ex_ko:'시즌 구매는 3월까지 완료해야 합니다.', tip:'💡 바이어가 시즌 상품을 미리 주문하는 것!', choices:['긴급 구매','시즌 구매','단발 구매','대량 구매'] },
+      { en:'wholesale buyer', pron:'/ˈhoʊlseɪl ˈbaɪər/', pron_ko:'홀세일 바이어', ko:'도매 바이어', ex_en:'The <strong>wholesale buyers</strong> will visit the showroom.', ex_ko:'도매 바이어들이 쇼룸을 방문할 예정입니다.', tip:'💡 소매점에 팔기 위해 브랜드에서 대량 구매하는 사람!', choices:['소매 고객','도매 바이어','온라인 구매자','개인 고객'] },
+      { en:'grey market', pron:'/ɡreɪ ˈmɑːrkɪt/', pron_ko:'그레이 마켓', ko:'병행 수입', ex_en:'<strong>Grey market</strong> goods affect brand value.', ex_ko:'병행 수입 제품은 브랜드 가치에 영향을 미칩니다.', tip:'💡 공식 유통 채널 외로 수입되는 정품!', choices:['공식 수입','병행 수입','불법 수입','면세 수입'] },
+      { en:'point of sale', pron:'/pɔɪnt əv seɪl/', pron_ko:'포인트 어브 세일', ko:'판매 지점', ex_en:'We have 500 <strong>points of sale</strong> in Korea.', ex_ko:'저희는 한국에 500개의 판매 지점이 있습니다.', tip:'💡 POS! 상품이 최종적으로 판매되는 장소.', choices:['창고','판매 지점','배송 센터','반품 센터'] },
+      { en:'fast fashion', pron:'/fɑːst ˈfæʃən/', pron_ko:'패스트 패션', ko:'패스트 패션', ex_en:'Luxury brands differentiate from <strong>fast fashion</strong>.', ex_ko:'럭셔리 브랜드는 패스트 패션과 차별화됩니다.', tip:'💡 빠르게 생산, 빠르게 소비되는 저가 패션! 럭셔리의 반대.', choices:['슬로우 패션','패스트 패션','럭셔리 패션','지속 가능한 패션'] },
+      { en:'prêt-à-porter', pron:'/prɛt ə pɔːrˈteɪ/', pron_ko:'프레타포르테', ko:'기성복', ex_en:'The <strong>prêt-à-porter</strong> line is more accessible.', ex_ko:'기성복 라인은 더 접근하기 쉽습니다.', tip:'💡 프랑스어로 입을 준비가 된! RTW라고도 해.', choices:['맞춤복','기성복','중고의류','스포츠웨어'] },
+      { en:'window display', pron:'/ˈwɪndoʊ dɪˈspleɪ/', pron_ko:'윈도우 디스플레이', ko:'윈도우 디스플레이', ex_en:'The <strong>window display</strong> changes every month.', ex_ko:'윈도우 디스플레이는 매달 바뀝니다.', tip:'💡 매장 외부 진열! 지나가는 사람의 시선을 끌어야 해.', choices:['내부 진열','윈도우 디스플레이','온라인 진열','창고 진열'] },
+      { en:'reseller', pron:'/riːˈsɛlər/', pron_ko:'리셀러', ko:'리셀러, 재판매자', ex_en:'We do not support unauthorized <strong>resellers</strong>.', ex_ko:'저희는 미승인 리셀러를 지원하지 않습니다.', tip:'💡 브랜드 허가 없이 되파는 사람!', choices:['공식 판매자','리셀러, 재판매자','직접 구매자','온라인 판매자'] },
+      { en:'drop', pron:'/drɒp/', pron_ko:'드롭', ko:'한정 출시', ex_en:'The new <strong>drop</strong> sold out in minutes.', ex_ko:'새 한정 출시품이 몇 분 만에 매진되었습니다.', tip:'💡 한정 수량으로 갑자기 출시하는 것!', choices:['대량 출시','한정 출시','취소','반품'] },
+      { en:'lookbook', pron:'/ˈlʊkbʊk/', pron_ko:'룩북', ko:'룩북', ex_en:'The new <strong>lookbook</strong> features our summer collection.', ex_ko:'새 룩북에는 여름 컬렉션이 담겨 있습니다.', tip:'💡 그 시즌의 스타일링을 보여주는 사진집!', choices:['카탈로그','룩북','가격표','재고 목록'] },
+      { en:'markdown rate', pron:'/ˈmɑːrkdaʊn reɪt/', pron_ko:'마크다운 레이트', ko:'할인율', ex_en:'The <strong>markdown rate</strong> is 30% for end-of-season items.', ex_ko:'시즌 말 품목의 할인율은 30%입니다.', tip:'💡 얼마나 할인하는지 비율!', choices:['인상율','할인율','세금율','이익율'] },
+      { en:'diffusion line', pron:'/dɪˈfjuːʒən laɪn/', pron_ko:'디퓨전 라인', ko:'세컨드 라인', ex_en:'The <strong>diffusion line</strong> targets younger customers.', ex_ko:'세컨드 라인은 젊은 고객층을 대상으로 합니다.', tip:'💡 메인 브랜드보다 저렴한 하위 라인!', choices:['메인 라인','세컨드 라인','한정 라인','프리미엄 라인'] },
+      { en:'brand heritage', pron:'/brænd ˈhɛrɪtɪdʒ/', pron_ko:'브랜드 헤리티지', ko:'브랜드 역사, 헤리티지', ex_en:'Our <strong>brand heritage</strong> goes back over 100 years.', ex_ko:'저희 브랜드 역사는 100년 이상입니다.', tip:'💡 오래된 럭셔리 브랜드의 가장 큰 자산!', choices:['브랜드 미래','브랜드 역사, 헤리티지','브랜드 할인','브랜드 가격'] },
+      { en:'reseller', pron:'/riːˈsɛlər/', pron_ko:'리셀러', ko:'리셀러, 재판매자', ex_en:'We do not support unauthorized <strong>resellers</strong>.', ex_ko:'저희는 미승인 리셀러를 지원하지 않습니다.', tip:'💡 브랜드 허가 없이 되파는 사람!', choices:['공식 판매자','리셀러, 재판매자','직접 구매자','온라인 판매자'] },
+    
+      { en:'lookbook', pron:'/ˈlʊkbʊk/', pron_ko:'룩북', ko:'룩북', ex_en:'The new <strong>lookbook</strong> features our summer collection.', ex_ko:'새 룩북에는 여름 컬렉션이 담겨 있습니다.', tip:'💡 그 시즌의 스타일링을 보여주는 사진집!', choices:['카탈로그','룩북','가격표','재고 목록'] },
+      { en:'co-branding', pron:'/koʊ ˈbrændɪŋ/', pron_ko:'코브랜딩', ko:'공동 브랜딩', ex_en:'The <strong>co-branding</strong> campaign was a huge success.', ex_ko:'공동 브랜딩 캠페인은 큰 성공을 거두었습니다.', tip:'💡 두 브랜드가 함께 마케팅하는 것!', choices:['단독 브랜딩','공동 브랜딩','리브랜딩','언브랜딩'] },
+      { en:'archival', pron:'/ˈɑːrkaɪvəl/', pron_ko:'아카이벌', ko:'아카이브의', ex_en:'This design is inspired by <strong>archival</strong> pieces.', ex_ko:'이 디자인은 아카이브 작품에서 영감을 받았습니다.', tip:'💡 브랜드의 역사적 디자인을 재해석!', choices:['최신의','아카이브의','미래의','실험적인'] },
+      { en:'drop', pron:'/drɒp/', pron_ko:'드롭', ko:'한정 출시', ex_en:'The new <strong>drop</strong> sold out in minutes.', ex_ko:'새 한정 출시품이 몇 분 만에 매진되었습니다.', tip:'💡 한정 수량으로 갑자기 출시하는 것!', choices:['대량 출시','한정 출시','취소','반품'] },
+      { en:'capsule', pron:'/ˈkæpsjuːl/', pron_ko:'캡슐', ko:'캡슐 (소규모 컬렉션)', ex_en:'We released a special <strong>capsule</strong> this season.', ex_ko:'이번 시즌 특별 캡슐을 출시했습니다.', tip:'💡 소수의 핵심 아이템으로 구성된 컬렉션!', choices:['전체 컬렉션','캡슐 (소규모 컬렉션)','시즌 컬렉션','아카이브'] },
+      { en:'grey market', pron:'/ɡreɪ ˈmɑːrkɪt/', pron_ko:'그레이 마켓', ko:'병행 수입', ex_en:'<strong>Grey market</strong> goods affect brand value.', ex_ko:'병행 수입 제품은 브랜드 가치에 영향을 미칩니다.', tip:'💡 공식 유통 채널 외로 수입되는 정품!', choices:['공식 수입','병행 수입','불법 수입','면세 수입'] },
+      { en:'point of sale', pron:'/pɔɪnt əv seɪl/', pron_ko:'포인트 어브 세일', ko:'판매 지점', ex_en:'We have 500 <strong>points of sale</strong> in Korea.', ex_ko:'저희는 한국에 500개의 판매 지점이 있습니다.', tip:'💡 POS! 상품이 최종적으로 판매되는 장소.', choices:['창고','판매 지점','배송 센터','반품 센터'] },
+      { en:'duty free', pron:'/ˈdjuːti friː/', pron_ko:'듀티 프리', ko:'면세점', ex_en:'Our brand is available at the airport <strong>duty free</strong>.', ex_ko:'저희 브랜드는 공항 면세점에서 구매하실 수 있습니다.', tip:'💡 세금 없이 구매하는 면세점!', choices:['일반 매장','면세점','할인점','창고형 매장'] },
+    ]
+  },
+  {
+    id: 'marketing',
+    title: '마케팅 핵심 단어',
+    icon: '📣',
+    color: 'orange',
+    desc: '마케팅 & 브랜딩 현장에서 쓰는 핵심 단어',
+    words: [
+      { en:'campaign', pron:'/kæmˈpeɪn/', pron_ko:'캠페인', ko:'캠페인', ex_en:'The marketing <strong>campaign</strong> will run for three months.', ex_ko:'마케팅 캠페인은 3개월 동안 진행됩니다.', tip:'💡 광고나 프로모션 활동 전체를 campaign이라고 해!', choices:['이벤트','캠페인','할인','홍보물'] },
+      { en:'brand awareness', pron:'/brænd əˈwɛrnəs/', pron_ko:'브랜드 어웨어니스', ko:'브랜드 인지도', ex_en:'Our goal is to increase <strong>brand awareness</strong> in Korea.', ex_ko:'목표는 한국에서 브랜드 인지도를 높이는 것입니다.', tip:'💡 얼마나 많은 사람들이 우리 브랜드를 아는지!', choices:['브랜드 가치','브랜드 인지도','브랜드 색상','브랜드 이름'] },
+      { en:'target audience', pron:'/ˈtɑːrɡɪt ˈɔːdiəns/', pron_ko:'타겟 오디언스', ko:'타겟 고객층', ex_en:'Our <strong>target audience</strong> is adults aged 25-45.', ex_ko:'타겟 고객층은 25-45세 성인입니다.', tip:'💡 누구한테 팔 것인가?가 바로 target audience!', choices:['전체 고객','타겟 고객층','임직원','주주'] },
+      { en:'content', pron:'/ˈkɒntɛnt/', pron_ko:'컨텐트', ko:'콘텐츠', ex_en:'We need to create engaging <strong>content</strong> for Instagram.', ex_ko:'인스타그램용 매력적인 콘텐츠를 제작해야 합니다.', tip:'💡 SNS에 올리는 사진, 영상, 글 모두 content!', choices:['계약','콘텐츠','비용','일정'] },
+      { en:'engagement', pron:'/ɛnˈɡeɪdʒmənt/', pron_ko:'인게이지먼트', ko:'참여도, 인게이지먼트', ex_en:'The post had very high <strong>engagement</strong> on Instagram.', ex_ko:'그 포스팅은 인스타그램에서 참여도가 매우 높았습니다.', tip:'💡 좋아요, 댓글, 공유 = engagement. SNS 성과 지표!', choices:['팔로워 수','참여도, 인게이지먼트','광고비','도달 범위'] },
+      { en:'influencer', pron:'/ˈɪnfluənsər/', pron_ko:'인플루언서', ko:'인플루언서', ex_en:'We partnered with a fashion <strong>influencer</strong> for the launch.', ex_ko:'런칭을 위해 패션 인플루언서와 협업했습니다.', tip:'💡 SNS에서 팔로워가 많은 사람!', choices:['직원','인플루언서','경쟁사','고객'] },
+      { en:'ROI', pron:'/ɑːr oʊ aɪ/', pron_ko:'알오아이', ko:'투자 대비 수익률', ex_en:'What is the expected <strong>ROI</strong> for this campaign?', ex_ko:'이 캠페인의 예상 ROI는 어떻게 됩니까?', tip:'💡 Return On Investment의 약자!', choices:['총 비용','투자 대비 수익률','총 매출','마케팅 비용'] },
+      { en:'promotion', pron:'/prəˈmoʊʃən/', pron_ko:'프러모션', ko:'프로모션, 판촉 활동', ex_en:'We are running a summer <strong>promotion</strong> this month.', ex_ko:'이번 달 여름 프로모션을 진행 중입니다.', tip:'💡 할인 행사, 이벤트 등 판매 촉진 활동 전반!', choices:['단종','프로모션, 판촉 활동','재고 정리','가격 인상'] },
+      { en:'visual identity', pron:'/ˈvɪʒuəl aɪˈdɛntɪti/', pron_ko:'비주얼 아이덴티티', ko:'브랜드 시각 정체성', ex_en:'The <strong>visual identity</strong> must be consistent across all channels.', ex_ko:'브랜드 시각 정체성은 모든 채널에서 일관되어야 합니다.', tip:'💡 로고, 색상, 폰트 등 브랜드를 시각적으로 표현하는 모든 것!', choices:['브랜드 역사','브랜드 시각 정체성','브랜드 가격','브랜드 직원'] },
+      { en:'KPI', pron:'/keɪ piː aɪ/', pron_ko:'케이피아이', ko:'핵심 성과 지표', ex_en:'Let us review the <strong>KPIs</strong> for this quarter.', ex_ko:'이번 분기 KPI를 검토합시다.', tip:'💡 Key Performance Indicator의 약자!', choices:['마케팅 비용','핵심 성과 지표','직원 평가','고객 수'] },
+      { en:'brand positioning', pron:'/brænd pəˈzɪʃənɪŋ/', pron_ko:'브랜드 포지셔닝', ko:'브랜드 포지셔닝', ex_en:'Our <strong>brand positioning</strong> is premium and exclusive.', ex_ko:'저희 브랜드 포지셔닝은 프리미엄과 독점입니다.', tip:'💡 시장에서 우리 브랜드의 위치를 정하는 것!', choices:['브랜드 역사','브랜드 포지셔닝','브랜드 색상','브랜드 직원'] },
+      { en:'market share', pron:'/ˈmɑːrkɪt ʃɛər/', pron_ko:'마켓 쉐어', ko:'시장 점유율', ex_en:'We aim to increase our <strong>market share</strong> by 5%.', ex_ko:'시장 점유율을 5% 높이는 것을 목표로 합니다.', tip:'💡 전체 시장에서 우리가 차지하는 비율!', choices:['시장 규모','시장 점유율','시장 성장률','시장 진입'] },
+      { en:'conversion rate', pron:'/kənˈvɜːrʒən reɪt/', pron_ko:'컨버전 레이트', ko:'전환율', ex_en:'The website <strong>conversion rate</strong> is 3.5%.', ex_ko:'웹사이트 전환율은 3.5%입니다.', tip:'💡 방문자 중 실제 구매로 이어진 비율!', choices:['이탈률','전환율','클릭률','노출률'] },
+      { en:'digital marketing', pron:'/ˈdɪdʒɪtəl ˈmɑːrkɪtɪŋ/', pron_ko:'디지털 마케팅', ko:'디지털 마케팅', ex_en:'We are investing more in <strong>digital marketing</strong>.', ex_ko:'디지털 마케팅에 더 투자하고 있습니다.', tip:'💡 온라인 채널을 통한 마케팅 전반!', choices:['오프라인 마케팅','디지털 마케팅','TV 마케팅','잡지 마케팅'] },
+      { en:'social media', pron:'/ˈsoʊʃəl ˈmiːdiə/', pron_ko:'소셜 미디어', ko:'소셜 미디어', ex_en:'Our <strong>social media</strong> presence is growing.', ex_ko:'소셜 미디어 존재감이 커지고 있습니다.', tip:'💡 인스타그램, 페이스북, 틱톡 등!', choices:['전통 미디어','소셜 미디어','인쇄 미디어','방송 미디어'] },
+      { en:'hashtag', pron:'/ˈhæʃtæɡ/', pron_ko:'해시태그', ko:'해시태그', ex_en:'Use the official <strong>hashtag</strong> for the campaign.', ex_ko:'캠페인의 공식 해시태그를 사용해 주세요.', tip:'💡 # 기호로 시작하는 키워드! SNS 검색의 핵심.', choices:['멘션','해시태그','링크','이모지'] },
+      { en:'impressions', pron:'/ɪmˈprɛʃənz/', pron_ko:'임프레션즈', ko:'노출 수', ex_en:'The ad received 1 million <strong>impressions</strong>.', ex_ko:'광고가 100만 번 노출되었습니다.', tip:'💡 광고나 게시물이 화면에 나타난 횟수!', choices:['클릭 수','노출 수','좋아요 수','댓글 수'] },
+      { en:'reach', pron:'/riːtʃ/', pron_ko:'리치', ko:'도달 범위', ex_en:'The campaign had a <strong>reach</strong> of 5 million users.', ex_ko:'캠페인은 500만 사용자에게 도달했습니다.', tip:'💡 몇 명의 사람에게 닿았는지!', choices:['클릭 수','도달 범위','좋아요 수','팔로워 수'] },
+      { en:'UGC', pron:'/juː dʒiː siː/', pron_ko:'유지씨', ko:'사용자 생성 콘텐츠', ex_en:'We encourage customers to create <strong>UGC</strong>.', ex_ko:'고객이 UGC를 만들도록 독려합니다.', tip:'💡 User Generated Content! 고객이 직접 만드는 콘텐츠.', choices:['공식 콘텐츠','사용자 생성 콘텐츠','광고 콘텐츠','유료 콘텐츠'] },
+      { en:'PR', pron:'/piː ɑːr/', pron_ko:'피알', ko:'홍보', ex_en:'The <strong>PR</strong> team handles all media relations.', ex_ko:'홍보팀이 모든 미디어 관계를 담당합니다.', tip:'💡 Public Relations! 언론 대응, 이미지 관리.', choices:['광고','홍보','판매','생산'] },
+      { en:'brand equity', pron:'/brænd ˈɛkwɪti/', pron_ko:'브랜드 에쿼티', ko:'브랜드 자산', ex_en:'Protecting <strong>brand equity</strong> is a top priority.', ex_ko:'브랜드 자산 보호가 최우선 과제입니다.', tip:'💡 브랜드가 가진 무형의 가치!', choices:['브랜드 부채','브랜드 자산','브랜드 비용','브랜드 직원'] },
+      { en:'CRM', pron:'/siː ɑːr ɛm/', pron_ko:'씨알엠', ko:'고객 관계 관리', ex_en:'We use <strong>CRM</strong> software to track customer data.', ex_ko:'CRM 소프트웨어로 고객 데이터를 추적합니다.', tip:'💡 Customer Relationship Management!', choices:['재고 관리','고객 관계 관리','공급망 관리','인사 관리'] },
+      { en:'loyalty program', pron:'/ˈlɔɪəlti ˈproʊɡræm/', pron_ko:'로열티 프로그램', ko:'로열티 프로그램', ex_en:'Join our <strong>loyalty program</strong> for exclusive benefits.', ex_ko:'전용 혜택을 위해 로열티 프로그램에 가입하세요.', tip:'💡 단골 고객 보상 프로그램!', choices:['신규 고객 프로그램','로열티 프로그램','직원 프로그램','파트너 프로그램'] },
+      { en:'media kit', pron:'/ˈmiːdiə kɪt/', pron_ko:'미디어 킷', ko:'미디어 키트', ex_en:'Please download our <strong>media kit</strong> for press use.', ex_ko:'언론 사용을 위해 미디어 키트를 다운로드해 주세요.', tip:'💡 미디어에 제공하는 브랜드 정보 패키지!', choices:['제품 카탈로그','미디어 키트','가격표','재고 목록'] },
+      { en:'endorsement', pron:'/ɪnˈdɔːrsmənt/', pron_ko:'인도스먼트', ko:'보증, 광고 협찬', ex_en:'The celebrity <strong>endorsement</strong> boosted sales.', ex_ko:'유명인 광고 협찬이 판매를 끌어올렸습니다.', tip:'💡 유명인이 제품을 추천하거나 홍보하는 것!', choices:['비난','보증, 광고 협찬','취소','무시'] },
+      { en:'demographics', pron:'/ˌdɛməˈɡræfɪks/', pron_ko:'데머그래픽스', ko:'인구 통계', ex_en:'Our <strong>demographics</strong> show a young customer base.', ex_ko:'인구 통계에 따르면 젊은 고객층이 많습니다.', tip:'💡 나이, 성별, 소득 등 고객 특성 데이터!', choices:['지리적 데이터','인구 통계','판매 데이터','재고 데이터'] },
+      { en:'market research', pron:'/ˈmɑːrkɪt rɪˈsɜːrtʃ/', pron_ko:'마켓 리서치', ko:'시장 조사', ex_en:'We conducted <strong>market research</strong> before launching.', ex_ko:'출시 전에 시장 조사를 실시했습니다.', tip:'💡 시장 상황과 고객을 파악하는 조사!', choices:['내부 조사','시장 조사','직원 조사','재고 조사'] },
+      { en:'omnichannel', pron:'/ˈɒmnɪˌtʃænəl/', pron_ko:'옴니채널', ko:'옴니채널', ex_en:'We use an <strong>omnichannel</strong> marketing approach.', ex_ko:'저희는 옴니채널 마케팅 접근 방식을 사용합니다.', tip:'💡 온라인+오프라인 모든 채널을 통합하는 것!', choices:['단일 채널','옴니채널','온라인 전용','오프라인 전용'] },
+      { en:'brand guidelines', pron:'/brænd ˈɡaɪdlaɪnz/', pron_ko:'브랜드 가이드라인즈', ko:'브랜드 가이드라인', ex_en:'Please follow the <strong>brand guidelines</strong> strictly.', ex_ko:'브랜드 가이드라인을 엄격히 따라 주세요.', tip:'💡 색상, 폰트, 로고 사용법 등 브랜드 규정!', choices:['자유롭게','브랜드 가이드라인','개인 취향','시장 트렌드'] },
+      { en:'pitch deck', pron:'/pɪtʃ dɛk/', pron_ko:'피치 덱', ko:'사업 제안 발표 자료', ex_en:'I will prepare a <strong>pitch deck</strong> for the meeting.', ex_ko:'회의를 위한 사업 제안 발표 자료를 준비하겠습니다.', tip:'💡 투자자나 클라이언트에게 발표하는 PPT!', choices:['일반 자료','사업 제안 발표 자료','재무 보고서','직원 매뉴얼'] },
+      { en:'testimonial', pron:'/ˌtɛstɪˈmoʊniəl/', pron_ko:'테스티모니얼', ko:'추천사, 후기', ex_en:'Customer <strong>testimonials</strong> build trust.', ex_ko:'고객 추천사는 신뢰를 쌓습니다.', tip:'💡 실제 고객의 긍정적인 후기!', choices:['부정적 후기','추천사, 후기','광고','소문'] },
+      { en:'cross-selling', pron:'/krɒs ˈsɛlɪŋ/', pron_ko:'크로스 셀링', ko:'교차 판매', ex_en:'<strong>Cross-selling</strong> sunglasses with frames increases revenue.', ex_ko:'프레임과 선글라스를 교차 판매하면 수익이 늘어납니다.', tip:'💡 관련 제품을 함께 판매하는 전략!', choices:['단독 판매','교차 판매','할인 판매','반품'] },
+      { en:'upselling', pron:'/ˈʌpsɛlɪŋ/', pron_ko:'업셀링', ko:'업셀링', ex_en:'<strong>Upselling</strong> to premium products increases margin.', ex_ko:'프리미엄 제품으로 업셀링하면 마진이 늘어납니다.', tip:'💡 더 비싼 제품으로 업그레이드 유도!', choices:['다운셀링','업셀링','교차 판매','반품'] },
+      { en:'B2C', pron:'/biː tuː siː/', pron_ko:'비투씨', ko:'기업과 소비자 간 거래', ex_en:'Instagram shopping is a <strong>B2C</strong> channel.', ex_ko:'인스타그램 쇼핑은 B2C 채널입니다.', tip:'💡 Business to Consumer! 소비자에게 직접 판매.', choices:['기업 간 거래','기업과 소비자 간 거래','정부 거래','내부 거래'] },
+      { en:'earned media', pron:'/ɜːrnd ˈmiːdiə/', pron_ko:'언드 미디어', ko:'자연 발생 미디어', ex_en:'Word of mouth is the best form of <strong>earned media</strong>.', ex_ko:'입소문은 최고의 자연 발생 미디어입니다.', tip:'💡 돈 안 주고 얻는 언론 보도나 입소문!', choices:['유료 광고','자연 발생 미디어','자체 미디어','공식 미디어'] },
+      { en:'go to market', pron:'/ɡoʊ tuː ˈmɑːrkɪt/', pron_ko:'고 투 마켓', ko:'시장 진입 전략', ex_en:'What is our <strong>go-to-market</strong> strategy?', ex_ko:'우리의 시장 진입 전략은 무엇인가요?', tip:'💡 GTM! 제품을 어떻게 시장에 내놓을지 계획.', choices:['시장 철수 전략','시장 진입 전략','가격 전략','제품 전략'] },
+      { en:'above the line', pron:'/əˈbʌv ðə laɪn/', pron_ko:'어버브 더 라인', ko:'대중 매체 광고', ex_en:'TV ads are an <strong>above the line</strong> marketing activity.', ex_ko:'TV 광고는 대중 매체 마케팅 활동입니다.', tip:'💡 ATL! TV, 라디오, 신문 등 대중 매체 광고.', choices:['직접 마케팅','대중 매체 광고','개인 마케팅','온라인 마케팅'] },
+      { en:'below the line', pron:'/bɪˈloʊ ðə laɪn/', pron_ko:'빌로우 더 라인', ko:'직접 마케팅', ex_en:'Email marketing is a <strong>below the line</strong> activity.', ex_ko:'이메일 마케팅은 직접 마케팅 활동입니다.', tip:'💡 BTL! 이메일, 이벤트, DM 등 직접 타겟 마케팅.', choices:['대중 광고','직접 마케팅','TV 광고','신문 광고'] },
+      { en:'click-through rate', pron:'/klɪk θruː reɪt/', pron_ko:'클릭쓰루 레이트', ko:'클릭률', ex_en:'The <strong>click-through rate</strong> is 2.5%.', ex_ko:'클릭률은 2.5%입니다.', tip:'💡 CTR! 광고를 본 사람 중 클릭한 비율.', choices:['전환율','클릭률','이탈율','노출율'] },
+      { en:'focus group', pron:'/ˈfoʊkəs ɡruːp/', pron_ko:'포커스 그룹', ko:'포커스 그룹', ex_en:'We ran a <strong>focus group</strong> to test the concept.', ex_ko:'개념을 테스트하기 위해 포커스 그룹을 진행했습니다.', tip:'💡 소수의 대표 고객을 모아 의견을 듣는 것!', choices:['대규모 조사','포커스 그룹','온라인 설문','내부 조사'] },
+      { en:'whitespace', pron:'/ˈwaɪtspeɪs/', pron_ko:'화이트스페이스', ko:'시장 빈틈', ex_en:'We identified a <strong>whitespace</strong> in the market.', ex_ko:'시장에서 빈틈을 발견했습니다.', tip:'💡 경쟁자가 없는 미개척 시장 기회!', choices:['시장 포화','시장 빈틈','시장 하락','시장 경쟁'] },
+      { en:'brand refresh', pron:'/brænd rɪˈfrɛʃ/', pron_ko:'브랜드 리프레쉬', ko:'브랜드 리프레시', ex_en:'We are planning a <strong>brand refresh</strong> next year.', ex_ko:'내년에 브랜드 리프레시를 계획하고 있습니다.', tip:'💡 브랜드를 새롭게 업데이트하는 것!', choices:['브랜드 종료','브랜드 리프레시','브랜드 분리','브랜드 매각'] },
+      { en:'product launch event', pron:'/ˈprɒdʌkt lɔːntʃ ɪˈvɛnt/', pron_ko:'프로덕트 론치 이벤트', ko:'신제품 출시 행사', ex_en:'The <strong>product launch event</strong> will be held in Seoul.', ex_ko:'신제품 출시 행사가 서울에서 열릴 예정입니다.', tip:'💡 새 제품을 세상에 선보이는 이벤트!', choices:['재고 정리 행사','신제품 출시 행사','임직원 행사','할인 행사'] },
+      { en:'share of voice', pron:'/ʃɛər əv vɔɪs/', pron_ko:'쉐어 어브 보이스', ko:'광고 점유율', ex_en:'We need to increase our <strong>share of voice</strong>.', ex_ko:'광고 점유율을 높여야 합니다.', tip:'💡 전체 업계 광고 중 우리가 차지하는 비율!', choices:['시장 점유율','광고 점유율','판매 점유율','직원 점유율'] },
+      { en:'content calendar', pron:'/ˈkɒntɛnt ˈkæləndər/', pron_ko:'컨텐트 캘린더', ko:'콘텐츠 캘린더', ex_en:'Please share the <strong>content calendar</strong> for this month.', ex_ko:'이번 달 콘텐츠 캘린더를 공유해 주세요.', tip:'💡 언제 어떤 SNS 콘텐츠를 올릴지 계획표!', choices:['배송 캘린더','콘텐츠 캘린더','휴가 캘린더','회의 캘린더'] },
+      { en:'brand story', pron:'/brænd ˈstɔːri/', pron_ko:'브랜드 스토리', ko:'브랜드 스토리', ex_en:'A strong <strong>brand story</strong> builds emotional connection.', ex_ko:'강력한 브랜드 스토리는 감정적 연결을 만들어냅니다.', tip:'💡 브랜드의 역사와 가치를 이야기로 전하는 것!', choices:['브랜드 가격','브랜드 스토리','브랜드 직원','브랜드 창고'] },
+      { en:'mood board', pron:'/muːd bɔːrd/', pron_ko:'무드 보드', ko:'무드 보드', ex_en:'The creative team prepared a <strong>mood board</strong> for the campaign.', ex_ko:'크리에이티브팀이 캠페인용 무드 보드를 준비했습니다.', tip:'💡 프로젝트의 분위기와 방향을 이미지로 표현한 것!', choices:['재무 보고서','무드 보드','직원 명단','가격표'] },
+      { en:'ambassador program', pron:'/æmˈbæsədər ˈproʊɡræm/', pron_ko:'앰배서더 프로그램', ko:'앰배서더 프로그램', ex_en:'We are launching an <strong>ambassador program</strong> this year.', ex_ko:'올해 앰배서더 프로그램을 런칭합니다.', tip:'💡 브랜드를 홍보해줄 대표자를 모집하는 프로그램!', choices:['직원 교육 프로그램','앰배서더 프로그램','할인 프로그램','재고 프로그램'] },
+    
+      { en:'content calendar', pron:'/ˈkɒntɛnt ˈkæləndər/', pron_ko:'컨텐트 캘린더', ko:'콘텐츠 캘린더', ex_en:'Please share the <strong>content calendar</strong> for this month.', ex_ko:'이번 달 콘텐츠 캘린더를 공유해 주세요.', tip:'💡 언제 어떤 SNS 콘텐츠를 올릴지 계획표!', choices:['배송 캘린더','콘텐츠 캘린더','휴가 캘린더','회의 캘린더'] },
+      { en:'share of voice', pron:'/ʃɛər əv vɔɪs/', pron_ko:'쉐어 어브 보이스', ko:'광고 점유율', ex_en:'We need to increase our <strong>share of voice</strong>.', ex_ko:'광고 점유율을 높여야 합니다.', tip:'💡 전체 업계 광고 중 우리가 차지하는 비율!', choices:['시장 점유율','광고 점유율','판매 점유율','직원 점유율'] },
+    ]
+  },
+  {
+    id: 'sales',
+    title: '영업 핵심 단어',
+    icon: '💼',
+    color: 'green',
+    desc: '영업 현장에서 바로 써먹는 핵심 단어',
+    words: [
+      { en:'revenue', pron:'/ˈrɛvənjuː/', pron_ko:'레버뉴', ko:'매출, 수익', ex_en:'Our <strong>revenue</strong> grew by 15% this quarter.', ex_ko:'이번 분기 매출이 15% 성장했습니다.', tip:'💡 sales(판매량)와 다르게 revenue는 돈으로 들어온 금액!', choices:['비용','매출, 수익','이익','손실'] },
+      { en:'target', pron:'/ˈtɑːrɡɪt/', pron_ko:'타겟', ko:'목표, 타겟', ex_en:'We exceeded our sales <strong>target</strong> this month.', ex_ko:'이번 달 영업 목표를 초과 달성했습니다.', tip:'💡 Hit the target = 목표 달성!', choices:['실적','목표, 타겟','비용','고객'] },
+      { en:'account', pron:'/əˈkaʊnt/', pron_ko:'어카운트', ko:'거래처, 계정', ex_en:'Please handle the Lotte Department <strong>account</strong>.', ex_ko:'롯데백화점 거래처를 담당해 주세요.', tip:'💡 영업에서 account = 거래처! key account = 핵심 거래처.', choices:['제품','거래처, 계정','직원','매장'] },
+      { en:'pipeline', pron:'/ˈpaɪplaɪn/', pron_ko:'파이프라인', ko:'영업 파이프라인', ex_en:'We have a strong <strong>pipeline</strong> for next quarter.', ex_ko:'다음 분기를 위한 강력한 영업 파이프라인이 있습니다.', tip:'💡 현재 진행 중인 영업 기회들의 목록!', choices:['배송 경로','영업 파이프라인','제품 라인','공급망'] },
+      { en:'quota', pron:'/ˈkwoʊtə/', pron_ko:'쿼타', ko:'할당량', ex_en:'Each sales rep has a monthly <strong>quota</strong> to meet.', ex_ko:'각 영업 담당자는 월별 할당량을 달성해야 합니다.', tip:'💡 Meet the quota = 할당량 달성!', choices:['보너스','할당량','수수료','예산'] },
+      { en:'lead', pron:'/liːd/', pron_ko:'리드', ko:'잠재 고객', ex_en:'We generated 50 new <strong>leads</strong> from the trade show.', ex_ko:'전시회에서 50명의 새 잠재 고객을 확보했습니다.', tip:'💡 아직 고객은 아니지만 관심 있는 사람!', choices:['기존 고객','잠재 고객','경쟁사','파트너'] },
+      { en:'close', pron:'/kloʊz/', pron_ko:'클로즈', ko:'계약 성사시키다', ex_en:'We successfully <strong>closed</strong> the deal with the new retailer.', ex_ko:'새 소매점과의 거래를 성공적으로 성사시켰습니다.', tip:'💡 close a deal = 딜 성사!', choices:['취소하다','계약 성사시키다','연기하다','검토하다'] },
+      { en:'forecast', pron:'/ˈfɔːrkæst/', pron_ko:'포캐스트', ko:'예측, 전망', ex_en:'What is your sales <strong>forecast</strong> for Q3?', ex_ko:'3분기 영업 예측이 어떻게 됩니까?', tip:'💡 영업에서는 예상 매출을 뜻해!', choices:['실적','예측, 전망','목표','비용'] },
+      { en:'margin', pron:'/ˈmɑːrdʒɪn/', pron_ko:'마진', ko:'마진, 이익률', ex_en:'We need to protect our profit <strong>margin</strong>.', ex_ko:'수익 마진을 보호해야 합니다.', tip:'💡 selling price - cost = margin!', choices:['할인율','마진, 이익률','판매량','비용'] },
+      { en:'B2B', pron:'/biː tuː biː/', pron_ko:'비투비', ko:'기업 간 거래', ex_en:'Our primary business model is <strong>B2B</strong> wholesale.', ex_ko:'저희 주요 비즈니스 모델은 B2B 도매입니다.', tip:'💡 Business to Business! 기업끼리 거래하는 것.', choices:['소비자 직접 판매','기업 간 거래','온라인 판매','해외 판매'] },
+      { en:'upsell', pron:'/ˈʌpsɛl/', pron_ko:'업셀', ko:'업셀하다', ex_en:'Try to <strong>upsell</strong> customers to premium products.', ex_ko:'고객에게 프리미엄 제품을 업셀하세요.', tip:'💡 더 비싼 제품을 권유하는 것!', choices:['할인하다','업셀하다','반품받다','취소하다'] },
+      { en:'commission', pron:'/kəˈmɪʃən/', pron_ko:'커미션', ko:'판매 수수료', ex_en:'Sales reps earn a <strong>commission</strong> on each sale.', ex_ko:'영업 담당자는 각 판매에 대한 수수료를 받습니다.', tip:'💡 판매 실적에 따른 보상!', choices:['기본급','판매 수수료','보너스','벌금'] },
+      { en:'discount', pron:'/ˈdɪskaʊnt/', pron_ko:'디스카운트', ko:'할인', ex_en:'We can offer a 10% <strong>discount</strong> for bulk orders.', ex_ko:'대량 주문 시 10% 할인을 제공할 수 있습니다.', tip:'💡 가격을 낮춰주는 것! 마진과 반대 관계.', choices:['인상','할인','환불','보증'] },
+      { en:'prospecting', pron:'/ˈprɒspɛktɪŋ/', pron_ko:'프라스펙팅', ko:'잠재 고객 발굴', ex_en:'<strong>Prospecting</strong> is the first step in sales.', ex_ko:'잠재 고객 발굴은 영업의 첫 단계입니다.', tip:'💡 새로운 고객을 찾는 활동!', choices:['고객 유지','잠재 고객 발굴','계약 종료','반품 처리'] },
+      { en:'net sales', pron:'/nɛt seɪlz/', pron_ko:'넷 세일즈', ko:'순매출', ex_en:'Our <strong>net sales</strong> increased by 20% this year.', ex_ko:'올해 순매출이 20% 증가했습니다.', tip:'💡 총매출에서 반품, 할인 등을 뺀 실제 매출!', choices:['총매출','순매출','영업이익','순이익'] },
+      { en:'gross margin', pron:'/ɡroʊs ˈmɑːrdʒɪn/', pron_ko:'그로스 마진', ko:'매출총이익률', ex_en:'Our <strong>gross margin</strong> target is 60%.', ex_ko:'매출총이익률 목표는 60%입니다.', tip:'💡 매출에서 원가를 뺀 이익의 비율!', choices:['순이익률','매출총이익률','영업이익률','세후이익률'] },
+      { en:'sell-in', pron:'/sɛl ɪn/', pron_ko:'셀인', ko:'셀인, 도매 판매', ex_en:'The <strong>sell-in</strong> figures look strong this season.', ex_ko:'이번 시즌 셀인 수치가 좋아 보입니다.', tip:'💡 제조사→소매점 판매 = sell-in!', choices:['셀아웃','셀인, 도매 판매','직접 판매','온라인 판매'] },
+      { en:'sell-out', pron:'/sɛl aʊt/', pron_ko:'셀아웃', ko:'셀아웃, 소비자 판매', ex_en:'The <strong>sell-out</strong> data shows strong consumer demand.', ex_ko:'셀아웃 데이터가 강한 소비자 수요를 보여줍니다.', tip:'💡 소매점→소비자 판매 = sell-out!', choices:['셀인','셀아웃, 소비자 판매','도매 판매','직접 판매'] },
+      { en:'key account manager', pron:'/kiː əˈkaʊnt ˈmænɪdʒər/', pron_ko:'키 어카운트 매니저', ko:'핵심 거래처 담당자', ex_en:'She is the <strong>key account manager</strong> for Lotte.', ex_ko:'그녀는 롯데 핵심 거래처 담당자입니다.', tip:'💡 KAM! 중요한 거래처를 전담하는 영업 담당자.', choices:['일반 영업 담당자','핵심 거래처 담당자','고객 서비스','회계 담당자'] },
+      { en:'sales pitch', pron:'/seɪlz pɪtʃ/', pron_ko:'세일즈 피치', ko:'영업 프레젠테이션', ex_en:'She gave an excellent <strong>sales pitch</strong>.', ex_ko:'그녀는 훌륭한 영업 프레젠테이션을 했습니다.', tip:'💡 제품이나 서비스를 설득력있게 소개하는 것!', choices:['고객 불만','영업 프레젠테이션','가격 협상','반품 요청'] },
+      { en:'cold call', pron:'/koʊld kɔːl/', pron_ko:'코울드 콜', ko:'콜드콜, 무작위 영업 전화', ex_en:'We do not rely on <strong>cold calls</strong> anymore.', ex_ko:'더 이상 콜드콜에 의존하지 않습니다.', tip:'💡 사전 연락 없이 처음으로 거는 영업 전화!', choices:['따뜻한 전화','콜드콜, 무작위 영업 전화','고객 서비스 전화','내부 전화'] },
+      { en:'churn rate', pron:'/tʃɜːrn reɪt/', pron_ko:'첸 레이트', ko:'이탈률', ex_en:'We need to reduce our customer <strong>churn rate</strong>.', ex_ko:'고객 이탈률을 줄여야 합니다.', tip:'💡 고객이 떠나는 비율!', choices:['유지율','이탈률','성장률','전환율'] },
+      { en:'win rate', pron:'/wɪn reɪt/', pron_ko:'윈 레이트', ko:'수주율', ex_en:'Our <strong>win rate</strong> improved from 30% to 45%.', ex_ko:'수주율이 30%에서 45%로 향상되었습니다.', tip:'💡 제안 중 실제로 계약으로 이어진 비율!', choices:['패배율','수주율','이탈율','성장율'] },
+      { en:'territory', pron:'/ˈtɛrɪtɔːri/', pron_ko:'테리토리', ko:'영업 지역', ex_en:'Each sales rep has an assigned <strong>territory</strong>.', ex_ko:'각 영업 담당자는 지정된 영업 지역이 있습니다.', tip:'💡 담당 영업 구역!', choices:['본사','영업 지역','창고','공장'] },
+      { en:'stock replenishment', pron:'/stɒk rɪˈplɛnɪʃmənt/', pron_ko:'스탁 리플레니쉬먼트', ko:'재고 보충', ex_en:'Please arrange <strong>stock replenishment</strong> for next week.', ex_ko:'다음 주 재고 보충을 준비해 주세요.', tip:'💡 줄어든 재고를 다시 채우는 것!', choices:['재고 감소','재고 보충','재고 청산','재고 이동'] },
+      { en:'distributor', pron:'/dɪˈstrɪbjʊtər/', pron_ko:'디스트리뷰터', ko:'유통업체, 디스트리뷰터', ex_en:'We work with a local <strong>distributor</strong> in Busan.', ex_ko:'부산의 지역 유통업체와 협력하고 있습니다.', tip:'💡 제품을 여러 소매점에 공급하는 중간 업체!', choices:['제조업체','유통업체, 디스트리뷰터','소매점','고객'] },
+      { en:'sell-through rate', pron:'/sɛl θruː reɪt/', pron_ko:'셀쓰루 레이트', ko:'판매 소진율', ex_en:'The <strong>sell-through rate</strong> is 90% this season.', ex_ko:'이번 시즌 판매 소진율은 90%입니다.', tip:'💡 입고된 재고 중 실제로 팔린 비율!', choices:['재고율','판매 소진율','반품율','손실율'] },
+      { en:'year over year', pron:'/jɪər ˈoʊvər jɪər/', pron_ko:'이어 오버 이어', ko:'전년 대비', ex_en:'Sales grew 20% <strong>year over year</strong>.', ex_ko:'판매가 전년 대비 20% 성장했습니다.', tip:'💡 YoY라고 줄여! 작년 같은 기간과 비교.', choices:['월 대비','전년 대비','전분기 대비','예산 대비'] },
+      { en:'quarter', pron:'/ˈkwɔːrtər/', pron_ko:'쿼터', ko:'분기', ex_en:'Q3 results exceeded expectations.', ex_ko:'3분기 실적이 기대를 초과했습니다.', tip:'💡 Q1(1-3월), Q2(4-6월), Q3(7-9월), Q4(10-12월)!', choices:['반기','분기','연간','월간'] },
+      { en:'floor stock', pron:'/flɔːr stɒk/', pron_ko:'플로어 스탁', ko:'매장 전시 재고', ex_en:'Please check the <strong>floor stock</strong> at each store.', ex_ko:'각 매장의 전시 재고를 확인해 주세요.', tip:'💡 매장 내 실제로 진열된 재고!', choices:['창고 재고','매장 전시 재고','온라인 재고','반품 재고'] },
+      { en:'basket size', pron:'/ˈbɑːskɪt saɪz/', pron_ko:'바스킷 사이즈', ko:'객단가', ex_en:'We need to increase our average <strong>basket size</strong>.', ex_ko:'평균 객단가를 높여야 합니다.', tip:'💡 한 고객이 한 번에 구매하는 평균 금액!', choices:['바구니 크기','객단가','재고 크기','할인 크기'] },
+      { en:'after sales', pron:'/ˈɑːftər seɪlz/', pron_ko:'애프터 세일즈', ko:'애프터 세일즈', ex_en:'Our <strong>after sales</strong> team handles all service requests.', ex_ko:'애프터 세일즈팀이 모든 서비스 요청을 처리합니다.', tip:'💡 판매 후 고객 지원! 우리 부서 이름이기도 해.', choices:['판매 전','애프터 세일즈','판매 중','판매 취소'] },
+      { en:'volume discount', pron:'/ˈvɒljuːm ˈdɪskaʊnt/', pron_ko:'발륨 디스카운트', ko:'수량 할인', ex_en:'We offer a <strong>volume discount</strong> for large orders.', ex_ko:'대량 주문 시 수량 할인을 제공합니다.', tip:'💡 많이 살수록 더 싸게!', choices:['소량 할증','수량 할인','회원 할인','시즌 할인'] },
+      { en:'market penetration', pron:'/ˈmɑːrkɪt ˌpɛnɪˈtreɪʃən/', pron_ko:'마켓 페너트레이션', ko:'시장 침투율', ex_en:'Our <strong>market penetration</strong> in Jeju is low.', ex_ko:'제주에서의 시장 침투율이 낮습니다.', tip:'💡 얼마나 많은 잠재 고객에게 닿았는지!', choices:['시장 포기','시장 침투율','시장 철수','시장 분석'] },
+      { en:'customer retention', pron:'/ˈkʌstəmər rɪˈtɛnʃən/', pron_ko:'커스터머 리텐션', ko:'고객 유지', ex_en:'<strong>Customer retention</strong> is more cost-effective than acquisition.', ex_ko:'고객 유지가 신규 획득보다 비용 효율적입니다.', tip:'💡 기존 고객을 계속 유지하는 것!', choices:['고객 이탈','고객 유지','신규 고객 획득','고객 감소'] },
+      { en:'sell sheet', pron:'/sɛl ʃiːt/', pron_ko:'셀 쉬트', ko:'제품 소개 자료', ex_en:'Please prepare a <strong>sell sheet</strong> for the buyer meeting.', ex_ko:'바이어 미팅을 위한 제품 소개 자료를 준비해 주세요.', tip:'💡 한 장짜리 제품 소개 문서!', choices:['가격표','제품 소개 자료','계약서','발주서'] },
+      { en:'order taking', pron:'/ˈɔːrdər ˈteɪkɪŋ/', pron_ko:'오더 테이킹', ko:'주문 접수', ex_en:'<strong>Order taking</strong> for the new season starts Monday.', ex_ko:'신 시즌 주문 접수가 월요일부터 시작됩니다.', tip:'💡 고객의 주문을 받는 과정!', choices:['주문 취소','주문 접수','주문 반품','주문 변경'] },
+      { en:'repeat purchase', pron:'/rɪˈpiːt ˈpɜːrtʃɪs/', pron_ko:'리핏 퍼처스', ko:'재구매', ex_en:'High <strong>repeat purchase</strong> rates indicate customer loyalty.', ex_ko:'높은 재구매율은 고객 충성도를 나타냅니다.', tip:'💡 같은 고객이 다시 구매하는 것!', choices:['첫 구매','재구매','반품','교환'] },
+      { en:'net promoter score', pron:'/nɛt prəˈmoʊtər skɔːr/', pron_ko:'넷 프러모터 스코어', ko:'고객 추천 지수', ex_en:'Our <strong>NPS</strong> increased to 72 this quarter.', ex_ko:'이번 분기 NPS가 72로 증가했습니다.', tip:'💡 NPS! 고객이 우리를 추천할 의향이 얼마나 되는지.', choices:['고객 만족도','고객 추천 지수','판매 지수','직원 만족도'] },
+      { en:'channel management', pron:'/ˈtʃænəl ˈmænɪdʒmənt/', pron_ko:'채널 매니지먼트', ko:'채널 관리', ex_en:'Good <strong>channel management</strong> prevents price conflicts.', ex_ko:'좋은 채널 관리는 가격 충돌을 방지합니다.', tip:'💡 다양한 판매 채널을 효율적으로 관리하는 것!', choices:['직접 판매','채널 관리','온라인 판매','할인 관리'] },
+      { en:'annual contract value', pron:'/ˈænjuəl ˈkɒntrækt ˈvæljuː/', pron_ko:'애뉴얼 컨트랙트 밸류', ko:'연간 계약 가치', ex_en:'The <strong>ACV</strong> of this account is 50 million won.', ex_ko:'이 거래처의 연간 계약 가치는 5천만 원입니다.', tip:'💡 ACV! 1년 동안의 계약 총 금액.', choices:['월간 계약 가치','연간 계약 가치','총 계약 가치','최소 계약 가치'] },
+      { en:'retail execution', pron:'/ˈriːteɪl ˌɛksɪˈkjuːʃən/', pron_ko:'리테일 익세큐션', ko:'소매 실행', ex_en:'Strong <strong>retail execution</strong> drives sell-out.', ex_ko:'강력한 소매 실행이 셀아웃을 이끕니다.', tip:'💡 매장에서 판매 전략을 실제로 실행하는 것!', choices:['온라인 실행','소매 실행','창고 실행','도매 실행'] },
+      { en:'prospecting', pron:'/ˈprɒspɛktɪŋ/', pron_ko:'프라스펙팅', ko:'잠재 고객 발굴', ex_en:'<strong>Prospecting</strong> is the first step in sales.', ex_ko:'잠재 고객 발굴은 영업의 첫 단계입니다.', tip:'💡 새로운 고객을 찾는 활동!', choices:['고객 유지','잠재 고객 발굴','계약 종료','반품 처리'] },
+      { en:'net sales', pron:'/nɛt seɪlz/', pron_ko:'넷 세일즈', ko:'순매출', ex_en:'Our <strong>net sales</strong> increased by 20% this year.', ex_ko:'올해 순매출이 20% 증가했습니다.', tip:'💡 총매출에서 반품, 할인 등을 뺀 실제 매출!', choices:['총매출','순매출','영업이익','순이익'] },
+      { en:'cold call', pron:'/koʊld kɔːl/', pron_ko:'코울드 콜', ko:'콜드콜, 무작위 영업 전화', ex_en:'We do not rely on <strong>cold calls</strong> anymore.', ex_ko:'더 이상 콜드콜에 의존하지 않습니다.', tip:'💡 사전 연락 없이 처음으로 거는 영업 전화!', choices:['따뜻한 전화','콜드콜, 무작위 영업 전화','고객 서비스 전화','내부 전화'] },
+      { en:'sales pitch', pron:'/seɪlz pɪtʃ/', pron_ko:'세일즈 피치', ko:'영업 프레젠테이션', ex_en:'She gave an excellent <strong>sales pitch</strong>.', ex_ko:'그녀는 훌륭한 영업 프레젠테이션을 했습니다.', tip:'💡 제품이나 서비스를 설득력있게 소개하는 것!', choices:['고객 불만','영업 프레젠테이션','가격 협상','반품 요청'] },
+      { en:'gross margin', pron:'/ɡroʊs ˈmɑːrdʒɪn/', pron_ko:'그로스 마진', ko:'매출총이익률', ex_en:'Our <strong>gross margin</strong> target is 60%.', ex_ko:'매출총이익률 목표는 60%입니다.', tip:'💡 매출에서 원가를 뺀 이익의 비율!', choices:['순이익률','매출총이익률','영업이익률','세후이익률'] },
+      { en:'sell-in', pron:'/sɛl ɪn/', pron_ko:'셀인', ko:'셀인, 도매 판매', ex_en:'The <strong>sell-in</strong> figures look strong this season.', ex_ko:'이번 시즌 셀인 수치가 좋아 보입니다.', tip:'💡 제조사→소매점 판매 = sell-in!', choices:['셀아웃','셀인, 도매 판매','직접 판매','온라인 판매'] },
+      { en:'sell-out', pron:'/sɛl aʊt/', pron_ko:'셀아웃', ko:'셀아웃, 소비자 판매', ex_en:'The <strong>sell-out</strong> data shows strong consumer demand.', ex_ko:'셀아웃 데이터가 강한 소비자 수요를 보여줍니다.', tip:'💡 소매점→소비자 판매 = sell-out!', choices:['셀인','셀아웃, 소비자 판매','도매 판매','직접 판매'] },
+      { en:'quarter', pron:'/ˈkwɔːrtər/', pron_ko:'쿼터', ko:'분기', ex_en:'Q3 results exceeded expectations.', ex_ko:'3분기 실적이 기대를 초과했습니다.', tip:'💡 Q1(1-3월), Q2(4-6월), Q3(7-9월), Q4(10-12월)!', choices:['반기','분기','연간','월간'] },
+    ]
+  },
+  {
+    id: 'praise',
+    title: '칭찬 & 피드백 실전 표현',
+    icon: '👏',
+    color: 'coral',
+    desc: '칭찬하고 피드백 줄 때 바로 써먹는 표현',
+    words: [
+      { en:'Well done', pron:'/wɛl dʌn/', pron_ko:'웰 던', ko:'잘했어요', ex_en:'<strong>Well done</strong> on the presentation today!', ex_ko:'오늘 발표 정말 잘하셨어요!', tip:'💡 가장 기본적인 칭찬 표현! Good job과 같은 의미.', choices:['아쉬웠어요','잘했어요','더 노력하세요','보통이에요'] },
+      { en:'Great job', pron:'/ɡreɪt dʒɒb/', pron_ko:'그레이트 잡', ko:'훌륭해요', ex_en:'<strong>Great job</strong> on handling that complaint.', ex_ko:'그 클레임 처리 정말 훌륭했어요.', tip:'💡 Well done보다 조금 더 강한 칭찬!', choices:['별로예요','실망이에요','훌륭해요','보통이에요'] },
+      { en:'I am impressed', pron:'/aɪ æm ɪmˈprɛst/', pron_ko:'아이 엠 임프레스트', ko:'인상적이에요', ex_en:'<strong>I am impressed</strong> by your attention to detail.', ex_ko:'세부 사항에 대한 꼼꼼함이 인상적이에요.', tip:'💡 진심으로 감탄했을 때!', choices:['실망했어요','인상적이에요','평범해요','이해 못 했어요'] },
+      { en:'Excellent work', pron:'/ˈɛksələnt wɜːrk/', pron_ko:'엑설런트 워크', ko:'탁월한 작업이에요', ex_en:'<strong>Excellent work</strong> on the sales report.', ex_ko:'영업 보고서 탁월하게 작성하셨어요.', tip:'💡 excellent = 최고 수준! Great보다 한 단계 위.', choices:['평범한 작업이에요','탁월한 작업이에요','부족한 작업이에요','아쉬운 작업이에요'] },
+      { en:'You nailed it', pron:'/juː neɪld ɪt/', pron_ko:'유 네일드 잇', ko:'완벽하게 해냈어요', ex_en:'<strong>You nailed it!</strong> The client loved the proposal.', ex_ko:'완벽하게 해냈어요! 클라이언트가 제안서를 마음에 들어했어요.', tip:'💡 nail = 못을 정확히 박다 → 딱 맞게 해냈다!', choices:['망쳤어요','완벽하게 해냈어요','아쉬웠어요','그냥 그래요'] },
+      { en:'Keep it up', pron:'/kiːp ɪt ʌp/', pron_ko:'킵 잇 업', ko:'계속 이렇게 해요', ex_en:'<strong>Keep it up!</strong> Your numbers are looking great.', ex_ko:'계속 이렇게 해요! 수치가 아주 좋아 보여요.', tip:'💡 지금 잘하고 있으니 계속 유지하라는 응원!', choices:['그만 해요','계속 이렇게 해요','다시 해요','쉬어요'] },
+      { en:'I appreciate your effort', pron:'/aɪ əˈpriːʃieɪt jʊər ˈɛfərt/', pron_ko:'아이 어프리시에이트 유어 에퍼트', ko:'노력에 감사해요', ex_en:'<strong>I appreciate your effort</strong> on this project.', ex_ko:'이 프로젝트에 쏟은 노력에 감사해요.', tip:'💡 결과보다 과정을 칭찬할 때!', choices:['노력이 부족해요','노력에 감사해요','다시 해봐요','포기해요'] },
+      { en:'That was spot on', pron:'/ðæt wɒz spɒt ɒn/', pron_ko:'댓 워즈 스팟 온', ko:'정확했어요', ex_en:'<strong>That was spot on.</strong> Exactly what the client needed.', ex_ko:'정확했어요. 클라이언트가 딱 필요했던 것이에요.', tip:'💡 spot on = 완전히 정확한! 영국식 표현.', choices:['완전히 빗나갔어요','정확했어요','아쉬웠어요','보통이에요'] },
+      { en:'You exceeded my expectations', pron:'/juː ɪkˈsiːdɪd maɪ ˌɛkspɛkˈteɪʃənz/', pron_ko:'유 익시디드 마이 익스펙테이션즈', ko:'기대 이상이에요', ex_en:'<strong>You exceeded my expectations.</strong>', ex_ko:'기대 이상이에요.', tip:'💡 exceed = 초과하다! 기대를 훌쩍 뛰어넘었다는 최고의 칭찬.', choices:['기대에 못 미쳐요','기대 이상이에요','딱 기대한 만큼이에요','모르겠어요'] },
+      { en:'This is really helpful', pron:'/ðɪs ɪz ˈrɪəli ˈhɛlpfʊl/', pron_ko:'디스 이즈 리얼리 헬프풀', ko:'정말 도움이 돼요', ex_en:'<strong>This is really helpful.</strong> Thank you!', ex_ko:'정말 도움이 돼요. 감사해요!', tip:'💡 자료나 지원에 감사할 때!', choices:['전혀 도움 안 돼요','정말 도움이 돼요','별로예요','모르겠어요'] },
+      { en:'I like your approach', pron:'/aɪ laɪk jʊər əˈproʊtʃ/', pron_ko:'아이 라이크 유어 어프로치', ko:'접근 방식이 마음에 들어요', ex_en:'<strong>I like your approach</strong> to this problem.', ex_ko:'이 문제에 대한 접근 방식이 마음에 들어요.', tip:'💡 방법론 자체를 칭찬하는 표현!', choices:['접근 방식이 잘못됐어요','접근 방식이 마음에 들어요','다시 생각해봐요','모르겠어요'] },
+      { en:'Good thinking', pron:'/ɡʊd ˈθɪŋkɪŋ/', pron_ko:'굿 씽킹', ko:'좋은 생각이에요', ex_en:'<strong>Good thinking!</strong> I had not considered that angle.', ex_ko:'좋은 생각이에요! 그 각도는 생각 못 했어요.', tip:'💡 아이디어를 칭찬할 때 자연스러운 표현!', choices:['나쁜 생각이에요','좋은 생각이에요','그냥 그래요','다시 생각해봐요'] },
+      { en:'You handled that well', pron:'/juː ˈhændəld ðæt wɛl/', pron_ko:'유 핸들드 댓 웰', ko:'잘 처리했어요', ex_en:'<strong>You handled that well</strong> under pressure.', ex_ko:'압박감 속에서도 잘 처리했어요.', tip:'💡 어려운 상황을 잘 해결했을 때!', choices:['잘못 처리했어요','잘 처리했어요','처리를 못 했어요','도움이 필요해요'] },
+      { en:'I am proud of you', pron:'/aɪ æm praʊd əv juː/', pron_ko:'아이 엠 프라우드 어브 유', ko:'자랑스러워요', ex_en:'<strong>I am proud of you</strong> for taking on this challenge.', ex_ko:'이 도전을 맡아줘서 자랑스러워요.', tip:'💡 상사가 직원에게 쓸 수 있는 따뜻한 표현!', choices:['실망스러워요','자랑스러워요','걱정돼요','모르겠어요'] },
+      { en:'Thank you for your hard work', pron:'/θæŋk juː fər jʊər hɑːrd wɜːrk/', pron_ko:'땡큐 포 유어 하드 워크', ko:'수고하셨어요', ex_en:'<strong>Thank you for your hard work</strong> on this.', ex_ko:'이 일에 수고하셨어요.', tip:'💡 프로젝트 마무리 후 팀원에게!', choices:['쉬웠겠네요','수고하셨어요','더 노력하세요','불만이에요'] },
+      { en:'That is a great idea', pron:'/ðæt ɪz ə ɡreɪt aɪˈdɪə/', pron_ko:'댓 이즈 어 그레이트 아이디어', ko:'훌륭한 아이디어에요', ex_en:'<strong>That is a great idea!</strong> Let us go with that.', ex_ko:'훌륭한 아이디어에요! 그걸로 가봅시다.', tip:'💡 회의에서 좋은 의견 나왔을 때!', choices:['별로인 아이디어예요','훌륭한 아이디어에요','평범한 아이디어예요','위험한 아이디어예요'] },
+      { en:'You showed great initiative', pron:'/juː ʃoʊd ɡreɪt ɪˈnɪʃətɪv/', pron_ko:'유 쇼드 그레이트 이니셔티브', ko:'주도적으로 잘 했어요', ex_en:'<strong>You showed great initiative</strong> on this project.', ex_ko:'이 프로젝트에서 주도적으로 잘 했어요.', tip:'💡 시키지 않아도 먼저 나서서 한 것을 칭찬!', choices:['수동적이었어요','주도적으로 잘 했어요','지시만 따랐어요','아쉬웠어요'] },
+      { en:'I value your input', pron:'/aɪ ˈvæljuː jʊər ˈɪnpʊt/', pron_ko:'아이 밸류 유어 인풋', ko:'의견이 소중해요', ex_en:'<strong>I value your input</strong> on this matter.', ex_ko:'이 건에 대한 의견이 소중해요.', tip:'💡 상대방 의견을 존중한다는 표현!', choices:['의견이 필요 없어요','의견이 소중해요','다른 의견 없어요','관심 없어요'] },
+      { en:'You are on the right track', pron:'/juː ɑːr ɒn ðə raɪt træk/', pron_ko:'유 아 온 더 라이트 트랙', ko:'올바른 방향으로 가고 있어요', ex_en:'<strong>You are on the right track.</strong> Keep going!', ex_ko:'올바른 방향으로 가고 있어요. 계속 하세요!', tip:'💡 완벽하진 않지만 방향은 맞다고 격려할 때!', choices:['방향이 틀렸어요','올바른 방향으로 가고 있어요','멈춰야 해요','모르겠어요'] },
+      { en:'That was a smooth delivery', pron:'/ðæt wɒz ə smuːð dɪˈlɪvəri/', pron_ko:'댓 워즈 어 스무드 딜리버리', ko:'발표가 매끄러웠어요', ex_en:'<strong>That was a smooth delivery.</strong> Very professional.', ex_ko:'발표가 매끄러웠어요. 매우 전문적이었어요.', tip:'💡 발표나 프레젠테이션을 칭찬할 때!', choices:['발표가 어색했어요','발표가 매끄러웠어요','발표가 너무 짧았어요','발표가 지루했어요'] },
+      { en:'Could you improve on', pron:'/kʊd juː ɪmˈpruːv ɒn/', pron_ko:'쿠쥬 임프루브 온', ko:'~를 개선해 주실 수 있을까요?', ex_en:'<strong>Could you improve on</strong> the layout of this report?', ex_ko:'이 보고서의 레이아웃을 개선해 주실 수 있을까요?', tip:'💡 부드럽게 개선을 요청할 때!', choices:['완벽해요','~를 개선해 주실 수 있을까요?','포기하세요','다시 하세요'] },
+      { en:'I have some feedback', pron:'/aɪ hæv sʌm ˈfiːdbæk/', pron_ko:'아이 해브 썸 피드백', ko:'피드백이 있어요', ex_en:'<strong>I have some feedback</strong> on your report.', ex_ko:'보고서에 대해 피드백이 있어요.', tip:'💡 피드백을 시작할 때 부드럽게 운을 떼는 표현!', choices:['피드백 없어요','피드백이 있어요','완벽해요','관심 없어요'] },
+      { en:'One thing to consider', pron:'/wʌn θɪŋ tə kənˈsɪdər/', pron_ko:'원 씽 투 컨시더', ko:'한 가지 고려할 점이 있어요', ex_en:'<strong>One thing to consider</strong> is the budget impact.', ex_ko:'한 가지 고려할 점은 예산 영향이에요.', tip:'💡 비판 없이 개선점을 제시하는 표현!', choices:['모든 게 완벽해요','한 가지 고려할 점이 있어요','전부 다시 하세요','포기해요'] },
+      { en:'This could be stronger', pron:'/ðɪs kʊd biː ˈstrɒŋər/', pron_ko:'디스 쿠드 비 스트롱어', ko:'이 부분은 더 강화할 수 있어요', ex_en:'<strong>This could be stronger</strong> with more data.', ex_ko:'더 많은 데이터로 이 부분을 강화할 수 있어요.', tip:'💡 직접 비판 대신 개선 가능성을 표현!', choices:['이미 완벽해요','이 부분은 더 강화할 수 있어요','포기해요','이건 필요 없어요'] },
+      { en:'I see what you are going for', pron:'/aɪ siː wɒt juː ɑːr ˈɡoʊɪŋ fɔːr/', pron_ko:'아이 씨 왓 유 아 고잉 포', ko:'의도는 이해해요', ex_en:'<strong>I see what you are going for,</strong> but let me suggest something.', ex_ko:'의도는 이해해요, 근데 한 가지 제안할게요.', tip:'💡 상대방 의도를 인정하면서 다른 의견을 낼 때!', choices:['이해 못 해요','의도는 이해해요','동의해요','관심 없어요'] },
+      { en:'Nice work overall', pron:'/naɪs wɜːrk ˈoʊvərɔːl/', pron_ko:'나이스 워크 오버롤', ko:'전반적으로 잘 했어요', ex_en:'<strong>Nice work overall,</strong> just a few small tweaks needed.', ex_ko:'전반적으로 잘 했어요, 작은 수정만 몇 가지 필요해요.', tip:'💡 칭찬하면서 살짝 피드백 줄 때 완벽한 표현!', choices:['전반적으로 별로예요','전반적으로 잘 했어요','전부 다시 하세요','모르겠어요'] },
+      { en:'You made it look easy', pron:'/juː meɪd ɪt lʊk ˈiːzi/', pron_ko:'유 메이드 잇 룩 이지', ko:'쉽게 해내는 것처럼 보였어요', ex_en:'<strong>You made it look easy!</strong> Great work.', ex_ko:'쉽게 해내는 것처럼 보였어요! 훌륭해요.', tip:'💡 어려운 일을 능숙하게 해냈을 때 최고의 칭찬!', choices:['힘들어 보였어요','쉽게 해내는 것처럼 보였어요','실패했어요','아쉬웠어요'] },
+      { en:'I appreciate your flexibility', pron:'/aɪ əˈpriːʃieɪt jʊər ˌflɛksɪˈbɪlɪti/', pron_ko:'아이 어프리시에이트 유어 플렉시빌리티', ko:'유연하게 대처해줘서 감사해요', ex_en:'<strong>I appreciate your flexibility</strong> on short notice.', ex_ko:'급하게 요청했는데 유연하게 대처해줘서 감사해요.', tip:'💡 갑작스러운 요청에 잘 응해줬을 때!', choices:['유연성이 부족해요','유연하게 대처해줘서 감사해요','너무 유연해요','관심 없어요'] },
+      { en:'That is exactly what we needed', pron:'/ðæt ɪz ɪɡˈzæktli wɒt wiː ˈniːdɪd/', pron_ko:'댓 이즈 이그젝틀리 왓 위 니디드', ko:'딱 필요했던 거예요', ex_en:'<strong>That is exactly what we needed.</strong> Perfect timing!', ex_ko:'딱 필요했던 거예요. 타이밍도 완벽해요!', tip:'💡 기대에 완벽히 부합했을 때!', choices:['전혀 아니에요','딱 필요했던 거예요','너무 많아요','너무 부족해요'] },
+      { en:'Your communication skills are excellent', pron:'/jʊər kəˌmjuːnɪˈkeɪʃən skɪlz ɑːr ˈɛksələnt/', pron_ko:'유어 커뮤니케이션 스킬즈 아 엑설런트', ko:'커뮤니케이션 능력이 뛰어나요', ex_en:'<strong>Your communication skills are excellent.</strong>', ex_ko:'커뮤니케이션 능력이 뛰어나요.', tip:'💡 이메일, 발표, 대화 모두 잘하는 사람에게!', choices:['커뮤니케이션이 부족해요','커뮤니케이션 능력이 뛰어나요','보통이에요','개선이 필요해요'] },
+      { en:'This needs a bit more work', pron:'/ðɪs niːdz ə bɪt mɔːr wɜːrk/', pron_ko:'디스 니즈 어 빗 모어 워크', ko:'좀 더 다듬어야 해요', ex_en:'<strong>This needs a bit more work</strong> before we send it out.', ex_ko:'보내기 전에 좀 더 다듬어야 해요.', tip:'💡 완성도가 아직 부족할 때 부드럽게!', choices:['완벽해요','좀 더 다듬어야 해요','포기해요','상관없어요'] },
+      { en:'I love the direction', pron:'/aɪ lʌv ðə dɪˈrɛkʃən/', pron_ko:'아이 러브 더 디렉션', ko:'방향이 마음에 들어요', ex_en:'<strong>I love the direction</strong> you are taking this.', ex_ko:'당신이 이끌어가는 방향이 마음에 들어요.', tip:'💡 아직 완성 전이지만 방향성을 칭찬할 때!', choices:['방향이 별로예요','방향이 마음에 들어요','방향을 바꿔요','모르겠어요'] },
+      { en:'Can you elaborate on this part?', pron:'/kæn juː ɪˈlæbəreɪt ɒn ðɪs pɑːrt/', pron_ko:'캔 유 일래버레이트 온 디스 파트', ko:'이 부분 더 설명해 주시겠어요?', ex_en:'<strong>Can you elaborate on this part?</strong> I want to understand better.', ex_ko:'이 부분 더 설명해 주시겠어요? 더 잘 이해하고 싶어요.', tip:'💡 리포트나 발표에 대한 피드백 중 질문할 때!', choices:['이해했어요','이 부분 더 설명해 주시겠어요?','필요 없어요','건너뛰어요'] },
+      { en:'You are very reliable', pron:'/juː ɑːr ˈvɛri rɪˈlaɪəbəl/', pron_ko:'유 아 베리 릴라이어블', ko:'정말 믿음직해요', ex_en:'<strong>You are very reliable.</strong> I always know I can count on you.', ex_ko:'정말 믿음직해요. 항상 믿을 수 있어요.', tip:'💡 reliable = 믿을 수 있는. 동료에게 최고의 칭찬 중 하나!', choices:['믿기 어려워요','정말 믿음직해요','보통이에요','걱정돼요'] },
+      { en:'Your attention to detail is great', pron:'/jʊər əˈtɛnʃən tə ˈdiːteɪl ɪz ɡreɪt/', pron_ko:'유어 어텐션 투 디테일 이즈 그레이트', ko:'꼼꼼함이 대단해요', ex_en:'<strong>Your attention to detail is great.</strong>', ex_ko:'꼼꼼함이 대단해요.', tip:'💡 세심하게 작업하는 사람에게!', choices:['꼼꼼함이 부족해요','꼼꼼함이 대단해요','보통이에요','개선이 필요해요'] },
+      { en:'That is a valid point', pron:'/ðæt ɪz ə ˈvælɪd pɔɪnt/', pron_ko:'댓 이즈 어 밸리드 포인트', ko:'타당한 지적이에요', ex_en:'<strong>That is a valid point.</strong> Let us factor that in.', ex_ko:'타당한 지적이에요. 그걸 반영합시다.', tip:'💡 상대방 의견이 일리 있다고 인정할 때!', choices:['타당하지 않아요','타당한 지적이에요','관계없어요','동의 안 해요'] },
+      { en:'I think you can do better', pron:'/aɪ θɪŋk juː kæn duː ˈbɛtər/', pron_ko:'아이 씽크 유 캔 두 베터', ko:'더 잘 할 수 있을 것 같아요', ex_en:'<strong>I think you can do better</strong> on the next one.', ex_ko:'다음 번엔 더 잘 할 수 있을 것 같아요.', tip:'💡 비판보다는 가능성을 강조하는 부드러운 피드백!', choices:['이게 최선이에요','더 잘 할 수 있을 것 같아요','포기해요','상관없어요'] },
+      { en:'You really stepped up', pron:'/juː ˈrɪəli stɛpt ʌp/', pron_ko:'유 리얼리 스텝트 업', ko:'정말 잘 해줬어요', ex_en:'<strong>You really stepped up</strong> when we needed you.', ex_ko:'필요할 때 정말 잘 해줬어요.', tip:'💡 step up = 어려운 상황에서 역할을 다하다!', choices:['역할을 못 했어요','정말 잘 해줬어요','그냥 그랬어요','아쉬웠어요'] },
+      { en:'That could be clearer', pron:'/ðæt kʊd biː ˈklɪərər/', pron_ko:'댓 쿠드 비 클리어러', ko:'좀 더 명확하게 할 수 있어요', ex_en:'<strong>That could be clearer</strong> for the audience.', ex_ko:'청중을 위해 좀 더 명확하게 할 수 있어요.', tip:'💡 헷갈리는 부분을 부드럽게 지적할 때!', choices:['완벽히 명확해요','좀 더 명확하게 할 수 있어요','너무 명확해요','상관없어요'] },
+      { en:'Good effort', pron:'/ɡʊd ˈɛfərt/', pron_ko:'굿 에퍼트', ko:'수고했어요', ex_en:'<strong>Good effort</strong> everyone. Let us keep pushing.', ex_ko:'모두 수고했어요. 계속 밀고 나갑시다.', tip:'💡 결과와 관계없이 노력 자체를 칭찬할 때!', choices:['노력이 부족해요','수고했어요','쉬었잖아요','불만이에요'] },
+      { en:'I can see the progress', pron:'/aɪ kæn siː ðə ˈprəʊɡrɛs/', pron_ko:'아이 캔 씨 더 프라그레스', ko:'발전이 보여요', ex_en:'<strong>I can see the progress</strong> you have made.', ex_ko:'발전이 보여요.', tip:'💡 점점 나아지고 있는 사람에게!', choices:['발전이 없어요','발전이 보여요','퇴보하고 있어요','모르겠어요'] },
+      { en:'You have a talent for this', pron:'/juː hæv ə ˈtælənt fər ðɪs/', pron_ko:'유 해브 어 탤런트 포 디스', ko:'이 분야에 재능이 있어요', ex_en:'<strong>You have a talent for this.</strong>', ex_ko:'이 분야에 재능이 있어요.', tip:'💡 특별한 능력을 인정해주는 최고의 칭찬!', choices:['재능이 없어요','이 분야에 재능이 있어요','보통이에요','모르겠어요'] },
+      { en:'Much better this time', pron:'/mʌtʃ ˈbɛtər ðɪs taɪm/', pron_ko:'머치 베터 디스 타임', ko:'이번엔 훨씬 나아졌어요', ex_en:'<strong>Much better this time!</strong> Good improvement.', ex_ko:'이번엔 훨씬 나아졌어요! 잘 개선됐어요.', tip:'💡 이전보다 나아진 걸 인정해줄 때!', choices:['더 나빠졌어요','이번엔 훨씬 나아졌어요','똑같아요','모르겠어요'] },
+      { en:'I appreciate your thoroughness', pron:'/aɪ əˈpriːʃieɪt jʊər ˈθʌrənəs/', pron_ko:'아이 어프리시에이트 유어 써러니스', ko:'철저함에 감사해요', ex_en:'<strong>I appreciate your thoroughness</strong> in checking everything.', ex_ko:'모든 것을 꼼꼼히 확인해줘서 감사해요.', tip:'💡 thorough = 철저한! 꼼꼼한 사람에게.', choices:['철저함이 부족해요','철저함에 감사해요','너무 꼼꼼해요','상관없어요'] },
+      { en:'You handled the pressure well', pron:'/juː ˈhændəld ðə ˈprɛʃər wɛl/', pron_ko:'유 핸들드 더 프레셔 웰', ko:'압박을 잘 견뎌냈어요', ex_en:'<strong>You handled the pressure well.</strong> Well done.', ex_ko:'압박을 잘 견뎌냈어요. 잘 했어요.', tip:'💡 바쁘거나 어려운 상황에서도 잘 해낸 사람에게!', choices:['압박에 무너졌어요','압박을 잘 견뎌냈어요','압박이 없었어요','모르겠어요'] },
+      { en:'That is constructive feedback', pron:'/ðæt ɪz kənˈstrʌktɪv ˈfiːdbæk/', pron_ko:'댓 이즈 컨스트럭티브 피드백', ko:'건설적인 피드백이에요', ex_en:'<strong>That is constructive feedback.</strong> Thank you for sharing.', ex_ko:'건설적인 피드백이에요. 공유해줘서 감사해요.', tip:'💡 constructive = 건설적인. 도움이 되는 피드백!', choices:['파괴적인 피드백이에요','건설적인 피드백이에요','피드백이 아니에요','관심 없어요'] },
+      { en:'You went above and beyond', pron:'/juː wɛnt əˈbʌv ænd bɪˈɒnd/', pron_ko:'유 웬트 어버브 앤 비욘드', ko:'기대 이상으로 해줬어요', ex_en:'<strong>You went above and beyond</strong> on this project.', ex_ko:'이 프로젝트에서 기대 이상으로 해줬어요.', tip:'💡 above and beyond = 그 이상을 하다. 최고의 칭찬!', choices:['기대에 못 미쳤어요','기대 이상으로 해줬어요','딱 기대한 만큼이에요','모르겠어요'] },
+      { en:'You have grown so much', pron:'/juː hæv ɡroʊn soʊ mʌtʃ/', pron_ko:'유 해브 그로운 소우 머치', ko:'많이 성장했어요', ex_en:'<strong>You have grown so much</strong> since you started.', ex_ko:'처음 시작했을 때보다 많이 성장했어요.', tip:'💡 장기적인 성장을 인정해주는 따뜻한 칭찬!', choices:['성장이 없어요','많이 성장했어요','퇴보했어요','모르겠어요'] },
+      { en:'You bring great energy', pron:'/juː brɪŋ ɡreɪt ˈɛnərʤi/', pron_ko:'유 브링 그레이트 에너지', ko:'활기를 불어넣어 줘요', ex_en:'<strong>You bring great energy</strong> to the team.', ex_ko:'팀에 활기를 불어넣어 줘요.', tip:'💡 분위기 메이커인 동료에게 최고의 칭찬!', choices:['분위기를 망쳐요','활기를 불어넣어 줘요','조용해요','모르겠어요'] },
+      { en:'I trust your judgment', pron:'/aɪ trʌst jʊər ˈdʒʌdʒmənt/', pron_ko:'아이 트러스트 유어 저지먼트', ko:'판단을 믿어요', ex_en:'<strong>I trust your judgment</strong> on this one.', ex_ko:'이 건에 대한 판단을 믿어요.', tip:'💡 자율성을 주면서 신뢰를 표현하는 최고의 칭찬!', choices:['판단을 못 믿어요','판단을 믿어요','확인이 필요해요','모르겠어요'] }
+    ]
+  }
+];
+
+// ════════════════════════════════════════════
+// AUDIO ENGINE - lazy init (iOS Safari 대응)
+// ════════════════════════════════════════════
+
+var AC = null;
+
+function getAC() {
+  if (!AC) {
+    try {
+      AC = new (window.AudioContext || window.webkitAudioContext)();
+    } catch(e) {}
+  }
+  return AC;
+}
+
+function playTone(freq, type, dur, vol, delay) {
+  vol = vol || 0.3; delay = delay || 0;
+  try {
+    var ac = getAC();
+    if (!ac) return;
+    var osc = ac.createOscillator();
+    var gain = ac.createGain();
+    osc.connect(gain); gain.connect(ac.destination);
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ac.currentTime + delay);
+    gain.gain.setValueAtTime(0, ac.currentTime + delay);
+    gain.gain.linearRampToValueAtTime(vol, ac.currentTime + delay + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + delay + dur);
+    osc.start(ac.currentTime + delay);
+    osc.stop(ac.currentTime + delay + dur);
+  } catch(e) {}
+}
+
+function sfxCorrect() {
+  playTone(523, 'sine', 0.12, 0.25);
+  playTone(659, 'sine', 0.12, 0.25, 0.1);
+  playTone(784, 'sine', 0.2, 0.25, 0.2);
+}
+
+function sfxWrong() {
+  playTone(300, 'sawtooth', 0.15, 0.2);
+  playTone(220, 'sawtooth', 0.2, 0.2, 0.15);
+}
+
+function sfxClick() {
+  playTone(800, 'sine', 0.05, 0.1);
+}
+
+function sfxComplete() {
+  [523,659,784,1047].forEach((f,i) => playTone(f,'sine',0.18,0.2,i*0.1));
+}
+
+function sfxXP() {
+  playTone(880, 'sine', 0.08, 0.15);
+  playTone(1108, 'sine', 0.08, 0.15, 0.08);
+}
+
+function sfxHeartLost() {
+  playTone(400, 'triangle', 0.1, 0.2);
+  playTone(320, 'triangle', 0.15, 0.2, 0.1);
+}
+
+function sfxStart() {
+  playTone(440,'sine',0.08,0.15);
+  playTone(550,'sine',0.08,0.15,0.08);
+}
+
+function resumeAC() {
+  try {
+    var ac = getAC();
+    if (ac && ac.state === 'suspended') ac.resume();
+  } catch(e) {}
+}
+
+// ════════════════════════════════════════════
+// STATE & STORAGE
+// ════════════════════════════════════════════
+
+let S = {
+  name: '',
+  startDate: '',
+  xp: 0,
+  hearts: 5,
+  streak: 0,
+  lastDate: '',
+  totalWords: 0,
+  totalLessons: 0,
+  studyDays: 0,
+  catProgress: {},   // { catId: { done: N } }
+  badges: [],
+  wrongWords: []
+};
+
+const BADGES = [
+  { id:'first',   icon:'🎉', name:'첫 레슨', cond: s => s.totalLessons >= 1 },
+  { id:'streak3', icon:'🔥', name:'3일 연속', cond: s => s.streak >= 3 },
+  { id:'streak7', icon:'🏅', name:'7일 연속', cond: s => s.streak >= 7 },
+  { id:'words50', icon:'📚', name:'50단어', cond: s => s.totalWords >= 50 },
+  { id:'perfect', icon:'⭐', name:'퍼펙트', cond: s => s._lastPerfect },
+  { id:'allcat',  icon:'🦉', name:'전체 완주', cond: s => Object.keys(s.catProgress).length >= CATEGORIES.length },
+];
+
+// localStorage fallback (파일 보관함에서 열 때 대비)
+var _memStore = {};
+function lsGet(key) {
+  try { return localStorage.getItem(key); } catch(e) { return _memStore[key] || null; }
+}
+function lsSet(key, val) {
+  try { localStorage.setItem(key, val); } catch(e) { _memStore[key] = val; }
+}
+
+function saveState() {
+  // catPools도 함께 저장 (진행 풀 유지)
+  try {
+    const poolData = {};
+    Object.keys(catPools).forEach(id => {
+      poolData[id] = catPools[id].map(w => w.en);
+    });
+    lsSet('keringo_pools', JSON.stringify(poolData));
+  } catch(e) {}
+  try { lsSet('keringo_v2', JSON.stringify(S)); } catch(e) {}
+}
+
+function loadState() {
+  try {
+    var raw = lsGet('keringo_v2');
+    if (raw) { S = Object.assign({}, S, JSON.parse(raw)); }
+  } catch(e) {}
+}
+
+function updateHUD() {
+  document.getElementById('h-streak').textContent = S.streak;
+  document.getElementById('h-hearts').textContent = S.hearts;
+  document.getElementById('h-xp').textContent = S.xp;
+}
+
+// ════════════════════════════════════════════
+// ONBOARDING
+// ════════════════════════════════════════════
+
+function startApp() {
+  const name = document.getElementById('ob-name').value.trim();
+  if (!name) { alert('이름을 입력해 주세요!'); return; }
+  S.name = name;
+  S.startDate = getTodayKR();
+  saveState();
+  try { resumeAC(); sfxStart(); } catch(e) {}
+  document.getElementById('screen-onboarding').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  initHome();
+}
+
+// ════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════
+
+function initHome() {
+  checkStreak();
+  updateHUD();
+  renderHome();
+}
+
+function checkStreak() {
+  const today = new Date().toDateString();
+  if (S.lastDate === today) return;
+  const yesterday = new Date(); yesterday.setDate(yesterday.getDate()-1);
+  if (S.lastDate === yesterday.toDateString()) {
+    S.streak++;
+  } else if (S.lastDate !== '') {
+    S.streak = 0;
+  }
+}
+
+// ════════════════════════════════════════════
+// HOME
+// ════════════════════════════════════════════
+
+function renderWrongList() {
+  const list = document.getElementById('wrong-list');
+  if (!S.wrongWords || S.wrongWords.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-muted);font-size:15px;">아직 틀린 단어가 없어요! 🎉<br><br>열심히 공부하고 있군요 👏</div>';
+    return;
+  }
+  // 틀린 단어를 카테고리에서 찾아서 표시
+  const wrongSet = new Set(S.wrongWords);
+  list.innerHTML = '';
+  let found = 0;
+  CATEGORIES.forEach(cat => {
+    const wrongs = cat.words.filter(w => wrongSet.has(w.en));
+    if (wrongs.length === 0) return;
+    const section = document.createElement('div');
+    section.style.cssText = 'margin-bottom:20px;';
+    section.innerHTML = `<div style="font-size:12px;font-weight:700;color:var(--${cat.color});margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;">${cat.icon} ${cat.title}</div>`;
+    wrongs.forEach(w => {
+      found++;
+      section.innerHTML += `
+        <div style="background:var(--white);border-radius:10px;padding:12px 16px;margin-bottom:8px;border-left:3px solid var(--${cat.color});box-shadow:var(--shadow);">
+          <div style="font-weight:800;font-size:15px;color:var(--${cat.color});">${w.en}</div>
+          <div style="font-size:12px;color:#999;margin:2px 0;">${w.pron} ${w.pron_ko ? '<span style="color:#bbb;">('+w.pron_ko+')</span>' : ''}</div>
+          <div style="font-size:14px;color:var(--text-mid);">${w.ko}</div>
+        </div>`;
+    });
+    list.appendChild(section);
+  });
+  if (found === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-muted);">틀린 단어를 찾을 수 없어요</div>';
+  }
+}
+
+function renderHome() {
+  document.getElementById('home-name').textContent = S.name + ' 님 👋';
+
+  const sb = document.getElementById('streak-banner-text');
+  const ss = document.getElementById('streak-banner-sub');
+  if (S.streak === 0) {
+    sb.textContent = '오늘 첫 레슨!';
+    ss.textContent = '지금 시작하면 스트릭 1일 🎉';
+  } else {
+    sb.textContent = `🔥 ${S.streak}일 연속 학습 중!`;
+    ss.textContent = '오늘도 10분 투자해서 스트릭 유지하자!';
+  }
+
+  const list = document.getElementById('lesson-list');
+  list.innerHTML = '';
+
+  CATEGORIES.forEach((cat, i) => {
+    const total = cat.words.length;
+    const poolRemaining2 = catPools[cat.id] ? catPools[cat.id].length : total;
+    const doneSoFar = total - poolRemaining2;
+    const pct = Math.round((doneSoFar / total) * 100);
+    const isLocked = false;
+    const isDone = poolRemaining2 === 0;
+    const prog = { done: doneSoFar };
+
+    const card = document.createElement('div');
+    card.className = 'lesson-card' + (isLocked ? ' locked' : '');
+    card.style.borderColor = isLocked ? 'transparent' : `var(--${cat.color})20`;
+
+    // 풀에 남은 단어 수 계산
+    const poolRemaining = poolRemaining2;
+    const poolLabel = poolRemaining === cat.words.length
+      ? `${cat.words.length}단어`
+      : poolRemaining === 0
+        ? `완주! 🎉`
+        : `${poolRemaining}개 남음`;
+
+    const badgeHtml = isLocked
+      ? `<div class="badge badge-lock">🔒 잠금</div>`
+      : poolRemaining === 0
+        ? `<div class="badge badge-done">완주 🏆</div>`
+        : prog.done > 0
+          ? `<div class="badge badge-wip">진행 중</div>`
+          : `<div class="badge badge-new">NEW</div>`;
+
+    const poolBadge = !isLocked
+      ? `<div style="font-size:11px;color:var(--text-muted);margin-top:3px;">${poolLabel}</div>`
+      : '';
+
+    const progressHtml = !isLocked ? `
+      <div class="progress-mini">
+        <div class="progress-mini-fill fill-${cat.color}" style="width:${pct}%"></div>
+      </div>` : '';
+
+    card.innerHTML = `
+      <div class="lesson-icon-wrap bg-${cat.color}">
+        <span>${cat.icon}</span>
+      </div>
+      <div class="lesson-body">
+        <h3>${cat.title}</h3>
+        <p>${cat.desc}</p>
+      </div>
+      <div class="lesson-meta">
+        ${badgeHtml}
+        ${poolBadge}
+        ${progressHtml}
+      </div>`;
+
+    if (!isLocked) {
+      card.addEventListener('touchstart', () => {}, {passive:true});
+      card.onclick = function() { sfxClick(); resumeAC(); startLesson(cat); };
+    }
+
+    list.appendChild(card);
+  });
+}
+
+// ════════════════════════════════════════════
+// LESSON STATE
+// ════════════════════════════════════════════
+
+let currentCat = null;
+let wordIdx = 0;
+let sessionWords = [];   // 이번 세션 10개 (랜덤 뽑기)
+let reviewWords = [];    // 틀린 것 순환용
+let quizWords = [];      // 현재 퀴즈 대상
+let quizIdx = 0;
+let correctCount = 0;
+let totalQuizzes = 0;
+let isReviewRound = false; // 틀린 것 재시험 중인지
+let reviewRoundCount = 0;  // 복습 라운드 횟수 (무한루프 방지)
+const MAX_REVIEW_ROUNDS = 3; // 최대 복습 라운드
+
+// 카테고리별 남은 단어 풀 (이미 푼 단어 제외)
+let catPools = {}; // { catId: [남은 단어 배열] }
+
+function getCatPool(cat) {
+  if (!catPools[cat.id] || catPools[cat.id].length === 0) {
+    // 풀이 비어있으면 전체 50개로 초기화
+    catPools[cat.id] = shuffle([...cat.words]);
+  }
+  return catPools[cat.id];
+}
+
+const SESSION_SIZE = 10;
+
+function startLesson(cat) {
+  currentCat = cat;
+  const pool = getCatPool(cat);
+  // 풀에서 앞에서 10개 뽑기 (이미 shuffle된 상태)
+  sessionWords = pool.splice(0, SESSION_SIZE);
+  reviewWords = [];
+  isReviewRound = false;
+  reviewRoundCount = 0;
+  wordIdx = 0;
+  quizIdx = 0;
+  correctCount = 0;
+  totalQuizzes = 0;
+  // 남은 단어 수 표시용
+  const remaining = catPools[cat.id].length;
+  showScreen('word');
+  renderWord();
+}
+
+function startReviewRound() {
+  reviewRoundCount++;
+  isReviewRound = true;
+  sessionWords = [...reviewWords];
+  reviewWords = [];
+  wordIdx = 0;
+  quizIdx = 0;
+  showScreen('word');
+  renderWord();
+}
+
+// ════════════════════════════════════════════
+// WORD SCREEN
+// ════════════════════════════════════════════
+
+function renderWord() {
+  const words = sessionWords;
+  const w = words[wordIdx];
+  const total = words.length;
+  const pct = Math.round((wordIdx / total) * 100);
+
+  const sessionTotal = sessionWords.length;
+  const poolLeft = (catPools[currentCat.id] || []).length;
+  const roundLabel = isReviewRound
+    ? `🔄 복습 중 (${sessionWords.length}개)`
+    : `${sessionTotal}개 학습 · 남은 단어 ${poolLeft}개`;
+
+  document.getElementById('word-prog-fill').style.background = `var(--${currentCat.color})`;
+  document.getElementById('word-prog-fill').style.width = pct + '%';
+  document.getElementById('word-step-label').textContent = `${wordIdx+1}/${total}`;
+
+  document.getElementById('word-stage').innerHTML = `
+    <div class="word-big-card">
+      <div class="word-big-card" style="background:transparent;box-shadow:none;padding:0">
+        <div class="word-num">${roundLabel} · ${wordIdx+1} / ${total}</div>
+        <div class="word-en c-${currentCat.color}">${w.en}</div>
+        <div class="word-pron">${w.pron}${w.pron_ko ? ` <span style="color:#888;font-size:0.85em;font-weight:400;">(${w.pron_ko})</span>` : ''}</div>
+        <div class="word-ko">${w.ko}</div>
+        <div class="word-divider fill-${currentCat.color}"></div>
+        <div class="word-example-box">
+          <div class="ex-label c-${currentCat.color}">📌 실제 예문</div>
+          <div class="ex-en">${w.ex_en}</div>
+          <div class="ex-ko">${w.ex_ko}</div>
+        </div>
+        <div class="word-tip-box bg-${currentCat.color}" style="margin-top:12px;font-size:13px;color:var(--text-mid);line-height:1.6">
+          ${w.tip}
+        </div>
+      </div>
+    </div>
+  `;
+
+  const btn = document.getElementById('next-word-btn');
+  btn.className = `next-word-btn btn-${currentCat.color}`;
+  const isLast = wordIdx === words.length - 1;
+  btn.textContent = isLast ? '퀴즈 시작! 🎯' : '알겠어! 다음 →';
+}
+
+function nextWordOrQuiz() {
+  sfxClick();
+  const words = sessionWords;
+  if (wordIdx < words.length - 1) {
+    wordIdx++;
+    renderWord();
+  } else {
+    // 퀴즈 시작 — sessionWords 기준으로 퀴즈
+    quizWords = shuffle([...sessionWords]);
+    quizIdx = 0;
+    correctCount = 0;
+    totalQuizzes = 0;
+    showScreen('quiz');
+    renderQuiz();
+  }
+}
+
+// ════════════════════════════════════════════
+// QUIZ SCREEN
+// ════════════════════════════════════════════
+
+function renderQuiz() {
+  const w = quizWords[quizIdx];
+  const total = quizWords.length;
+  const pct = Math.round(((total + quizIdx) / (total * 2)) * 100);
+
+  document.getElementById('quiz-prog-fill').style.background = `var(--${currentCat.color})`;
+  document.getElementById('quiz-prog-fill').style.width = pct + '%';
+  document.getElementById('quiz-step-label').textContent = `${quizIdx+1}/${total}`;
+  document.getElementById('quiz-word').textContent = w.en;
+  document.getElementById('quiz-pron').innerHTML = w.pron + (w.pron_ko ? ` <span style="color:#aaa;font-size:0.85em;font-weight:400;">(${w.pron_ko})</span>` : '');
+
+  const correct = w.ko;
+  const all = shuffle([...w.choices]);
+  const letters = ['A','B','C','D'];
+
+  const choicesEl = document.getElementById('choices');
+  choicesEl.innerHTML = '';
+  let choiceFired = false;
+  all.forEach((choice, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `<span class="choice-letter">${letters[i]}</span>${choice}`;
+    btn.onclick = function() {
+      if (choiceFired) return;
+      choiceFired = true;
+      checkAnswer(btn, choice, correct, w);
+    };
+    choicesEl.appendChild(btn);
+  });
+
+  const fp = document.getElementById('feedback-panel');
+  fp.className = 'feedback-panel';
+  const nb = document.getElementById('quiz-next-btn');
+  nb.className = 'quiz-next-btn';
+}
+
+function checkAnswer(btn, chosen, correct, word) {
+  resumeAC();
+  document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+
+  const fp = document.getElementById('feedback-panel');
+  const nb = document.getElementById('quiz-next-btn');
+
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    correctCount++;
+    S.xp += 10;
+    sfxCorrect();
+    showToast('xp', `+10 XP ⭐`);
+    fp.className = 'feedback-panel correct-fb show';
+    document.getElementById('fb-title').textContent = '✅ 정답!';
+    document.getElementById('fb-text').textContent = `"${word.en}" = ${word.ko}`;
+    nb.className = 'quiz-next-btn correct-next show';
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.choice-btn').forEach(b => {
+      if (b.textContent.includes(correct)) b.classList.add('correct');
+    });
+    if (S.hearts > 0) S.hearts--;
+    sfxWrong();
+    sfxHeartLost();
+    showToast('heart', '-1 ❤️');
+    if (!S.wrongWords.includes(word.en)) S.wrongWords.push(word.en);
+    // 이번 세션 틀린 단어 → 복습 대상에 추가
+    if (!reviewWords.find(w => w.en === word.en)) reviewWords.push(word);
+    fp.className = 'feedback-panel wrong-fb show';
+    document.getElementById('fb-title').textContent = '❌ 틀렸어요';
+    document.getElementById('fb-text').textContent = `정답은 "${correct}"이에요!`;
+    nb.className = 'quiz-next-btn wrong-next show';
+  }
+
+  totalQuizzes++;
+  updateHUD();
+  saveState();
+
+  const isLast = quizIdx === quizWords.length - 1;
+  nb.textContent = isLast ? '결과 보기 🏆' : '다음 문제 →';
+}
+
+function nextQuiz() {
+  sfxClick();
+  if (quizIdx < quizWords.length - 1) {
+    quizIdx++;
+    renderQuiz();
+  } else {
+    finishLesson();
+  }
+}
+
+// ════════════════════════════════════════════
+// RESULT
+// ════════════════════════════════════════════
+
+function finishLesson() {
+  const acc = totalQuizzes > 0 ? Math.round((correctCount / totalQuizzes) * 100) : 0;
+
+  // 틀린 단어가 있으면 → 복습 라운드로 순환 (최대 3회)
+  if (reviewWords.length > 0 && reviewRoundCount < MAX_REVIEW_ROUNDS) {
+    sfxWrong();
+    showToast('heart', `🔄 ${reviewWords.length}개 다시 암기! (${reviewRoundCount + 1}/${MAX_REVIEW_ROUNDS}회)`);
+    setTimeout(() => { startReviewRound(); }, 1200);
+    return;
+  }
+  // 3회 이상 틀려도 → 그냥 완료 처리 (무한루프 방지)
+  reviewWords = [];
+
+  // 틀린 거 없음 → 진짜 완료!
+  const xpGained = correctCount * 10;
+  let bonus = 0;
+  if (acc === 100) { bonus = 30; S.xp += 30; S._lastPerfect = true; } else { S._lastPerfect = false; }
+
+  S.xp += xpGained;
+  S.totalLessons++;
+  S.totalWords += SESSION_SIZE;
+
+  if (!S.catProgress[currentCat.id]) S.catProgress[currentCat.id] = { done: 0 };
+  S.catProgress[currentCat.id].done = (S.catProgress[currentCat.id].done || 0) + SESSION_SIZE;
+
+  const today = new Date().toDateString();
+  if (S.lastDate !== today) {
+    const yesterday = new Date(); yesterday.setDate(yesterday.getDate()-1);
+    if (S.lastDate === yesterday.toDateString()) { S.streak++; }
+    else if (S.lastDate === '') { S.streak = 1; }
+    else { S.streak = 1; }
+    S.lastDate = today;
+    S.studyDays++;
+  }
+
+  checkBadges();
+  saveState();
+  updateHUD();
+
+  // 남은 단어 수 확인
+  const remaining = catPools[currentCat.id] ? catPools[currentCat.id].length : 0;
+  const isAllDone = remaining === 0;
+
+  sfxComplete();
+  spawnConfetti();
+
+  if (isAllDone) {
+    // 50개 전부 완주!
+    document.getElementById('res-trophy').textContent = '🏆';
+    document.getElementById('res-title').textContent = '50개 전부 완주!';
+    document.getElementById('res-msg').textContent = `${currentCat.title} 카테고리 완전 정복! 처음부터 다시 시작합니다 🎉`;
+    // 풀 초기화
+    catPools[currentCat.id] = shuffle([...currentCat.words]);
+  } else {
+    document.getElementById('res-trophy').textContent = '🌟';
+    document.getElementById('res-title').textContent = '10개 완전 정복!';
+    document.getElementById('res-msg').textContent = `남은 단어 ${remaining}개 · 계속 도전하세요! +${xpGained + bonus} XP ✨`;
+  }
+
+  document.getElementById('res-xp').textContent = xpGained + bonus;
+  document.getElementById('res-acc').textContent = '100%';
+  document.getElementById('res-words').textContent = sessionWords.length;
+  document.getElementById('res-retry-btn').className = `result-btn primary btn-${currentCat.color}`;
+
+  // 다음 버튼 텍스트 - 남은 단어 수 표시
+  const nextBtn = document.getElementById('res-next-btn');
+  nextBtn.style.display = 'block';
+  nextBtn.className = `result-btn primary btn-${currentCat.color}`;
+  if (isAllDone) {
+    nextBtn.textContent = `처음부터 다시! 🔄`;
+  } else {
+    const nextCount = Math.min(SESSION_SIZE, remaining);
+    nextBtn.textContent = `다음 ${nextCount}개 도전 🎲  (${remaining}개 남음)`;
+  }
+
+  // 이번 세션 단어 chips
+  const chips = document.getElementById('res-chips');
+  chips.innerHTML = '';
+  sessionWords.forEach(w => {
+    chips.innerHTML += `<div class="word-chip bg-${currentCat.color} c-${currentCat.color}" style="border:1px solid var(--${currentCat.color})">${w.en}</div>`;
+  });
+
+  showScreen('result');
+}
+
+function retryLesson() {
+  sfxClick();
+  startLesson(currentCat);
+}
+
+function goNextLesson() {
+  sfxClick();
+  // "새 랜덤 10개" 버튼 — 같은 카테고리에서 다시 랜덤
+  startLesson(currentCat);
+}
+
+// ════════════════════════════════════════════
+// BADGES
+// ════════════════════════════════════════════
+
+function checkBadges() {
+  BADGES.forEach(b => {
+    if (!S.badges.includes(b.id) && b.cond(S)) {
+      S.badges.push(b.id);
+      setTimeout(() => { sfxXP(); showToast('badge', `🏅 "${b.name}" 뱃지 획득!`); }, 600);
+    }
+  });
+}
+
+// ════════════════════════════════════════════
+// STATS SCREEN
+// ════════════════════════════════════════════
+
+function renderStats() {
+  document.getElementById('st-xp').textContent = S.xp;
+  document.getElementById('st-streak').textContent = S.streak;
+  document.getElementById('st-words').textContent = S.totalWords;
+  document.getElementById('st-lessons').textContent = S.totalLessons;
+
+  const startD = S.startDate ? new Date(S.startDate) : new Date();
+  const diffDays = Math.floor((new Date() - startD) / 86400000) + 1;
+  document.getElementById('st-days').textContent = diffDays;
+
+  const cpList = document.getElementById('cat-progress-list');
+  cpList.innerHTML = '';
+  CATEGORIES.forEach(cat => {
+    const prog = S.catProgress[cat.id] || { done: 0 };
+    const pct = Math.round((prog.done / cat.words.length) * 100);
+    cpList.innerHTML += `
+      <div class="cat-prog-item">
+        <div class="cat-prog-top">
+          <span>${cat.icon} ${cat.title}</span>
+          <span>${prog.done}/${cat.words.length}</span>
+        </div>
+        <div class="cat-prog-bar">
+          <div class="cat-prog-fill fill-${cat.color}" style="width:${pct}%"></div>
+        </div>
+      </div>`;
+  });
+
+  const bgrid = document.getElementById('badge-grid');
+  bgrid.innerHTML = '';
+  BADGES.forEach(b => {
+    const earned = S.badges.includes(b.id);
+    bgrid.innerHTML += `
+      <div class="badge-item ${earned ? '' : 'locked-badge'}">
+        <div class="bi">${b.icon}</div>
+        <div class="bn">${b.name}</div>
+      </div>`;
+  });
+}
+
+// ════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════
+
+function showScreen(id) {
+  document.querySelectorAll('#app .screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  sfxClick();
+  showScreen('home');
+  renderHome();
+  setNav('home');
+}
+
+function navTo(id) {
+  sfxClick();
+  showScreen(id);
+  setNav(id);
+  if (id === 'stats') renderStats();
+  if (id === 'home') renderHome();
+  if (id === 'wrong') renderWrongList();
+}
+
+function setNav(id) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const el = document.getElementById('nav-' + id);
+  if (el) el.classList.add('active');
+}
+
+// ════════════════════════════════════════════
+// TOASTS
+// ════════════════════════════════════════════
+
+const toastTimers = {};
+function showToast(id, text) {
+  const el = document.getElementById('toast-' + id);
+  if (!el) return;
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(toastTimers[id]);
+  toastTimers[id] = setTimeout(() => el.classList.remove('show'), 1600);
+}
+
+// ════════════════════════════════════════════
+// CONFETTI
+// ════════════════════════════════════════════
+
+function spawnConfetti() {
+  const colors = ['#ff6b6b','#00c896','#7c5cfc','#ffb800','#3b9eff','#ff6eb4'];
+  for (let i = 0; i < 40; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.cssText = `
+      left:${Math.random()*100}vw;
+      top:0;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${6+Math.random()*8}px;
+      height:${6+Math.random()*8}px;
+      animation-duration:${1.5+Math.random()*1.5}s;
+      animation-delay:${Math.random()*0.5}s;
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3500);
+  }
+}
+
+// ════════════════════════════════════════════
+// UTILS
+// ════════════════════════════════════════════
+
+function shuffle(arr) {
+  for (let i = arr.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+
+// ════════════════════════════════════════════
+// BOOT
+// ════════════════════════════════════════════
+
+loadState();
+document.addEventListener('touchstart', resumeAC, {once:true, passive:true});
+
+// 오늘 날짜 자동 입력 (한국 시간 기준)
+function getTodayKR() {
+  const now = new Date();
+  const kst = new Date(now.getTime() + (9 * 60 * 60 * 1000));
+  return kst.toISOString().split('T')[0];
+}
+
+function formatDateKR(dateStr) {
+  if (!dateStr) return '';
+  const [y, m, d] = dateStr.split('-');
+  return `${y}년 ${parseInt(m)}월 ${parseInt(d)}일`;
+}
+
+
+
+
+// iOS Safari 버튼 이벤트 헬퍼
+function bindBtn(id, fn) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var fired = false;
+  function run() {
+    if (fired) return;
+    fired = true;
+    setTimeout(function() { fired = false; }, 300);
+    try { resumeAC(); } catch(err) {}
+    try { fn(); } catch(err2) {}
+  }
+  el.addEventListener('touchstart', function(e) { e.preventDefault(); run(); }, {passive: false});
+  el.addEventListener('click', run);
+}
+
+try {
+  // 시작 버튼
+  bindBtn('ob-start-btn', function() { startApp(); });
+
+  // 뒤로 가기
+  bindBtn('back-btn-word', function() { goHome(); });
+  bindBtn('back-btn-quiz', function() { goHome(); });
+
+  // 단어/퀴즈 다음
+  bindBtn('next-word-btn', function() { nextWordOrQuiz(); });
+  bindBtn('quiz-next-btn', function() { nextQuiz(); });
+
+  // 결과 화면
+  bindBtn('res-next-btn', function() { goNextLesson(); });
+  bindBtn('res-retry-btn', function() { retryLesson(); });
+  bindBtn('res-home-btn', function() { goHome(); });
+
+  // 네비게이션
+  bindBtn('nav-home', function() { navTo('home'); });
+  bindBtn('nav-stats', function() { navTo('stats'); });
+
+  // 초기 상태
+  if (S.name) {
+    document.getElementById('screen-onboarding').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    document.getElementById('ob-name').value = S.name;
+    initHome();
+  }
+} catch(e) {}
+</script>
+
